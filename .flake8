@@ -1,3 +1,8 @@
 [flake8]
 exclude = .git,__pycache__,docs,old,build,dist,.env/*
 max-line-length = 120
+
+[flake8:local-plugins]
+extension =
+    NPR = flake8_single_rule:SingleFunctionRuleChecker
+paths = ./lint

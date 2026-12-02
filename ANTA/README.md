@@ -9,6 +9,10 @@ the same `show … | json` command that the ANTA test runs. Netpicker collects t
 (SSH) connection when it backs up the device, so no eAPI is needed. Each rule's docstring gives the ANTA test name
 and a link to its documentation.
 
+Each rule file holds just the rule function: helpers such as `eos_output` and constants are defined inside it,
+so a rule is self-contained when copied into Netpicker. flake8 enforces this (`NPR001`/`NPR002`, see
+`lint/flake8_single_rule.py`).
+
 The policy is disabled by default. While it is disabled, its commands are not collected and its rules don't run.
 After enabling it, back up your Arista devices once: until then the rules are skipped with
 "no output of '…' yet: back up the device first".
