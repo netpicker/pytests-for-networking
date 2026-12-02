@@ -1,0 +1,18 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_cpu_utilization:
+    # pass
+    - outcome: OK
+      commands:
+        show processes top once | json: '{"timeInfo": {"loadAvg": [5.82, 4.52, 4.07]}, "cpuInfo": {"%Cpu(s)": {"user": 39.6, "system": 0.0, "nice": 0.0, "idle": 60.4}}, "memInfo": {}, "processes": {}}'
+    # fail: CPU utilization is above the threshold - Expected: < 75.0% Actual: 80.0%
+    - outcome: TESTS_FAILED
+      commands:
+        show processes top once | json: '{"timeInfo": {"loadAvg": [5.82, 4.52, 4.07]}, "cpuInfo": {"%Cpu(s)": {"user": 80.0, "system": 0.0, "nice": 0.0, "idle": 20.0}}, "memInfo": {}, "processes": {}}'
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show hostname | json: '{}'

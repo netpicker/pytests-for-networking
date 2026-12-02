@@ -1,0 +1,26 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_snmp_error_counters:
+    # success
+    - outcome: OK
+      commands:
+        show snmp | json: '{"counters": {"inVersionErrs": 0, "inBadCommunityNames": 0, "inBadCommunityUses": 0, "inParseErrs": 0, "outTooBigErrs": 0, "outNoSuchNameErrs": 0, "outBadValueErrs": 0, "outGeneralErrs": 0}}'
+    # failure-counters-not-found
+    - outcome: TESTS_FAILED
+      commands:
+        show snmp | json: '{"counters": {}}'
+    # failure-incorrect-counters
+    - outcome: TESTS_FAILED
+      commands:
+        show snmp | json: '{"counters": {"inVersionErrs": 1, "inBadCommunityNames": 0, "inBadCommunityUses": 0, "inParseErrs": 2, "outTooBigErrs": 0, "outNoSuchNameErrs": 0, "outBadValueErrs": 2, "outGeneralErrs": 0}}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show snmp | json: '% Invalid input'
+    # unsupported command: skipped
+    - outcome: OK
+      commands:
+        show snmp | json: '% Unavailable command (not supported on this hardware platform)'

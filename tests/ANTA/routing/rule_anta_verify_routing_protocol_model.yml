@@ -1,0 +1,17 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_routing_protocol_model:
+    - outcome: OK
+      commands:
+        show ip route summary | json: '{"vrfs": {"default": {}}, "protoModelStatus": {"configuredProtoModel": "multi-agent", "operatingProtoModel": "multi-agent"}}'
+    # failing: Routing model is misconfigured - Expected: multi-agent Actual: ribd
+    - outcome: TESTS_FAILED
+      commands:
+        show ip route summary | json: '{"vrfs": {"default": {}}, "protoModelStatus": {"configuredProtoModel": "multi-agent", "operatingProtoModel": "ribd"}}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show ip route summary | json: '% Invalid input'

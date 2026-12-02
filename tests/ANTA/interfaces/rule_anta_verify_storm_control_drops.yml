@@ -1,0 +1,28 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_storm_control_drops:
+    - outcome: OK
+      commands:
+        show storm-control | json: '{"aggregateTrafficClasses": {}, "interfaces": {"Ethernet1": {"trafficTypes": {"broadcast": {"level": 100, "thresholdType": "packetsPerSecond", "rate": 0, "drop": 0, "dormant": false}}, "active": true, "reason": "", "errdisabled": false}}}'
+        show version | json: '{"modelName": "DCS-7280SR3-48YC8"}'
+    - outcome: TESTS_FAILED
+      commands:
+        show storm-control | json: '{"aggregateTrafficClasses": {}, "interfaces": {"Ethernet1": {"trafficTypes": {"broadcast": {"level": 100, "thresholdType": "packetsPerSecond", "rate": 0, "drop": 666, "dormant": false}}, "active": true, "reason": "", "errdisabled": false}}}'
+        show version | json: '{"modelName": "DCS-7280SR3-48YC8"}'
+    # skipped: not supported on cEOSLab
+    - outcome: OK
+      commands:
+        show storm-control | json: '{"aggregateTrafficClasses": {}, "interfaces": {"Ethernet1": {"trafficTypes": {"broadcast": {"level": 100, "thresholdType": "packetsPerSecond", "rate": 0, "drop": 0, "dormant": false}}, "active": true, "reason": "", "errdisabled": false}}}'
+        show version | json: '{"modelName": "cEOSLab"}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show storm-control | json: '% Invalid input'
+        show version | json: '{"modelName": "DCS-7280SR3-48YC8"}'
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show clock | json: '{}'

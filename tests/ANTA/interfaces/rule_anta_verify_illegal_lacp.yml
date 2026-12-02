@@ -1,0 +1,20 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_illegal_lacp:
+    - outcome: OK
+      commands:
+        show lacp counters all-ports | json: '{"portChannels": {"Port-Channel42": {"interfaces": {"Ethernet8": {"actorPortStatus": "noAgg", "illegalRxCount": 0, "markerResponseTxCount": 0, "markerResponseRxCount": 0, "lacpdusRxCount": 0, "lacpdusTxCount": 454, "markersTxCount": 0, "markersRxCount": 0}}}}, "orphanPorts": {}}'
+    - outcome: TESTS_FAILED
+      commands:
+        show lacp counters all-ports | json: '{"portChannels": {"Port-Channel42": {"interfaces": {"Ethernet8": {"actorPortStatus": "bundled", "illegalRxCount": 666}, "Ethernet6": {"actorPortStatus": "bundled", "illegalRxCount": 666}}}}, "orphanPorts": {}}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show lacp counters all-ports | json: '% Invalid input'
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show clock | json: '{}'

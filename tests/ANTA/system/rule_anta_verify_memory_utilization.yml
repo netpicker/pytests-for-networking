@@ -1,0 +1,22 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_memory_utilization:
+    # pass
+    - outcome: OK
+      commands:
+        show version | json: '{"uptime": 1994.67, "modelName": "vEOS-lab", "internalVersion": "4.27.3F-26379303.4273F", "memTotal": 2004568, "version": "4.27.3F", "memFree": 879004}'
+    # pass: exactly at the threshold
+    - outcome: OK
+      commands:
+        show version | json: '{"memTotal": 10000, "memFree": 2500}'
+    # fail: Device has reported a high memory usage - Expected: < 75% Actual: 95.56%
+    - outcome: TESTS_FAILED
+      commands:
+        show version | json: '{"uptime": 1994.67, "modelName": "vEOS-lab", "internalVersion": "4.27.3F-26379303.4273F", "memTotal": 2004568, "version": "4.27.3F", "memFree": 89004}'
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show hostname | json: '{}'

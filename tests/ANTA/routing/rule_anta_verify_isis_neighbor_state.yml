@@ -1,0 +1,21 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_isis_neighbor_state:
+    - outcome: OK
+      commands:
+        show isis neighbors vrf all | json: '{"vrfs": {"default": {"isisInstances": {"CORE-ISIS": {"neighbors": {"0168.0000.0111": {"adjacencies": [{"hostname": "s1-p01", "circuitId": "83", "interfaceName": "Ethernet1", "state": "up", "lastHelloTime": 1713688408, "routerIdV4": "1.0.0.111"}]}, "0168.0000.0112": {"adjacencies": [{"hostname": "s1-p02", "circuitId": "87", "interfaceName": "Ethernet2", "state": "up", "lastHelloTime": 1713688405, "routerIdV4": "1.0.0.112"}]}}}}}, "customer": {"isisInstances": {"CORE-ISIS": {"neighbors": {"0168.0000.0112": {"adjacencies": [{"hostname": "s1-p02", "circuitId": "87", "interfaceName": "Ethernet2", "state": "down", "lastHelloTime": 1713688405, "routerIdV4": "1.0.0.112"}]}}}}}}}'
+    # failing: Incorrect adjacency state - Expected: up Actual: down
+    - outcome: TESTS_FAILED
+      commands:
+        show isis neighbors vrf all | json: '{"vrfs": {"default": {"isisInstances": {"CORE-ISIS": {"neighbors": {"0168.0000.0111": {"adjacencies": [{"hostname": "s1-p01", "circuitId": "83", "interfaceName": "Ethernet1", "state": "down", "lastHelloTime": 1713688408, "routerIdV4": "1.0.0.111"}]}, "0168.0000.0112": {"adjacencies": [{"hostname": "s1-p02", "circuitId": "87", "interfaceName": "Ethernet2", "state": "up", "lastHelloTime": 1713688405, "routerIdV4": "1.0.0.112"}]}}}}}}}'
+    # skipped: IS-IS not configured
+    - outcome: OK
+      commands:
+        show isis neighbors vrf all | json: '{"vrfs": {}}'
+    # skipped: No IS-IS neighbor detected
+    - outcome: OK
+      commands:
+        show isis neighbors vrf all | json: '{"vrfs": {"default": {"isisInstances": {"CORE-ISIS": {"neighbors": {}}}}, "customer": {"isisInstances": {"CORE-ISIS": {"neighbors": {}}}}}}'

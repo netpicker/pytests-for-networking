@@ -1,0 +1,24 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_interface_err_disabled:
+    - outcome: OK
+      commands:
+        show interfaces status errdisabled | json: '{"interfaceStatuses": {}}'
+    - outcome: TESTS_FAILED
+      commands:
+        show interfaces status errdisabled | json: '{"interfaceStatuses": {"Ethernet2": {"description": "", "status": "errdisabled", "causes": ["bpduguard"]}}}'
+    # failure: no cause
+    - outcome: TESTS_FAILED
+      commands:
+        show interfaces status errdisabled | json: '{"interfaceStatuses": {"Ethernet2": {"description": "", "status": "errdisabled"}}}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show interfaces status errdisabled | json: '% Invalid input'
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show clock | json: '{}'

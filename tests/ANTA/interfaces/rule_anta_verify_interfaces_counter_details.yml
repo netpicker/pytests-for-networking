@@ -1,0 +1,24 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_interfaces_counter_details:
+    - outcome: OK
+      commands:
+        show interfaces | json: '{"interfaces": {"Management1": {"name": "Management1", "forwardingModel": "bridged", "lineProtocolStatus": "up", "interfaceStatus": "connected", "description": "", "interfaceCounters": {"inDiscards": 0, "outDiscards": 0, "outTotalPkts": 0, "linkStatusChanges": 2, "totalInErrors": 0, "inputErrorsDetail": {"runtFrames": 0, "giantFrames": 0, "fcsErrors": 0, "alignmentErrors": 0, "symbolErrors": 0, "rxPause": 0}, "totalOutErrors": 0, "outputErrorsDetail": {"collisions": 0, "lateCollisions": 0, "deferredTransmissions": 0, "txPause": 0}}}, "Ethernet4": {"name": "Ethernet4", "forwardingModel": "bridged", "lineProtocolStatus": "up", "interfaceStatus": "connected", "description": "", "interfaceCounters": {"inDiscards": 0, "outDiscards": 0, "linkStatusChanges": 2, "totalInErrors": 0, "inputErrorsDetail": {"runtFrames": 0, "giantFrames": 0, "fcsErrors": 0, "alignmentErrors": 0, "symbolErrors": 0, "rxPause": 0}, "totalOutErrors": 0, "outputErrorsDetail": {"collisions": 0, "lateCollisions": 0, "deferredTransmissions": 0, "txPause": 0}}}}}'
+    - outcome: TESTS_FAILED
+      commands:
+        show interfaces | json: '{"interfaces": {"Management1": {"name": "Management1", "forwardingModel": "bridged", "lineProtocolStatus": "up", "interfaceStatus": "connected", "description": "", "interfaceCounters": {"inDiscards": 0, "outDiscards": 0, "outTotalPkts": 0, "linkStatusChanges": 2, "totalInErrors": 0, "inputErrorsDetail": {"runtFrames": 10, "giantFrames": 0, "fcsErrors": 0, "alignmentErrors": 10, "symbolErrors": 20, "rxPause": 30}, "totalOutErrors": 0, "outputErrorsDetail": {"collisions": 0, "lateCollisions": 0, "deferredTransmissions": 0, "txPause": 0}}}, "Ethernet4": {"name": "Ethernet4", "forwardingModel": "bridged", "lineProtocolStatus": "up", "interfaceStatus": "connected", "description": "", "interfaceCounters": {"inDiscards": 0, "outDiscards": 0, "linkStatusChanges": 2, "totalInErrors": 0, "inputErrorsDetail": {"runtFrames": 0, "giantFrames": 0, "fcsErrors": 0, "alignmentErrors": 0, "symbolErrors": 0, "rxPause": 0}, "totalOutErrors": 0, "outputErrorsDetail": {"collisions": 20, "lateCollisions": 30, "deferredTransmissions": 0, "txPause": 30}}}}}'
+    # failure: optional counters missing
+    - outcome: TESTS_FAILED
+      commands:
+        show interfaces | json: '{"interfaces": {"Ethernet1": {"name": "Ethernet1", "lineProtocolStatus": "up", "interfaceStatus": "connected", "interfaceCounters": {"linkStatusChanges": 2, "totalInErrors": 0, "totalOutErrors": 0}}}}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show interfaces | json: '% Invalid input'
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show clock | json: '{}'

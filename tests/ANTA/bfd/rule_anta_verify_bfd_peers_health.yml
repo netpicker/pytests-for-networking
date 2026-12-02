@@ -1,0 +1,25 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_bfd_peers_health:
+    - outcome: OK
+      commands:
+        show bfd peers | json: '{"vrfs": {"default": {"ipv4Neighbors": {"192.0.255.7": {"peerStats": {"": {"status": "up", "remoteDisc": 108328132}}}}, "ipv6Neighbors": {}}, "MGMT": {"ipv4Neighbors": {"192.0.255.70": {"peerStats": {"": {"status": "up", "remoteDisc": 108328132}}}}, "ipv6Neighbors": {"fe80::a8c1:abff:fe91:788e": {"peerStats": {"Ethernet1": {"status": "up", "remoteDisc": 108328132}}}}}, "PROD": {"ipv6Neighbors": {"fe80::a8c1:abff:fe4b:8c48": {"peerStats": {"Ethernet2": {"status": "up", "remoteDisc": 108328132}}}}, "ipv4Neighbors": {}}}}'
+    # failing: Session not properly established
+    - outcome: TESTS_FAILED
+      commands:
+        show bfd peers | json: '{"vrfs": {"default": {"ipv4Neighbors": {"192.0.255.7": {"peerStats": {"": {"status": "up", "remoteDisc": 108328132}}}}, "ipv6Neighbors": {}}, "MGMT": {"ipv4Neighbors": {"192.0.255.70": {"peerStats": {"": {"status": "up", "remoteDisc": 108328132}}}}, "ipv6Neighbors": {"fe80::a8c1:abff:fe91:788e": {"peerStats": {"Ethernet1": {"status": "down", "remoteDisc": 0}}}}}, "PROD": {"ipv6Neighbors": {"fe80::a8c1:abff:fe4b:8c48": {"peerStats": {"": {"status": "down", "remoteDisc": 0}}}}, "ipv4Neighbors": {}}}}'
+    # failing: Session not properly established (remote discriminator 0)
+    - outcome: TESTS_FAILED
+      commands:
+        show bfd peers | json: '{"vrfs": {"default": {"ipv4Neighbors": {"192.0.255.7": {"peerStats": {"": {"status": "up", "remoteDisc": 0, "lastDown": 1703657258.652725, "l3intf": "Ethernet2"}}}, "192.0.255.71": {"peerStats": {"": {"status": "up", "remoteDisc": 0, "lastDown": 1703657258.652725, "l3intf": "Ethernet2"}}}}, "ipv6Neighbors": {}}}}'
+    # failing: No IPv4 or IPv6 BFD peers configured for any VRF
+    - outcome: TESTS_FAILED
+      commands:
+        show bfd peers | json: '{"vrfs": {"MGMT": {"ipv6Neighbors": {}, "ipv4Neighbors": {}}, "default": {"ipv6Neighbors": {}, "ipv4Neighbors": {}}}}'
+    # failing: latest revision, sessions nested per BFD type
+    - outcome: TESTS_FAILED
+      commands:
+        show bfd peers | json: '{"vrfs": {"default": {"ipv4Neighbors": {"192.0.255.7": {"peerStats": {"": {"normal": {"status": "down", "remoteDisc": 0}}}}}, "ipv6Neighbors": {}}}}'

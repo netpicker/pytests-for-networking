@@ -1,0 +1,23 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_supervisor_redundancy:
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "DCS-7808-CH", "version": "4.31.1F"}'
+        show redundancy status | json: '{"configuredProtocol": "sso", "operationalProtocol": "sso", "communicationDesc": "Up", "peerState": "unknownPeerState", "switchoverReady": true}'
+    - outcome: TESTS_FAILED
+      commands:
+        show version | json: '{"modelName": "DCS-7808-CH", "version": "4.31.1F"}'
+        show redundancy status | json: '{"configuredProtocol": "sso", "operationalProtocol": "sso", "communicationDesc": "Up", "peerState": "unknownPeerState", "switchoverReady": false}'
+    # skipped: peer supervisor not inserted
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "DCS-7808-CH", "version": "4.31.1F"}'
+        show redundancy status | json: '{"configuredProtocol": "sso", "operationalProtocol": "sso", "communicationDesc": "Up", "peerState": "notInserted", "switchoverReady": false}'
+    # skipped: platform not supported
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "cEOSLab", "version": "4.31.1F"}'

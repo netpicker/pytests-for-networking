@@ -1,0 +1,22 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_greent_counters:
+    # success
+    - outcome: OK
+      commands:
+        show monitor telemetry postcard counters | json: '{"sampleRcvd": 0, "sampleDiscarded": 0, "multiDstSampleRcvd": 0, "grePktSent": 1, "sampleSent": 0}'
+    # failure
+    - outcome: TESTS_FAILED
+      commands:
+        show monitor telemetry postcard counters | json: '{"sampleRcvd": 0, "sampleDiscarded": 0, "multiDstSampleRcvd": 0, "grePktSent": 0, "sampleSent": 0}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show monitor telemetry postcard counters | json: '% Invalid input'
+    # unsupported command: skipped
+    - outcome: OK
+      commands:
+        show monitor telemetry postcard counters | json: '% Unavailable command (not supported on this hardware platform)'

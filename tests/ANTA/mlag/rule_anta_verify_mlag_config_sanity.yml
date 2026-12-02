@@ -1,0 +1,25 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_mlag_config_sanity:
+    - outcome: OK
+      commands:
+        show mlag config-sanity | json: '{"globalConfiguration": {}, "interfaceConfiguration": {}, "mlagActive": true, "mlagConnected": true}'
+    # failing: MLAG config-sanity found in global configuration
+    - outcome: TESTS_FAILED
+      commands:
+        show mlag config-sanity | json: '{"globalConfiguration": {"mlag": {"globalParameters": {"dual-primary-detection-delay": {"localValue": "0", "peerValue": "200"}}}}, "interfaceConfiguration": {}, "mlagActive": true, "mlagConnected": true}'
+    # failing: MLAG config-sanity found in interface configuration
+    - outcome: TESTS_FAILED
+      commands:
+        show mlag config-sanity | json: '{"globalConfiguration": {}, "interfaceConfiguration": {"trunk-native-vlan mlag30": {"interface": {"Port-Channel30": {"localValue": "123", "peerValue": "3700"}}}}, "mlagActive": true, "mlagConnected": true}'
+    # skipped: MLAG is disabled
+    - outcome: OK
+      commands:
+        show mlag config-sanity | json: '{"mlagActive": false}'
+    # error: 'mlagActive' not found
+    - outcome: TESTS_FAILED
+      commands:
+        show mlag config-sanity | json: '{}'

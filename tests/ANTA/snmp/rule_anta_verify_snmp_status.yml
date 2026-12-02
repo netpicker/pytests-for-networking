@@ -1,0 +1,26 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_snmp_status:
+    # success
+    - outcome: OK
+      commands:
+        show snmp | json: '{"vrfs": {"snmpVrfs": ["MGMT", "default"]}, "enabled": true}'
+    # failure-wrong-vrf
+    - outcome: TESTS_FAILED
+      commands:
+        show snmp | json: '{"vrfs": {"snmpVrfs": ["MGMT"]}, "enabled": true}'
+    # failure-disabled
+    - outcome: TESTS_FAILED
+      commands:
+        show snmp | json: '{"vrfs": {"snmpVrfs": ["default"]}, "enabled": false}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show snmp | json: '% Invalid input'
+    # unsupported command: skipped
+    - outcome: OK
+      commands:
+        show snmp | json: '% Unavailable command (not supported on this hardware platform)'

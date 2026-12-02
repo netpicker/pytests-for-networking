@@ -1,0 +1,22 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_telnet_status:
+    # success
+    - outcome: OK
+      commands:
+        show management telnet | json: '{"serverState": "disabled", "vrfName": "default", "maxTelnetSessions": 20, "maxTelnetSessionsPerHost": 20}'
+    # failure
+    - outcome: TESTS_FAILED
+      commands:
+        show management telnet | json: '{"serverState": "enabled", "vrfName": "default", "maxTelnetSessions": 20, "maxTelnetSessionsPerHost": 20}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show management telnet | json: '% Invalid input'
+    # unsupported command: skipped
+    - outcome: OK
+      commands:
+        show management telnet | json: '% Unavailable command (not supported on this hardware platform)'

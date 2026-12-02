@@ -1,0 +1,26 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_ipsec_conn_health:
+    # success
+    - outcome: OK
+      commands:
+        show ip security connection vrf all | json: '{"connections": {"default-172.18.3.2-172.18.5.2-srcUnused-0": {"pathDict": {"path9": "Established"}}, "default-100.64.3.2-100.64.5.2-srcUnused-0": {"pathDict": {"path10": "Established"}}}}'
+    # failure-no-connection
+    - outcome: TESTS_FAILED
+      commands:
+        show ip security connection vrf all | json: '{"connections": {}}'
+    # failure-not-established
+    - outcome: TESTS_FAILED
+      commands:
+        show ip security connection vrf all | json: '{"connections": {"default-172.18.3.2-172.18.5.2-srcUnused-0": {"pathDict": {"path9": "Idle"}, "saddr": "172.18.3.2", "daddr": "172.18.2.2", "tunnelNs": "default"}, "Guest-100.64.3.2-100.64.5.2-srcUnused-0": {"pathDict": {"path10": "Idle"}, "saddr": "100.64.3.2", "daddr": "100.64.5.2", "tunnelNs": "Guest"}}}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show ip security connection vrf all | json: '% Invalid input'
+    # unsupported command: skipped
+    - outcome: OK
+      commands:
+        show ip security connection vrf all | json: '% Unavailable command (not supported on this hardware platform)'

@@ -1,0 +1,5 @@
+author: netpicker
+description: "Arista EOS health checks ported from ANTA (Arista Network Test Automation) v1.11.0: one rule per ANTA test that runs without inputs. No anta package needed."
+enabled: false
+name: Arista EOS health (ANTA)
+type: null

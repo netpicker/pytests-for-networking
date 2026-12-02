@@ -1,0 +1,22 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_api_http_status:
+    # success
+    - outcome: OK
+      commands:
+        show management api http-commands | json: '{"enabled": true, "httpServer": {"configured": false, "running": false, "port": 80}, "localHttpServer": {"configured": false, "running": false, "port": 8080}, "httpsServer": {"configured": true, "running": true, "port": 443}, "unixSocketServer": {"configured": false, "running": false}, "sslProfile": {"name": "API_SSL_Profile", "configured": true, "state": "valid"}, "tlsProtocol": ["1.2"]}'
+    # failure
+    - outcome: TESTS_FAILED
+      commands:
+        show management api http-commands | json: '{"enabled": true, "httpServer": {"configured": true, "running": true, "port": 80}, "localHttpServer": {"configured": false, "running": false, "port": 8080}, "httpsServer": {"configured": true, "running": true, "port": 443}, "unixSocketServer": {"configured": false, "running": false}, "sslProfile": {"name": "API_SSL_Profile", "configured": true, "state": "valid"}, "tlsProtocol": ["1.2"]}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show management api http-commands | json: '% Invalid input'
+    # unsupported command: skipped
+    - outcome: OK
+      commands:
+        show management api http-commands | json: '% Unavailable command (not supported on this hardware platform)'

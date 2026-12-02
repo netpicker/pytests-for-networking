@@ -1,0 +1,23 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_chassis_health:
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "DCS-7808-CH", "version": "4.31.1F"}'
+        show platform sand health | json: '{"numLinecards": 12, "linecardsNotInitialized": {}, "numFabricCards": 6, "fabricCardsNotInitialized": {}, "fabricInterruptOccurrences": {"Fabric1": {"count": 0}, "Fabric2": {"count": 0}}}'
+    - outcome: TESTS_FAILED
+      commands:
+        show version | json: '{"modelName": "DCS-7808-CH", "version": "4.31.1F"}'
+        show platform sand health | json: '{"numLinecards": 12, "linecardsNotInitialized": {"line_card1": "not initialized"}, "numFabricCards": 6, "fabricCardsNotInitialized": {"fabric_card1": "not initialized"}, "fabricInterruptOccurrences": {"Fabric1": {"count": 0}, "Fabric3": {"count": 20}}}'
+    # skipped: not a sand platform
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "DCS-7808-CH", "version": "4.31.1F"}'
+        show platform sand health | json: '% Invalid input (at token 2: ''sand'')'
+    # skipped: platform not supported
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "cEOSLab", "version": "4.31.1F"}'

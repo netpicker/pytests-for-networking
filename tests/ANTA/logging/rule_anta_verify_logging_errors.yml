@@ -1,0 +1,19 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_logging_errors:
+    # pass: no messages
+    - outcome: OK
+      commands:
+        show logging threshold errors: ''
+    # fail: Device has reported syslog messages with a severity of ERRORS or higher
+    - outcome: TESTS_FAILED
+      commands:
+        show logging threshold errors: |
+          Aug  2 19:57:42 DC1-LEAF1A Mlag: %FWK-3-SOCKET_CLOSE_REMOTE: Connection to Mlag (pid:27200) at tbt://192.168.0.1:4432/+n closed by peer (EOF)
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show hostname | json: '{}'

@@ -1,0 +1,17 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_stp_blocked_ports:
+    - outcome: OK
+      commands:
+        show spanning-tree blockedports | json: '{"spanningTreeInstances": {}}'
+    # failing: STP Instance: MST0 - Blocked ports - Ethernet10
+    - outcome: TESTS_FAILED
+      commands:
+        show spanning-tree blockedports | json: '{"spanningTreeInstances": {"MST0": {"spanningTreeBlockedPorts": ["Ethernet10"]}, "MST10": {"spanningTreeBlockedPorts": ["Ethernet10"]}}}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show spanning-tree blockedports | json: '% Invalid input'

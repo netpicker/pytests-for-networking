@@ -1,0 +1,42 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_mcs_client_mounts:
+    # success
+    - outcome: OK
+      commands:
+        show management cvx mounts | json: '{"mountStates": [{"path": "mcs/v1/toSwitch/28-99-3a-8f-93-7b", "type": "Mcs::DeviceConfigV1", "state": "mountStateMountComplete"}]}'
+    # success-haclient
+    - outcome: OK
+      commands:
+        show management cvx mounts | json: '{"mountStates": [{"path": "mcs/v1/apiCfgRedState", "type": "Mcs::ApiConfigRedundancyState", "state": "mountStateMountComplete"}, {"path": "mcs/v1/toSwitch/00-1c-73-74-c0-8b", "type": "Mcs::DeviceConfigV1", "state": "mountStateMountComplete"}]}'
+    # success-partial-non-mcs
+    - outcome: OK
+      commands:
+        show management cvx mounts | json: '{"mountStates": [{"path": "blah/blah/blah", "type": "blah::blah", "state": "mountStatePreservedUnmounted"}, {"path": "mcs/v1/toSwitch/00-1c-73-74-c0-8b", "type": "Mcs::DeviceConfigV1", "state": "mountStateMountComplete"}]}'
+    # failure-nomounts
+    - outcome: TESTS_FAILED
+      commands:
+        show management cvx mounts | json: '{"mountStates": []}'
+    # failure-mountStatePreservedUnmounted
+    - outcome: TESTS_FAILED
+      commands:
+        show management cvx mounts | json: '{"mountStates": [{"path": "mcs/v1/toSwitch/28-99-3a-8f-93-7b", "type": "Mcs::DeviceConfigV1", "state": "mountStatePreservedUnmounted"}]}'
+    # failure-non-mcs-client
+    - outcome: TESTS_FAILED
+      commands:
+        show management cvx mounts | json: '{"mountStates": [{"path": "blah/blah/blah", "type": "blah::blahState", "state": "mountStatePreservedUnmounted"}]}'
+    # failure-partial-mcs-client
+    - outcome: TESTS_FAILED
+      commands:
+        show management cvx mounts | json: '{"mountStates": [{"path": "blah/blah/blah", "type": "blah::blahState", "state": "mountStatePreservedUnmounted"}, {"path": "blah/blah/blah", "type": "Mcs::DeviceConfigV1", "state": "mountStatePreservedUnmounted"}]}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show management cvx mounts | json: '% Invalid input'
+    # unsupported command: skipped
+    - outcome: OK
+      commands:
+        show management cvx mounts | json: '% Unavailable command (not supported on this hardware platform)'

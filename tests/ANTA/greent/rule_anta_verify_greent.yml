@@ -1,0 +1,22 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_greent:
+    # success
+    - outcome: OK
+      commands:
+        show monitor telemetry postcard policy profile | json: '{"profiles": {"default": {"interfaces": [], "appliedInterfaces": [], "samplePolicy": "default", "failures": {}, "appliedInterfaces6": [], "failures6": {}}, "testProfile": {"interfaces": [], "appliedInterfaces": [], "samplePolicy": "default", "failures": {}, "appliedInterfaces6": [], "failures6": {}}}}'
+    # failure
+    - outcome: TESTS_FAILED
+      commands:
+        show monitor telemetry postcard policy profile | json: '{"profiles": {"default": {"interfaces": [], "appliedInterfaces": [], "samplePolicy": "default", "failures": {}, "appliedInterfaces6": [], "failures6": {}}}}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show monitor telemetry postcard policy profile | json: '% Invalid input'
+    # unsupported command: skipped
+    - outcome: OK
+      commands:
+        show monitor telemetry postcard policy profile | json: '% Unavailable command (not supported on this hardware platform)'
