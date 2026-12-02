@@ -1,0 +1,46 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_avt_path_health:
+    # success
+    - outcome: OK
+      commands:
+        show adaptive-virtual-topology path | json: '{"vrfs": {"data": {"avts": {"DATA-AVT-POLICY-DEFAULT": {"avtPaths": {"direct:9": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:10": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:1": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:8": {"flags": {"directPath": true, "valid": true, "active": true}}}}}}, "guest": {"avts": {"GUEST-AVT-POLICY-DEFAULT": {"avtPaths": {"direct:10": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:8": {"flags": {"directPath": true, "valid": true, "active": true}}}}}}, "default": {"avts": {"CONTROL-PLANE-PROFILE": {"avtPaths": {"direct:9": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:10": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:1": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:8": {"flags": {"directPath": true, "valid": true, "active": true}}}}, "DEFAULT-AVT-POLICY-DEFAULT": {"avtPaths": {"direct:10": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:8": {"flags": {"directPath": true, "valid": true, "active": true}}}}}}}}'
+        show version | json: '{"modelName": "DCS-7280SR3-48YC8", "version": "4.33.1F"}'
+    # failure-avt-not-configured
+    - outcome: TESTS_FAILED
+      commands:
+        show adaptive-virtual-topology path | json: '{"vrfs": {}}'
+        show version | json: '{"modelName": "DCS-7280SR3-48YC8", "version": "4.33.1F"}'
+    # failure-not-active-path
+    - outcome: TESTS_FAILED
+      commands:
+        show adaptive-virtual-topology path | json: '{"vrfs": {"data": {"avts": {"DATA-AVT-POLICY-DEFAULT": {"avtPaths": {"direct:9": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:10": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:1": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:8": {"flags": {"directPath": true, "valid": true, "active": true}}}}}}, "guest": {"avts": {"GUEST-AVT-POLICY-DEFAULT": {"avtPaths": {"direct:10": {"flags": {"directPath": true, "valid": true, "active": false}}, "direct:8": {"flags": {"directPath": true, "valid": true, "active": true}}}}}}, "default": {"avts": {"CONTROL-PLANE-PROFILE": {"avtPaths": {"direct:9": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:10": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:1": {"flags": {"directPath": true, "valid": true, "active": false}}, "direct:8": {"flags": {"directPath": true, "valid": true, "active": true}}}}, "DEFAULT-AVT-POLICY-DEFAULT": {"avtPaths": {"direct:10": {"flags": {"directPath": true, "valid": true, "active": false}}, "direct:8": {"flags": {"directPath": true, "valid": true, "active": true}}}}}}}}'
+        show version | json: '{"modelName": "DCS-7280SR3-48YC8", "version": "4.33.1F"}'
+    # failure-invalid-path
+    - outcome: TESTS_FAILED
+      commands:
+        show adaptive-virtual-topology path | json: '{"vrfs": {"data": {"avts": {"DATA-AVT-POLICY-DEFAULT": {"avtPaths": {"direct:9": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:10": {"flags": {"directPath": true, "valid": false, "active": true}}, "direct:1": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:8": {"flags": {"directPath": true, "valid": true, "active": true}}}}}}, "guest": {"avts": {"GUEST-AVT-POLICY-DEFAULT": {"avtPaths": {"direct:10": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:8": {"flags": {"directPath": true, "valid": false, "active": true}}}}}}, "default": {"avts": {"CONTROL-PLANE-PROFILE": {"avtPaths": {"direct:9": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:10": {"flags": {"directPath": true, "valid": false, "active": true}}, "direct:1": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:8": {"flags": {"directPath": true, "valid": true, "active": true}}}}, "DEFAULT-AVT-POLICY-DEFAULT": {"avtPaths": {"direct:10": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:8": {"flags": {"directPath": true, "valid": false, "active": true}}}}}}}}'
+        show version | json: '{"modelName": "DCS-7280SR3-48YC8", "version": "4.33.1F"}'
+    # failure-not-active-and-invalid
+    - outcome: TESTS_FAILED
+      commands:
+        show adaptive-virtual-topology path | json: '{"vrfs": {"data": {"avts": {"DATA-AVT-POLICY-DEFAULT": {"avtPaths": {"direct:9": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:10": {"flags": {"directPath": true, "valid": false, "active": false}}, "direct:1": {"flags": {"directPath": true, "valid": true, "active": false}}, "direct:8": {"flags": {"directPath": true, "valid": true, "active": true}}}}}}, "guest": {"avts": {"GUEST-AVT-POLICY-DEFAULT": {"avtPaths": {"direct:10": {"flags": {"directPath": true, "valid": false, "active": true}}, "direct:8": {"flags": {"directPath": true, "valid": false, "active": false}}}}}}, "default": {"avts": {"CONTROL-PLANE-PROFILE": {"avtPaths": {"direct:9": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:10": {"flags": {"directPath": true, "valid": false, "active": false}}, "direct:1": {"flags": {"directPath": true, "valid": true, "active": true}}, "direct:8": {"flags": {"directPath": true, "valid": true, "active": true}}}}, "DEFAULT-AVT-POLICY-DEFAULT": {"avtPaths": {"direct:10": {"flags": {"directPath": true, "valid": true, "active": false}}, "direct:8": {"flags": {"directPath": true, "valid": false, "active": false}}}}}}}}'
+        show version | json: '{"modelName": "DCS-7280SR3-48YC8", "version": "4.33.1F"}'
+    # skipped: not supported on cEOSLab
+    - outcome: OK
+      commands:
+        show adaptive-virtual-topology path | json: '{"vrfs": {}}'
+        show version | json: '{"modelName": "cEOSLab", "version": "4.33.1F"}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show adaptive-virtual-topology path | json: '% Invalid input'
+        show version | json: '{"modelName": "DCS-7280SR3-48YC8", "version": "4.33.1F"}'
+    # unsupported command: skipped
+    - outcome: OK
+      commands:
+        show adaptive-virtual-topology path | json: '% Unavailable command (not supported on this hardware platform)'
+        show version | json: '{"modelName": "DCS-7280SR3-48YC8", "version": "4.33.1F"}'

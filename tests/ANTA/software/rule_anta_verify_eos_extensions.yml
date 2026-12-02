@@ -1,0 +1,25 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_eos_extensions:
+    # pass: no extensions
+    - outcome: OK
+      commands:
+        show extensions | json: '{"extensions": {}, "extensionStoredDir": "flash:", "warnings": ["No extensions are available"]}'
+        show boot-extensions | json: '{"extensions": []}'
+    # pass: installed extension is a boot extension
+    - outcome: OK
+      commands:
+        show extensions | json: '{"extensions": {"AristaCloudGateway-1.0.1-1.swix": {"version": "1.0.1", "release": "1", "presence": "present", "status": "installed", "boot": true, "numPackages": 1, "error": false, "vendor": "", "summary": "Arista Cloud Connect", "installedSize": 60532424, "packages": {"AristaCloudGateway-1.0.1-1.x86_64.rpm": {"version": "1.0.1", "release": "1"}}, "description": "An extension for Arista Cloud Connect gateway", "affectedAgents": [], "agentsToRestart": []}}}'
+        show boot-extensions | json: '{"extensions": ["AristaCloudGateway-1.0.1-1.swix\n"]}'
+    # fail: EOS extensions mismatch - Installed: AristaCloudGateway-1.0.1-1.swix Configured: Not found
+    - outcome: TESTS_FAILED
+      commands:
+        show extensions | json: '{"extensions": {"AristaCloudGateway-1.0.1-1.swix": {"version": "1.0.1", "release": "1", "presence": "present", "status": "installed", "boot": true, "numPackages": 1, "error": false, "vendor": "", "summary": "Arista Cloud Connect", "installedSize": 60532424, "packages": {"AristaCloudGateway-1.0.1-1.x86_64.rpm": {"version": "1.0.1", "release": "1"}}, "description": "An extension for Arista Cloud Connect gateway", "affectedAgents": [], "agentsToRestart": []}, "EOS-4.33.0F-NDRSensor.swix": {"version": "1.0.1", "release": "1", "presence": "present", "status": "notInstalled", "boot": true, "numPackages": 1, "error": false, "vendor": "", "summary": "Arista Cloud Connect", "installedSize": 60532424, "packages": {"AristaCloudGateway-1.0.1-1.x86_64.rpm": {"version": "1.0.1", "release": "1"}}, "description": "An extension for Arista Cloud Connect gateway", "affectedAgents": [], "agentsToRestart": []}}}'
+        show boot-extensions | json: '{"extensions": []}'
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show hostname | json: '{}'

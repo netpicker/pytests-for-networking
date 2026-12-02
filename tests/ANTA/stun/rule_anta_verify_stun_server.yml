@@ -1,0 +1,30 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_stun_server:
+    # success
+    - outcome: OK
+      commands:
+        show stun server status | json: '{"enabled": true, "pid": 1895}'
+    # failure-disabled
+    - outcome: TESTS_FAILED
+      commands:
+        show stun server status | json: '{"enabled": false, "pid": 1895}'
+    # failure-not-running
+    - outcome: TESTS_FAILED
+      commands:
+        show stun server status | json: '{"enabled": true, "pid": 0}'
+    # failure-not-running-disabled
+    - outcome: TESTS_FAILED
+      commands:
+        show stun server status | json: '{"enabled": false, "pid": 0}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show stun server status | json: '% Invalid input'
+    # unsupported command: skipped
+    - outcome: OK
+      commands:
+        show stun server status | json: '% Unavailable command (not supported on this hardware platform)'

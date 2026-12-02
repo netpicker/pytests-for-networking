@@ -1,0 +1,54 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_ssh_status:
+    # success
+    - outcome: OK
+      commands:
+        show management ssh: |
+          SSHD status for Default VRF is disabled
+          SSH connection limit is 50
+          SSH per host connection limit is 20
+          FIPS status: disabled
+    # success-4.32
+    - outcome: OK
+      commands:
+        show management ssh: |
+          User certificate authentication methods: none (neither trusted CA nor SSL profile configured)
+          SSHD status for Default VRF: disabled
+          SSH connection limit: 50
+          SSH per host connection limit: 20
+          FIPS status: disabled
+    # failure-ssh-enabled
+    - outcome: TESTS_FAILED
+      commands:
+        show management ssh: |
+          SSHD status for Default VRF is enabled
+          SSH connection limit is 50
+          SSH per host connection limit is 20
+          FIPS status: disabled
+    # failure-ssh-enabled-4.32
+    - outcome: TESTS_FAILED
+      commands:
+        show management ssh: |
+          User certificate authentication methods: none (neither trusted CA nor SSL profile configured)
+          SSHD status for Default VRF: enabled
+          SSH connection limit: 50
+          SSH per host connection limit: 20
+          FIPS status: disabled
+    # error-missing-ssh-status
+    - outcome: TESTS_FAILED
+      commands:
+        show management ssh: |
+          SSH per host connection limit is 20
+          FIPS status: disabled
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show management ssh: '% Invalid input'
+    # unsupported command: skipped
+    - outcome: OK
+      commands:
+        show management ssh: '% Unavailable command (not supported on this hardware platform)'

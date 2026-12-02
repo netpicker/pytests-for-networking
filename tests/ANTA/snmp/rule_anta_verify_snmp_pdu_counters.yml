@@ -1,0 +1,26 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_snmp_pdu_counters:
+    # success
+    - outcome: OK
+      commands:
+        show snmp | json: '{"counters": {"inGetPdus": 3, "inGetNextPdus": 2, "inSetPdus": 3, "outGetResponsePdus": 3, "outTrapPdus": 9}}'
+    # failure-counters-not-found
+    - outcome: TESTS_FAILED
+      commands:
+        show snmp | json: '{"counters": {}}'
+    # failure-incorrect-counters
+    - outcome: TESTS_FAILED
+      commands:
+        show snmp | json: '{"counters": {"inGetPdus": 0, "inGetNextPdus": 2, "inSetPdus": 0, "outGetResponsePdus": 3, "outTrapPdus": 9}}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show snmp | json: '% Invalid input'
+    # unsupported command: skipped
+    - outcome: OK
+      commands:
+        show snmp | json: '% Unavailable command (not supported on this hardware platform)'

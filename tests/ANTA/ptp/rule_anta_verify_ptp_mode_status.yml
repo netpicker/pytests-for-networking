@@ -1,0 +1,30 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_ptp_mode_status:
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "DCS-7280SR-48C6", "version": "4.32.2F"}'
+        show ptp | json: '{"ptpMode": "ptpBoundaryClock", "ptpProfile": "ptpDefaultProfile", "ptpClockSummary": {"clockIdentity": "0xcc:1a:a3:ff:ff:c3:bf:eb", "gmClockIdentity": "0x00:00:00:00:00:00:00:00", "numberOfSlavePorts": 0, "numberOfMasterPorts": 0, "offsetFromMaster": 0, "meanPathDelay": 0, "stepsRemoved": 0, "skew": 1.0}, "ptpIntfSummaries": {}}'
+    # failing: Not configured as a PTP Boundary Clock - Actual: ptpDisabled
+    - outcome: TESTS_FAILED
+      commands:
+        show version | json: '{"modelName": "DCS-7280SR-48C6", "version": "4.32.2F"}'
+        show ptp | json: '{"ptpMode": "ptpDisabled", "ptpIntfSummaries": {}}'
+    # skipped: PTP is not configured
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "DCS-7280SR-48C6", "version": "4.32.2F"}'
+        show ptp | json: '{"ptpIntfSummaries": {}}'
+    # skipped: not supported on cEOSLab
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "cEOSLab", "version": "4.32.2F"}'
+        show ptp | json: '{"ptpMode": "ptpBoundaryClock", "ptpProfile": "ptpDefaultProfile", "ptpClockSummary": {"clockIdentity": "0xcc:1a:a3:ff:ff:c3:bf:eb", "gmClockIdentity": "0x00:00:00:00:00:00:00:00", "numberOfSlavePorts": 0, "numberOfMasterPorts": 0, "offsetFromMaster": 0, "meanPathDelay": 0, "stepsRemoved": 0, "skew": 1.0}, "ptpIntfSummaries": {}}'
+    # skipped: PTP unsupported on this hardware
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "DCS-7280SR-48C6", "version": "4.32.2F"}'
+        show ptp | json: '% Incomplete command (at token 1: ''ptp'')'

@@ -1,0 +1,21 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_evpn_sanity:
+    - outcome: OK
+      commands:
+        show bgp evpn sanity detail | json: '{"categories": {"General": {"items": [{"name": "Send community", "status": "ok"}]}, "L2": {"items": [{"name": "MAC-VRF route distinguisher", "status": "ok"}]}, "VXLAN": {"items": [{"name": "VRF to VNI map for IP-VRF", "status": "ok"}]}}}'
+    # passing: warn allowed by default
+    - outcome: OK
+      commands:
+        show bgp evpn sanity detail | json: '{"categories": {"General": {"items": [{"name": "Multi-agent mode", "status": "ok"}, {"name": "Neighbor established", "status": "warn", "reasonNotOk": "Following EVPN sessions are not established: 10.0.0.2"}]}}}'
+    # failing: Invalid status - Expected: ok, warn Actual: fail
+    - outcome: TESTS_FAILED
+      commands:
+        show bgp evpn sanity detail | json: '{"categories": {"General": {"items": [{"name": "Send community", "status": "fail", "reasonNotOk": "Extended community not sent to 10.0.0.2"}, {"name": "Multi-agent mode", "status": "ok"}, {"name": "Neighbor established", "status": "warn", "reasonNotOk": "Following EVPN sessions are not established: 10.0.0.2"}], "description": "General EVPN verification"}, "L2": {"items": [{"name": "MAC-VRF route distinguisher", "status": "warn", "reasonNotOk": "The MAC-VRF VLAN 100 is not configured with a route-distinguisher"}, {"name": "MAC-VRF redistribute", "status": "fail"}]}, "VXLAN": {"items": [{"name": "VRF to VNI map for IP-VRF", "status": "ok"}]}}}'
+    # skipped: No EVPN sanity checks detected
+    - outcome: OK
+      commands:
+        show bgp evpn sanity detail | json: '{"categories": {}}'

@@ -1,0 +1,28 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_mlag_status:
+    - outcome: OK
+      commands:
+        show mlag | json: '{"state": "active", "negStatus": "connected", "localIntfStatus": "up", "peerLinkStatus": "up"}'
+    - outcome: TESTS_FAILED
+      commands:
+        show mlag | json: '{"state": "active", "negStatus": "connecting", "localIntfStatus": "down", "peerLinkStatus": "up"}'
+    # skipped: MLAG disabled
+    - outcome: OK
+      commands:
+        show mlag | json: '{"state": "disabled"}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show mlag | json: '% Invalid input'
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show version | json: '{}'
+    # unsupported command: skipped
+    - outcome: OK
+      commands:
+        show mlag | json: '% Unavailable command (not supported on this hardware platform)'

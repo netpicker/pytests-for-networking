@@ -1,0 +1,18 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_zero_touch:
+    # pass
+    - outcome: OK
+      commands:
+        show zerotouch | json: '{"mode": "disabled"}'
+    # fail: ZTP is NOT disabled
+    - outcome: TESTS_FAILED
+      commands:
+        show zerotouch | json: '{"mode": "enabled"}'
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show hostname | json: '{}'

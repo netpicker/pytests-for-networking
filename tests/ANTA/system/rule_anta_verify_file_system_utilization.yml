@@ -1,0 +1,28 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_file_system_utilization:
+    # pass: loop devices are ignored
+    - outcome: OK
+      commands:
+        bash timeout 10 df -h: |
+          Filesystem      Size  Used Avail Use% Mounted on
+          /dev/sda2       3.9G  988M  2.9G  26% /mnt/flash
+          none            294M   78M  217M  27% /
+          none            294M   78M  217M  26% /.overlay
+          /dev/loop0      461M  461M     0 100% /rootfs-i386
+    # fail: Mount point: /dev/sda2 ... - Higher disk space utilization - Expected: 75% Actual: 84% (2 mounts)
+    - outcome: TESTS_FAILED
+      commands:
+        bash timeout 10 df -h: |
+          Filesystem      Size  Used Avail Use% Mounted on
+          /dev/sda2       3.9G  988M  2.9G  84% /mnt/flash
+          none            294M   78M  217M  27% /
+          none            294M   78M  217M  84% /.overlay
+          /dev/loop0      461M  461M     0 100% /rootfs-i386
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show hostname | json: '{}'

@@ -1,0 +1,21 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_ospf_neighbor_state:
+    - outcome: OK
+      commands:
+        show ip ospf neighbor | json: '{"vrfs": {"default": {"instList": {"666": {"ospfNeighborEntries": [{"routerId": "7.7.7.7", "priority": 1, "drState": "DR", "interfaceName": "Ethernet1", "adjacencyState": "full", "inactivity": 1683298014.844345, "interfaceAddress": "10.3.0.1"}, {"routerId": "9.9.9.9", "priority": 1, "drState": "DR", "interfaceName": "Ethernet1", "adjacencyState": "full", "inactivity": 1683298014.844345, "interfaceAddress": "10.3.0.1"}]}}}, "BLAH": {"instList": {"777": {"ospfNeighborEntries": [{"routerId": "8.8.8.8", "priority": 1, "drState": "DR", "interfaceName": "Ethernet1", "adjacencyState": "full", "inactivity": 1683298014.844345, "interfaceAddress": "10.3.0.1"}]}}}}}'
+    # failing: Incorrect adjacency state - Expected: Full
+    - outcome: TESTS_FAILED
+      commands:
+        show ip ospf neighbor | json: '{"vrfs": {"default": {"instList": {"666": {"ospfNeighborEntries": [{"routerId": "7.7.7.7", "priority": 1, "drState": "DR", "interfaceName": "Ethernet1", "adjacencyState": "2-way", "inactivity": 1683298014.844345, "interfaceAddress": "10.3.0.1"}, {"routerId": "9.9.9.9", "priority": 1, "drState": "DR", "interfaceName": "Ethernet1", "adjacencyState": "full", "inactivity": 1683298014.844345, "interfaceAddress": "10.3.0.1"}]}}}, "BLAH": {"instList": {"777": {"ospfNeighborEntries": [{"routerId": "8.8.8.8", "priority": 1, "drState": "DR", "interfaceName": "Ethernet1", "adjacencyState": "down", "inactivity": 1683298014.844345, "interfaceAddress": "10.3.0.1"}]}}}}}'
+    # skipped: OSPF not configured
+    - outcome: OK
+      commands:
+        show ip ospf neighbor | json: '{"vrfs": {}}'
+    # skipped: No OSPF neighbor detected
+    - outcome: OK
+      commands:
+        show ip ospf neighbor | json: '{"vrfs": {"default": {"instList": {"666": {"ospfNeighborEntries": []}}}, "BLAH": {"instList": {"777": {"ospfNeighborEntries": []}}}}}'

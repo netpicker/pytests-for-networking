@@ -1,0 +1,21 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_mlag_interfaces:
+    - outcome: OK
+      commands:
+        show mlag | json: '{"state": "active", "mlagPorts": {"Disabled": 0, "Configured": 0, "Inactive": 0, "Active-partial": 0, "Active-full": 1}}'
+    # failing: MLAG status is not ok - Inactive Ports: 1 Partial Active Ports: 1
+    - outcome: TESTS_FAILED
+      commands:
+        show mlag | json: '{"state": "active", "mlagPorts": {"Disabled": 0, "Configured": 0, "Inactive": 1, "Active-partial": 1, "Active-full": 1}}'
+    # skipped: MLAG is disabled
+    - outcome: OK
+      commands:
+        show mlag | json: '{"state": "disabled"}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show mlag | json: '% Invalid input'

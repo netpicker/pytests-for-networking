@@ -1,0 +1,20 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_svi:
+    - outcome: OK
+      commands:
+        show ip interface brief | json: '{"interfaces": {"Vlan42": {"name": "Vlan42", "interfaceStatus": "connected", "interfaceAddress": {"ipAddr": {"maskLen": 24, "address": "11.11.11.11"}}, "ipv4Routable240": false, "lineProtocolStatus": "up", "mtu": 1500}}}'
+    - outcome: TESTS_FAILED
+      commands:
+        show ip interface brief | json: '{"interfaces": {"Vlan42": {"name": "Vlan42", "interfaceStatus": "notconnect", "interfaceAddress": {"ipAddr": {"maskLen": 24, "address": "11.11.11.11"}}, "ipv4Routable240": false, "lineProtocolStatus": "lowerLayerDown", "mtu": 1500}}}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show ip interface brief | json: '% Invalid input'
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show clock | json: '{}'

@@ -1,0 +1,25 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_ptp_offset:
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "DCS-7280SR-48C6", "version": "4.32.2F"}'
+        show ptp monitor | json: '{"monitorEnabled": true, "ptpMode": "ptpBoundaryClock", "offsetFromMasterThreshold": 250, "meanPathDelayThreshold": 1500, "ptpMonitorData": [{"intf": "Ethernet27/1", "realLastSyncTime": 1708599815611398400, "lastSyncSeqId": 44413, "offsetFromMaster": 2, "meanPathDelay": 105, "skew": 1.000001614}, {"intf": "Ethernet27/1", "realLastSyncTime": 1708599815486101500, "lastSyncSeqId": 44412, "offsetFromMaster": -13, "meanPathDelay": 105, "skew": 1.000001614}]}'
+    # failing: Timing offset from master is greater than +/- 1000ns
+    - outcome: TESTS_FAILED
+      commands:
+        show version | json: '{"modelName": "DCS-7280SR-48C6", "version": "4.32.2F"}'
+        show ptp monitor | json: '{"monitorEnabled": true, "ptpMode": "ptpBoundaryClock", "offsetFromMasterThreshold": 250, "meanPathDelayThreshold": 1500, "ptpMonitorData": [{"intf": "Ethernet27/1", "realLastSyncTime": 1708599815611398400, "lastSyncSeqId": 44413, "offsetFromMaster": 1200, "meanPathDelay": 105, "skew": 1.000001614}, {"intf": "Ethernet27/1", "realLastSyncTime": 1708599815486101500, "lastSyncSeqId": 44412, "offsetFromMaster": -1300, "meanPathDelay": 105, "skew": 1.000001614}]}'
+    # skipped: PTP is not configured
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "DCS-7280SR-48C6", "version": "4.32.2F"}'
+        show ptp monitor | json: '{"monitorEnabled": true, "ptpMonitorData": []}'
+    # skipped: not supported on cEOSLab
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "cEOSLab", "version": "4.32.2F"}'
+        show ptp monitor | json: '{"monitorEnabled": true, "ptpMode": "ptpBoundaryClock", "offsetFromMasterThreshold": 250, "meanPathDelayThreshold": 1500, "ptpMonitorData": [{"intf": "Ethernet27/1", "realLastSyncTime": 1708599815611398400, "lastSyncSeqId": 44413, "offsetFromMaster": 2, "meanPathDelay": 105, "skew": 1.000001614}, {"intf": "Ethernet27/1", "realLastSyncTime": 1708599815486101500, "lastSyncSeqId": 44412, "offsetFromMaster": -13, "meanPathDelay": 105, "skew": 1.000001614}]}'

@@ -1,0 +1,25 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_ospf_max_lsa:
+    - outcome: OK
+      commands:
+        show ip ospf | json: '{"vrfs": {"default": {"instList": {"1": {"instanceId": 1, "maxLsaInformation": {"maxLsa": 12000, "maxLsaThreshold": 75}, "routerId": "1.1.1.1", "lsaInformation": {"lsaArrivalInterval": 1000, "lsaStartInterval": 1000, "lsaHoldInterval": 5000, "lsaMaxWaitInterval": 5000, "numLsa": 9}}}}, "TEST": {"instList": {"10": {"instanceId": 10, "maxLsaInformation": {"maxLsa": 1000, "maxLsaThreshold": 75}, "routerId": "20.20.20.20", "lsaInformation": {"lsaArrivalInterval": 1000, "lsaStartInterval": 1000, "lsaHoldInterval": 5000, "lsaMaxWaitInterval": 5000, "numLsa": 5}}}}}}'
+    # passing: LSA limit disabled on one instance
+    - outcome: OK
+      commands:
+        show ip ospf | json: '{"vrfs": {"default": {"instList": {"64580": {"maxLsaInformation": {"maxLsa": 0, "maxLsaThreshold": 75}, "lsaInformation": {"numLsa": 16}}, "1": {"maxLsaInformation": {"maxLsa": 1000, "maxLsaThreshold": 75}, "lsaInformation": {"numLsa": 16}}}}}}'
+    # failing: Crossed the maximum LSA threshold
+    - outcome: TESTS_FAILED
+      commands:
+        show ip ospf | json: '{"vrfs": {"default": {"instList": {"1": {"instanceId": 1, "maxLsaInformation": {"maxLsa": 12000, "maxLsaThreshold": 75}, "routerId": "1.1.1.1", "lsaInformation": {"lsaArrivalInterval": 1000, "lsaStartInterval": 1000, "lsaHoldInterval": 5000, "lsaMaxWaitInterval": 5000, "numLsa": 11500}}}}, "TEST": {"instList": {"10": {"instanceId": 10, "maxLsaInformation": {"maxLsa": 1000, "maxLsaThreshold": 75}, "routerId": "20.20.20.20", "lsaInformation": {"lsaArrivalInterval": 1000, "lsaStartInterval": 1000, "lsaHoldInterval": 5000, "lsaMaxWaitInterval": 5000, "numLsa": 1500}}}}}}'
+    # failing: Current number of LSAs not found
+    - outcome: TESTS_FAILED
+      commands:
+        show ip ospf | json: '{"vrfs": {"default": {"instList": {"1": {"instanceId": 1, "maxLsaInformation": {"maxLsa": 12000, "maxLsaThreshold": 75}, "routerId": "1.1.1.1"}}}}}'
+    # skipped: OSPF not configured
+    - outcome: OK
+      commands:
+        show ip ospf | json: '{"vrfs": {}}'

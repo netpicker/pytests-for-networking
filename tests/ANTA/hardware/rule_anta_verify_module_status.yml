@@ -1,0 +1,26 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_module_status:
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "DCS-7808-CH", "version": "4.31.1F"}'
+        show module | json: '{"modules": {"1": {"status": "active", "modelName": "SUP"}, "2": {"status": "standby", "modelName": "SUP"}, "3": {"status": "ok", "modelName": "LC"}}}'
+        show module power | json: '{"modules": {"Linecard3": {"risers": {"13": {"powerGood": true}}}}}'
+    - outcome: TESTS_FAILED
+      commands:
+        show version | json: '{"modelName": "DCS-7808-CH", "version": "4.31.1F"}'
+        show module | json: '{"modules": {"1": {"status": "active", "modelName": "SUP"}, "2": {"status": "poweredOff", "modelName": "SUP"}, "Fabric1": {"status": "failed", "modelName": "FAB-BAD-1"}}}'
+        show module power | json: '{"modules": {"Linecard3": {"risers": {"6": {"powerGood": false}}}}}'
+    # skipped: fixed-configuration switch
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "DCS-7808-CH", "version": "4.31.1F"}'
+        show module | json: '% Incomplete command (at token 1: ''module'')'
+        show module power | json: '% Incomplete command (at token 1: ''module'')'
+    # skipped: platform not supported
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "cEOSLab", "version": "4.31.1F"}'

@@ -1,0 +1,25 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_bgp_peers_health_ribd:
+    - outcome: OK
+      commands:
+        show ip bgp neighbors vrf all | json: '{"vrfs": {"default": {"peerList": [{"peerAddress": "10.100.0.8", "state": "Established", "peerTcpInfo": {"outputQueueLength": 0, "inputQueueLength": 0}}]}, "MGMT": {"peerList": [{"peerAddress": "10.100.0.9", "state": "Established", "peerTcpInfo": {"outputQueueLength": 0, "inputQueueLength": 0}}]}}}'
+    # failing: Incorrect session state
+    - outcome: TESTS_FAILED
+      commands:
+        show ip bgp neighbors vrf all | json: '{"vrfs": {"default": {"peerList": [{"peerAddress": "10.100.0.8", "state": "Active", "peerTcpInfo": {"outputQueueLength": 0, "inputQueueLength": 0}}]}, "MGMT": {"peerList": [{"peerAddress": "10.100.0.9", "state": "Active", "peerTcpInfo": {"outputQueueLength": 0, "inputQueueLength": 0}}]}}}'
+    # failing: Session has non-empty message queues
+    - outcome: TESTS_FAILED
+      commands:
+        show ip bgp neighbors vrf all | json: '{"vrfs": {"default": {"peerList": [{"peerAddress": "10.100.0.8", "state": "Established", "peerTcpInfo": {"outputQueueLength": 10, "inputQueueLength": 5}}]}, "MGMT": {"peerList": [{"peerAddress": "10.100.0.9", "state": "Established", "peerTcpInfo": {"outputQueueLength": 0, "inputQueueLength": 0}}]}}}'
+    # passing: no BGP configured
+    - outcome: OK
+      commands:
+        show ip bgp neighbors vrf all | json: '{"vrfs": {}}'
+    # failing: BGP inactive
+    - outcome: TESTS_FAILED
+      commands:
+        show ip bgp neighbors vrf all | json: '% BGP inactive'

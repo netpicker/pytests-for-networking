@@ -1,0 +1,17 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_stp_counters:
+    - outcome: OK
+      commands:
+        show spanning-tree counters | json: '{"interfaces": {"Ethernet10": {"bpduSent": 99, "bpduReceived": 0, "bpduTaggedError": 0, "bpduOtherError": 0, "bpduRateLimitCount": 0}}}'
+    # failing: STP BPDU packet tagged errors count mismatch
+    - outcome: TESTS_FAILED
+      commands:
+        show spanning-tree counters | json: '{"interfaces": {"Ethernet10": {"bpduSent": 201, "bpduReceived": 0, "bpduTaggedError": 3, "bpduOtherError": 0, "bpduRateLimitCount": 0}, "Ethernet11": {"bpduSent": 99, "bpduReceived": 0, "bpduTaggedError": 3, "bpduOtherError": 0, "bpduRateLimitCount": 0}}}'
+    # failing: STP BPDU packet other errors count mismatch
+    - outcome: TESTS_FAILED
+      commands:
+        show spanning-tree counters | json: '{"interfaces": {"Ethernet10": {"bpduSent": 201, "bpduReceived": 0, "bpduTaggedError": 0, "bpduOtherError": 3, "bpduRateLimitCount": 0}, "Ethernet11": {"bpduSent": 99, "bpduReceived": 0, "bpduTaggedError": 0, "bpduOtherError": 6, "bpduRateLimitCount": 0}}}'

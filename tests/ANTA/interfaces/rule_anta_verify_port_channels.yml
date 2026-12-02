@@ -1,0 +1,20 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_port_channels:
+    - outcome: OK
+      commands:
+        show port-channel | json: '{"portChannels": {"Port-Channel42": {"recircFeature": [], "maxWeight": 16, "minSpeed": "0 gbps", "rxPorts": {}, "currWeight": 0, "minLinks": 0, "inactivePorts": {}, "activePorts": {}, "inactiveLag": false}}}'
+    - outcome: TESTS_FAILED
+      commands:
+        show port-channel | json: '{"portChannels": {"Port-Channel42": {"recircFeature": [], "maxWeight": 16, "minSpeed": "0 gbps", "rxPorts": {}, "currWeight": 0, "minLinks": 0, "inactivePorts": {"Ethernet8": {"reasonUnconfigured": "waiting for LACP response"}}, "activePorts": {}, "inactiveLag": false}}}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show port-channel | json: '% Invalid input'
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show clock | json: '{}'

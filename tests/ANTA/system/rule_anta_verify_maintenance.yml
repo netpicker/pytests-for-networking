@@ -1,0 +1,22 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_maintenance:
+    # pass: maintenance mode disabled
+    - outcome: OK
+      commands:
+        show maintenance | json: '{"units": {}, "interfaces": {}, "vrfs": {}, "warnings": ["Maintenance Mode is disabled."]}'
+    # pass: units active
+    - outcome: OK
+      commands:
+        show maintenance | json: '{"units": {"mlag": {"state": "active", "adminState": "active", "stateChangeTime": 0.0, "onBootMaintenance": false, "intfsViolatingTrafficThreshold": false, "aggInBpsRate": 0, "aggOutBpsRate": 0}, "System": {"state": "active", "adminState": "active", "stateChangeTime": 0.0, "onBootMaintenance": false, "intfsViolatingTrafficThreshold": false, "aggInBpsRate": 0, "aggOutBpsRate": 0}}, "interfaces": {}, "vrfs": {}}'
+    # fail: Units under maintenance: 'mlag' / Units entering maintenance: 'System' / Possible causes: 'Quiesce is configured'
+    - outcome: TESTS_FAILED
+      commands:
+        show maintenance | json: '{"units": {"mlag": {"state": "underMaintenance", "adminState": "underMaintenance", "stateChangeTime": 0.0, "onBootMaintenance": false, "intfsViolatingTrafficThreshold": false, "aggInBpsRate": 0, "aggOutBpsRate": 0}, "System": {"state": "maintenanceModeEnter", "adminState": "underMaintenance", "stateChangeTime": 0.0, "onBootMaintenance": false, "intfsViolatingTrafficThreshold": false, "aggInBpsRate": 0, "aggOutBpsRate": 0}}, "interfaces": {}, "vrfs": {}}'
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show hostname | json: '{}'

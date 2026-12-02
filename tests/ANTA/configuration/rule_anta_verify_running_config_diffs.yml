@@ -1,0 +1,23 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_running_config_diffs:
+    # pass: no diffs
+    - outcome: OK
+      commands:
+        show running-config diffs: ''
+    # fail: the diff itself is the message
+    - outcome: TESTS_FAILED
+      commands:
+        show running-config diffs: |
+          --- flash:/startup-config
+          +++ system:/running-config
+          @@ -3,6 +3,7 @@
+           hostname leaf1
+          +ntp server 10.0.0.1
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show hostname | json: '{}'

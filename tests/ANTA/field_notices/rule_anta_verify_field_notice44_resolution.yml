@@ -1,0 +1,23 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_field_notice44_resolution:
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "DCS-7280QRA-C36S", "version": "4.31.1F"}'
+        show version detail | json: '{"imageFormatVersion": "1.0", "uptime": 1109144.35, "modelName": "DCS-7280QRA-C36S", "details": {"deviations": [], "components": [{"name": "Aboot", "version": "Aboot-norcal6-8.0.0-3255441"}]}}'
+    - outcome: TESTS_FAILED
+      commands:
+        show version | json: '{"modelName": "DCS-7280SR2K-48C6-M-F", "version": "4.31.1F"}'
+        show version detail | json: '{"imageFormatVersion": "1.0", "uptime": 1109144.35, "modelName": "DCS-7280SR2K-48C6-M-F", "details": {"deviations": [], "components": [{"name": "Aboot", "version": "Aboot-norcal6-6.1.1-3255441"}]}}'
+    # skipped: model not impacted
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "DCS-7050CX4-24D8", "version": "4.31.1F"}'
+        show version detail | json: '{"imageFormatVersion": "1.0", "uptime": 1109144.35, "modelName": "DCS-7050CX4-24D8", "details": {"deviations": [], "components": [{"name": "Aboot", "version": "Aboot-norcal8-8.0.0-3255441"}]}}'
+    # skipped: platform not supported
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "cEOSLab", "version": "4.31.1F"}'

@@ -1,0 +1,38 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_interfaces_optics_receive_power:
+    - outcome: OK
+      commands:
+        show interfaces transceiver dom thresholds | json: '{"interfaces": {"Ethernet1/1": {"displayName": "Ethernet1/1"}, "Ethernet2/1": {"displayName": "Ethernet2/1", "vendorSn": "TEST5DA", "mediaType": "100GBASE-SR4", "parameters": {"rxPower": {"unit": "dBm", "channels": {"1": -30, "2": -0.09972101229705288, "3": -0.31236951802751634, "4": -1.4630178822382547}, "threshold": {"lowAlarm": -13.29754146925876, "lowAlarmOverridden": false, "lowWarn": -10.301183562535002, "lowWarnOverridden": false}}}}, "Ethernet3/1": {"displayName": "Ethernet3/1"}, "Ethernet7/1": {"displayName": "Ethernet7/1", "vendorSn": "TEST8M", "mediaType": "40GBASE-SR4", "parameters": {"rxPower": {"unit": "dBm", "channels": {"1": -30, "2": -2.3657200643706275, "3": -23.2242819530859, "4": -2.7018749283906445}, "threshold": {"lowAlarm": -25.502636844309393, "lowAlarmOverridden": false, "lowWarn": -9.500071430798577, "lowWarnOverridden": false}}}}}}'
+        show interfaces description | json: '{"interfaceDescriptions": {"Ethernet1/1": {"description": "", "lineProtocolStatus": "up", "interfaceStatus": "up"}, "Ethernet2/1": {"description": "To_HS-154", "lineProtocolStatus": "up", "interfaceStatus": "up"}, "Ethernet3/1": {"description": "", "lineProtocolStatus": "down", "interfaceStatus": "down"}, "Ethernet7/1": {"description": "GZ_CMCC_v6", "lineProtocolStatus": "down", "interfaceStatus": "down"}}}'
+        show version | json: '{"modelName": "DCS-7280SR3-48YC8"}'
+    - outcome: TESTS_FAILED
+      commands:
+        show interfaces transceiver dom thresholds | json: '{"interfaces": {"Ethernet1/1": {"displayName": "Ethernet1/1", "mediaType": "100GBASE-SR4", "parameters": {"rxPower": {"unit": "dBm", "channels": {"1": -12.0}, "threshold": {"lowAlarm": -13.0}}}}}}'
+        show interfaces description | json: '{"interfaceDescriptions": {"Ethernet1/1": {"description": "Proactive failure test", "lineProtocolStatus": "up", "interfaceStatus": "up"}}}'
+        show version | json: '{"modelName": "DCS-7280SR3-48YC8"}'
+    # skipped: not supported on cEOSLab
+    - outcome: OK
+      commands:
+        show interfaces transceiver dom thresholds | json: '{"interfaces": {"Ethernet1/1": {"displayName": "Ethernet1/1"}, "Ethernet2/1": {"displayName": "Ethernet2/1", "vendorSn": "TEST5DA", "mediaType": "100GBASE-SR4", "parameters": {"rxPower": {"unit": "dBm", "channels": {"1": -30, "2": -0.09972101229705288, "3": -0.31236951802751634, "4": -1.4630178822382547}, "threshold": {"lowAlarm": -13.29754146925876, "lowAlarmOverridden": false, "lowWarn": -10.301183562535002, "lowWarnOverridden": false}}}}, "Ethernet3/1": {"displayName": "Ethernet3/1"}, "Ethernet7/1": {"displayName": "Ethernet7/1", "vendorSn": "TEST8M", "mediaType": "40GBASE-SR4", "parameters": {"rxPower": {"unit": "dBm", "channels": {"1": -30, "2": -2.3657200643706275, "3": -23.2242819530859, "4": -2.7018749283906445}, "threshold": {"lowAlarm": -25.502636844309393, "lowAlarmOverridden": false, "lowWarn": -9.500071430798577, "lowWarnOverridden": false}}}}}}'
+        show interfaces description | json: '{"interfaceDescriptions": {"Ethernet1/1": {"description": "", "lineProtocolStatus": "up", "interfaceStatus": "up"}, "Ethernet2/1": {"description": "To_HS-154", "lineProtocolStatus": "up", "interfaceStatus": "up"}, "Ethernet3/1": {"description": "", "lineProtocolStatus": "down", "interfaceStatus": "down"}, "Ethernet7/1": {"description": "GZ_CMCC_v6", "lineProtocolStatus": "down", "interfaceStatus": "down"}}}'
+        show version | json: '{"modelName": "cEOSLab"}'
+    # success: no threshold data
+    - outcome: OK
+      commands:
+        show interfaces transceiver dom thresholds | json: '{"interfaces": {"Ethernet1/1": {"displayName": "Ethernet1/1", "vendorSn": "TEST1GSX", "mediaType": "1000BASE-SX", "parameters": {"rxPower": {"unit": "dBm", "channels": {"1": -5.0}}}}, "Ethernet2/1": {"displayName": "Ethernet2/1", "vendorSn": "TEST5DA", "mediaType": "100GBASE-SR4", "parameters": {"rxPower": {"unit": "dBm", "channels": {"1": -2.6, "2": -2.3, "3": -2.2, "4": -2.7}, "threshold": {"lowAlarm": -12.5, "lowAlarmOverridden": false, "lowWarn": -9.5, "lowWarnOverridden": false}}}}}}'
+        show interfaces description | json: '{"interfaceDescriptions": {"Ethernet1/1": {"description": "", "lineProtocolStatus": "up", "interfaceStatus": "up"}, "Ethernet2/1": {"description": "", "lineProtocolStatus": "up", "interfaceStatus": "up"}}}'
+        show version | json: '{"modelName": "DCS-7280SR3-48YC8"}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show interfaces transceiver dom thresholds | json: '% Invalid input'
+        show interfaces description | json: '{"interfaceDescriptions": {"Ethernet1/1": {"description": "", "lineProtocolStatus": "up", "interfaceStatus": "up"}, "Ethernet2/1": {"description": "To_HS-154", "lineProtocolStatus": "up", "interfaceStatus": "up"}, "Ethernet3/1": {"description": "", "lineProtocolStatus": "down", "interfaceStatus": "down"}, "Ethernet7/1": {"description": "GZ_CMCC_v6", "lineProtocolStatus": "down", "interfaceStatus": "down"}}}'
+        show version | json: '{"modelName": "DCS-7280SR3-48YC8"}'
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show clock | json: '{}'

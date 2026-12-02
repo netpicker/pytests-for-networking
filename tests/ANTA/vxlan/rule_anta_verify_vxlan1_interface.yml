@@ -1,0 +1,17 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_vxlan1_interface:
+    - outcome: OK
+      commands:
+        show interfaces description | json: '{"interfaceDescriptions": {"Vxlan1": {"lineProtocolStatus": "up", "interfaceStatus": "up"}}}'
+    # failing: Incorrect Line protocol status/Status
+    - outcome: TESTS_FAILED
+      commands:
+        show interfaces description | json: '{"interfaceDescriptions": {"Vxlan1": {"lineProtocolStatus": "down", "interfaceStatus": "up"}}}'
+    # skipped: Interface: Vxlan1 - Not configured
+    - outcome: OK
+      commands:
+        show interfaces description | json: '{"interfaceDescriptions": {"Loopback0": {"lineProtocolStatus": "up", "interfaceStatus": "up"}}}'

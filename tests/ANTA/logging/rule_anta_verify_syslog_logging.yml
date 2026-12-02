@@ -1,0 +1,44 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_syslog_logging:
+    # pass
+    - outcome: OK
+      commands:
+        show logging: |
+          Syslog logging: enabled
+          Buffer logging: level debugging
+          Console logging: level errors
+          Persistent logging: disabled
+          Monitor logging: level errors
+
+          External configuration:
+              active:
+              inactive:
+
+          Facility                   Severity            Effective Severity
+          --------------------       -------------       ------------------
+          aaa                        debugging           debugging
+    # fail: Syslog logging is disabled
+    - outcome: TESTS_FAILED
+      commands:
+        show logging: |
+          Syslog logging: disabled
+          Buffer logging: level debugging
+          Console logging: level errors
+          Persistent logging: disabled
+          Monitor logging: level errors
+
+          External configuration:
+              active:
+              inactive:
+
+          Facility                   Severity            Effective Severity
+          --------------------       -------------       ------------------
+          aaa                        debugging           debugging
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show hostname | json: '{}'

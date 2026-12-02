@@ -1,0 +1,20 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_l3_mtu:
+    - outcome: OK
+      commands:
+        show interfaces | json: '{"interfaces": {"Ethernet2": {"name": "Ethernet2", "forwardingModel": "routed", "lineProtocolStatus": "up", "interfaceStatus": "connected", "hardware": "ethernet", "mtu": 1500, "l3MtuConfigured": true, "l2Mru": 0}, "Ethernet10": {"name": "Ethernet10", "forwardingModel": "bridged", "lineProtocolStatus": "up", "interfaceStatus": "connected", "hardware": "ethernet", "mtu": 1500, "l3MtuConfigured": false, "l2Mru": 0}, "Management1/1": {"name": "Management0", "forwardingModel": "routed", "lineProtocolStatus": "up", "interfaceStatus": "connected", "hardware": "ethernet", "mtu": 1500, "l3MtuConfigured": false, "l2Mru": 0}, "Port-Channel2": {"name": "Port-Channel2", "forwardingModel": "bridged", "lineProtocolStatus": "lowerLayerDown", "interfaceStatus": "notconnect", "hardware": "portChannel", "mtu": 1500, "l3MtuConfigured": false, "l2Mru": 0}, "Loopback0": {"name": "Loopback0", "forwardingModel": "routed", "lineProtocolStatus": "up", "interfaceStatus": "connected", "hardware": "loopback", "mtu": 65535, "l3MtuConfigured": false, "l2Mru": 0}, "Vxlan1": {"name": "Vxlan1", "forwardingModel": "bridged", "lineProtocolStatus": "down", "interfaceStatus": "notconnect", "hardware": "vxlan", "mtu": 0, "l3MtuConfigured": false, "l2Mru": 0}}}'
+    - outcome: TESTS_FAILED
+      commands:
+        show interfaces | json: '{"interfaces": {"Ethernet2": {"name": "Ethernet2", "forwardingModel": "routed", "lineProtocolStatus": "up", "interfaceStatus": "connected", "hardware": "ethernet", "mtu": 1600, "l3MtuConfigured": true, "l2Mru": 0}, "Ethernet10": {"name": "Ethernet10", "forwardingModel": "routed", "lineProtocolStatus": "up", "interfaceStatus": "connected", "hardware": "ethernet", "mtu": 1500, "l3MtuConfigured": false, "l2Mru": 0}, "Management0": {"name": "Management0", "forwardingModel": "routed", "lineProtocolStatus": "up", "interfaceStatus": "connected", "hardware": "ethernet", "mtu": 1500, "l3MtuConfigured": false, "l2Mru": 0}, "Port-Channel2": {"name": "Port-Channel2", "forwardingModel": "bridged", "lineProtocolStatus": "lowerLayerDown", "interfaceStatus": "notconnect", "hardware": "portChannel", "mtu": 1500, "l3MtuConfigured": false, "l2Mru": 0}, "Loopback0": {"name": "Loopback0", "forwardingModel": "routed", "lineProtocolStatus": "up", "interfaceStatus": "connected", "hardware": "loopback", "mtu": 65535, "l3MtuConfigured": false, "l2Mru": 0}, "Vxlan1": {"name": "Vxlan1", "forwardingModel": "bridged", "lineProtocolStatus": "down", "interfaceStatus": "notconnect", "hardware": "vxlan", "mtu": 0, "l3MtuConfigured": false, "l2Mru": 0}}}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show interfaces | json: '% Invalid input'
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show clock | json: '{}'

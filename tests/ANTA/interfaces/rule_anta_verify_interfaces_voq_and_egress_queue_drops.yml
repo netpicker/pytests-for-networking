@@ -1,0 +1,33 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_interfaces_voq_and_egress_queue_drops:
+    - outcome: OK
+      commands:
+        show interfaces counters queue drops | json: '{"interfaces": {"Ethernet48": {"trafficClasses": {"TC0": {"ingressVoqCounters": {"countersSum": {"droppedPackets": 0}}, "egressQueueCounters": {"countersSum": {"droppedPackets": 0}}}, "TC1": {"ingressVoqCounters": {"countersSum": {"droppedPackets": 0}}, "egressQueueCounters": {"countersSum": {"droppedPackets": 0}}}}}, "Ethernet49": {"trafficClasses": {"TC0": {"ingressVoqCounters": {"countersSum": {"droppedPackets": 0}}, "egressQueueCounters": {"countersSum": {"droppedPackets": 0}}}, "TC1": {"ingressVoqCounters": {"countersSum": {"droppedPackets": 0}}, "egressQueueCounters": {"countersSum": {"droppedPackets": 0}}}}}}}'
+        show version | json: '{"modelName": "DCS-7280SR3-48YC8"}'
+    - outcome: TESTS_FAILED
+      commands:
+        show interfaces counters queue drops | json: '{"interfaces": {"Ethernet48": {"trafficClasses": {"TC0": {"ingressVoqCounters": {"countersSum": {"droppedPackets": 3}}, "egressQueueCounters": {"countersSum": {"droppedPackets": 0}}}, "TC1": {"ingressVoqCounters": {"countersSum": {"droppedPackets": 4}}, "egressQueueCounters": {"countersSum": {"droppedPackets": 5}}}}}, "Ethernet49": {"trafficClasses": {"TC0": {"ingressVoqCounters": {"countersSum": {"droppedPackets": 5}}, "egressQueueCounters": {"countersSum": {"droppedPackets": 6}}}, "TC1": {"ingressVoqCounters": {"countersSum": {"droppedPackets": 7}}, "egressQueueCounters": {"countersSum": {"droppedPackets": 7}}}}}}}'
+        show version | json: '{"modelName": "DCS-7280SR3-48YC8"}'
+    # skipped: not supported on cEOSLab
+    - outcome: OK
+      commands:
+        show interfaces counters queue drops | json: '{"interfaces": {"Ethernet48": {"trafficClasses": {"TC0": {"ingressVoqCounters": {"countersSum": {"droppedPackets": 0}}, "egressQueueCounters": {"countersSum": {"droppedPackets": 0}}}, "TC1": {"ingressVoqCounters": {"countersSum": {"droppedPackets": 0}}, "egressQueueCounters": {"countersSum": {"droppedPackets": 0}}}}}, "Ethernet49": {"trafficClasses": {"TC0": {"ingressVoqCounters": {"countersSum": {"droppedPackets": 0}}, "egressQueueCounters": {"countersSum": {"droppedPackets": 0}}}, "TC1": {"ingressVoqCounters": {"countersSum": {"droppedPackets": 0}}, "egressQueueCounters": {"countersSum": {"droppedPackets": 0}}}}}}}'
+        show version | json: '{"modelName": "cEOSLab"}'
+    # skipped: command not supported on this hardware
+    - outcome: OK
+      commands:
+        show interfaces counters queue drops | json: '% Incomplete command (at token 4: ''drops'')'
+        show version | json: '{"modelName": "DCS-7280SR3-48YC8"}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show interfaces counters queue drops | json: '% Invalid input'
+        show version | json: '{"modelName": "DCS-7280SR3-48YC8"}'
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show clock | json: '{}'

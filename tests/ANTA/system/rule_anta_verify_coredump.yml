@@ -1,0 +1,18 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_coredump:
+    # pass: only a minidump
+    - outcome: OK
+      commands:
+        show system coredump | json: '{"mode": "compressedDeferred", "coreFiles": ["minidump"]}'
+    # fail: Core dump(s) have been found: core.2344.1584483862.Mlag.gz, core.23101.1584483867.Mlag.gz
+    - outcome: TESTS_FAILED
+      commands:
+        show system coredump | json: '{"mode": "compressedDeferred", "coreFiles": ["minidump", "core.2344.1584483862.Mlag.gz", "core.23101.1584483867.Mlag.gz"]}'
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show hostname | json: '{}'

@@ -1,0 +1,22 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_hardware_entropy:
+    # success
+    - outcome: OK
+      commands:
+        show management security | json: '{"cpuModel": "2.20GHz", "cryptoModule": "Crypto Module v3.0", "hardwareEntropyEnabled": true, "blockedNetworkProtocols": []}'
+    # failure
+    - outcome: TESTS_FAILED
+      commands:
+        show management security | json: '{"cpuModel": "2.20GHz", "cryptoModule": "Crypto Module v3.0", "hardwareEntropyEnabled": false, "blockedNetworkProtocols": []}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show management security | json: '% Invalid input'
+    # unsupported command: skipped
+    - outcome: OK
+      commands:
+        show management security | json: '% Unavailable command (not supported on this hardware platform)'

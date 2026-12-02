@@ -1,0 +1,26 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_reload_cause:
+    # pass: no reload cause
+    - outcome: OK
+      commands:
+        show reload cause | json: '{"kernelCrashData": [], "resetCauses": [], "full": false}'
+    # pass: reload requested by the user
+    - outcome: OK
+      commands:
+        show reload cause | json: '{"resetCauses": [{"recommendedAction": "No action necessary.", "description": "Reload requested by the user.", "timestamp": 1683186892.0, "debugInfoIsDir": false}], "full": false}'
+    # fail: Invalid reload cause -  Expected: 'Reload requested by the user.', 'Reload requested after FPGA upgrade' Actual: 'Reload after crash.'
+    - outcome: TESTS_FAILED
+      commands:
+        show reload cause | json: '{"resetCauses": [{"recommendedAction": "No action necessary.", "description": "Reload after crash.", "timestamp": 1683186892.0, "debugInfoIsDir": false}], "full": false}'
+    # error: reload cause not available
+    - outcome: TESTS_FAILED
+      commands:
+        show reload cause | json: '{"full": false}'
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show hostname | json: '{}'

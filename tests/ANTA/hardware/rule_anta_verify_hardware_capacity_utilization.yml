@@ -1,0 +1,20 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_hardware_capacity_utilization:
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "DCS-7280CR3-32P4", "version": "4.31.1F"}'
+        show hardware capacity alert threshold | json: '{"thresholds": {"InLIF-PortDefault": {"configThreshold": 90, "configClearThreshold": 90, "defaultThreshold": 90}, "ISEM2": {"configThreshold": 90, "configClearThreshold": 90, "defaultThreshold": 90}}}'
+        show hardware capacity utilization percent exceed 90 | json: '{"tables": []}'
+    - outcome: TESTS_FAILED
+      commands:
+        show version | json: '{"modelName": "DCS-7280CR3-32P4", "version": "4.31.1F"}'
+        show hardware capacity alert threshold | json: '{"thresholds": {"InLIF-PortDefault": {"configThreshold": 90, "configClearThreshold": 90, "defaultThreshold": 90}, "ISEM2": {"configThreshold": 90, "configClearThreshold": 90, "defaultThreshold": 90}}}'
+        show hardware capacity utilization percent exceed 90 | json: '{"tables": [{"table": "InLIF", "feature": "PortDefault", "chip": "Fap14/0", "used": 241, "usedPercent": 94, "free": 15, "committed": 90, "maxLimit": 256, "highWatermark": 241, "sharedFeatures": []}, {"table": "ISEM3", "feature": "", "chip": "", "used": 20000, "usedPercent": 92, "free": 1587, "committed": 0, "maxLimit": 21587, "highWatermark": 20000, "sharedFeatures": []}]}'
+    # skipped: platform not supported
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "cEOSLab", "version": "4.31.1F"}'

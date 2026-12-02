@@ -1,0 +1,22 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_ntp:
+    # pass
+    - outcome: OK
+      commands:
+        show ntp status: |
+          synchronised to NTP server (10.0.0.1) at stratum 3
+             time correct to within 21 ms
+    # fail: NTP status mismatch - Expected: synchronised Actual: unsynchronised
+    - outcome: TESTS_FAILED
+      commands:
+        show ntp status: |
+          unsynchronised
+          poll interval unknown
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show hostname | json: '{}'

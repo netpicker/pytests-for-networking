@@ -1,0 +1,33 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_interface_utilization:
+    - outcome: OK
+      commands:
+        show interfaces counters rates | json: '{"interfaces": {"Ethernet1": {"inBpsRate": 100000000.0, "outBpsRate": 50000000.0}, "Ethernet2/1": {"inBpsRate": 20000000.0, "outBpsRate": 10000000.0}, "Ethernet3/1/1": {"inBpsRate": 5000000.0, "outBpsRate": 5000000.0}, "Port-Channel1": {"inBpsRate": 150000000.0, "outBpsRate": 150000000.0}, "Management0": {"inBpsRate": 1000000.0, "outBpsRate": 1000000.0}, "Ethernet1.100": {"inBpsRate": 500000.0, "outBpsRate": 1000000.0}, "Port-Channel1.200": {"inBpsRate": 1000000.0, "outBpsRate": 2000000.0}}}'
+        show interfaces status | json: '{"interfaceStatuses": {"Ethernet1": {"duplex": "duplexFull", "bandwidth": 1000000000}, "Ethernet2/1": {"duplex": "duplexFull", "bandwidth": 1000000000}, "Ethernet3/1/1": {"duplex": "duplexFull", "bandwidth": 1000000000}, "Port-Channel1": {"duplex": "duplexFull", "bandwidth": 2000000000}, "Management0": {"duplex": "duplexFull", "bandwidth": 1000000000}, "Ethernet1.100": {"duplex": "duplexFull", "bandwidth": 1000000000}, "Port-Channel1.200": {"duplex": "duplexFull", "bandwidth": 2000000000}}}'
+    - outcome: TESTS_FAILED
+      commands:
+        show interfaces counters rates | json: '{"interfaces": {"Ethernet1/1": {"inBpsRate": 10000000.0, "outBpsRate": 10000000.0}}}'
+        show interfaces status | json: '{"interfaceStatuses": {"Ethernet1/1": {"duplex": "duplexHalf", "bandwidth": 1000000000}}}'
+    # failure: utilization above the default 75% threshold
+    - outcome: TESTS_FAILED
+      commands:
+        show interfaces counters rates | json: '{"interfaces": {"Ethernet1": {"inBpsRate": 100000000.0, "outBpsRate": 50000000.0}, "Port-Channel5": {"inBpsRate": 1600000000.0, "outBpsRate": 800000000.0}}}'
+        show interfaces status | json: '{"interfaceStatuses": {"Ethernet1": {"duplex": "duplexFull", "bandwidth": 1000000000}, "Port-Channel5": {"duplex": "duplexFull", "bandwidth": 2000000000}}}'
+    # success: null bandwidth interface ignored
+    - outcome: OK
+      commands:
+        show interfaces counters rates | json: '{"interfaces": {"Ethernet1": {"inBpsRate": 0.0, "outBpsRate": 0.0}}}'
+        show interfaces status | json: '{"interfaceStatuses": {"Ethernet1": {"duplex": "duplexFull", "bandwidth": 0}}}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show interfaces counters rates | json: '% Invalid input'
+        show interfaces status | json: '{"interfaceStatuses": {"Ethernet1": {"duplex": "duplexFull", "bandwidth": 1000000000}, "Ethernet2/1": {"duplex": "duplexFull", "bandwidth": 1000000000}, "Ethernet3/1/1": {"duplex": "duplexFull", "bandwidth": 1000000000}, "Port-Channel1": {"duplex": "duplexFull", "bandwidth": 2000000000}, "Management0": {"duplex": "duplexFull", "bandwidth": 1000000000}, "Ethernet1.100": {"duplex": "duplexFull", "bandwidth": 1000000000}, "Port-Channel1.200": {"duplex": "duplexFull", "bandwidth": 2000000000}}}'
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show clock | json: '{}'

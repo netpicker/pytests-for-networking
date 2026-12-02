@@ -1,0 +1,29 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_adverse_drops:
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "DCS-7280CR3-32P4", "version": "4.31.1F"}'
+        show hardware counter drop rates | json: '{"dropEvents": {"Fap0": {"dropEvent": [{"counterName": "EpniAlignerError", "counterType": "Adverse", "dropCount": 0, "dropInLastMinute": 0, "dropInLastTenMinute": 0, "dropInLastOneHour": 0, "dropInLastOneDay": 0, "dropInLastOneWeek": 0}, {"counterName": "IngressPortDrop", "counterType": "Congestion", "dropCount": 12, "dropInLastMinute": 1, "dropInLastTenMinute": 2, "dropInLastOneHour": 3, "dropInLastOneDay": 4, "dropInLastOneWeek": 5}]}}}'
+        show platform fap mapping | json: '{"aradMappings": [{"fapName": "Fap0", "portMappings": {"2": {"interface": "Ethernet1/1"}}}]}'
+        show interfaces counters errors | json: '{"interfaceErrorCounters": {"Ethernet1/1": {"fcsErrors": 2, "alignmentErrors": 0, "frameTooLongs": 0, "frameTooShorts": 0, "symbolErrors": 0, "inErrors": 2, "outErrors": 0}}}'
+    - outcome: TESTS_FAILED
+      commands:
+        show version | json: '{"modelName": "DCS-7280CR3-32P4", "version": "4.31.1F"}'
+        show hardware counter drop rates | json: '{"dropEvents": {"Fap0": {"dropEvent": [{"counterName": "EpniAlignerError", "counterType": "Adverse", "dropCount": 7, "dropInLastMinute": 1, "dropInLastTenMinute": 2, "dropInLastOneHour": 3, "dropInLastOneDay": 4, "dropInLastOneWeek": 5}]}}}'
+        show platform fap mapping | json: '{"aradMappings": [{"fapName": "Fap0", "portMappings": {"2": {"interface": "Ethernet1/1"}}}]}'
+        show interfaces counters errors | json: '{"interfaceErrorCounters": {"Ethernet1/1": {"fcsErrors": 2, "alignmentErrors": 0, "frameTooLongs": 0, "frameTooShorts": 0, "symbolErrors": 0, "inErrors": 2, "outErrors": 0}}}'
+    # skipped: not a FAP-based platform
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "DCS-7280CR3-32P4", "version": "4.31.1F"}'
+        show hardware counter drop rates | json: '{"dropEvents": {}}'
+        show platform fap mapping | json: '% Invalid input (at token 2: ''fap'')'
+        show interfaces counters errors | json: '{"interfaceErrorCounters": {"Ethernet1/1": {"fcsErrors": 2, "alignmentErrors": 0, "frameTooLongs": 0, "frameTooShorts": 0, "symbolErrors": 0, "inErrors": 2, "outErrors": 0}}}'
+    # skipped: platform not supported
+    - outcome: OK
+      commands:
+        show version | json: '{"modelName": "cEOSLab", "version": "4.31.1F"}'

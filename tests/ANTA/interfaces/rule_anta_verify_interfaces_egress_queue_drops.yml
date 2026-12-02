@@ -1,0 +1,28 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_anta_verify_interfaces_egress_queue_drops:
+    - outcome: OK
+      commands:
+        show interfaces counters queue detail | json: '{"egressQueueCounters": {"interfaces": {"Ethernet1/1": {"ucastQueues": {"trafficClasses": {"TC0": {"dropPrecedences": {"DP0": {"droppedPackets": 0}}}, "TC1": {"dropPrecedences": {"DP0": {"droppedPackets": 0}}}}}, "mcastQueues": {"trafficClasses": {"TC0": {"dropPrecedences": {"DP0": {"droppedPackets": 0}}}, "TC1": {"dropPrecedences": {"DP0": {"droppedPackets": 0}}}}}}, "Ethernet2/1": {"ucastQueues": {"trafficClasses": {"TC0": {"dropPrecedences": {"DP0": {"droppedPackets": 0}}}, "TC1": {"dropPrecedences": {"DP0": {"droppedPackets": 0}}}}}, "mcastQueues": {"trafficClasses": {"TC0": {"dropPrecedences": {"DP0": {"droppedPackets": 0}}}, "TC1": {"dropPrecedences": {"DP0": {"droppedPackets": 0}}}}}}}}}'
+        show version | json: '{"modelName": "DCS-7280SR3-48YC8"}'
+    - outcome: TESTS_FAILED
+      commands:
+        show interfaces counters queue detail | json: '{"egressQueueCounters": {"interfaces": {"Ethernet1": {"ucastQueues": {"trafficClasses": {"TC0": {"dropPrecedences": {"DP0": {"droppedPackets": 2}}}, "TC1": {"dropPrecedences": {"DP0": {"droppedPackets": 0}}}}}, "mcastQueues": {"trafficClasses": {"TC0": {"dropPrecedences": {"DP0": {"droppedPackets": 0}}}, "TC1": {"dropPrecedences": {"DP0": {"droppedPackets": 3}}}}}}, "Ethernet2": {"ucastQueues": {"trafficClasses": {"TC0": {"dropPrecedences": {"DP0": {"droppedPackets": 0}}}, "TC1": {"dropPrecedences": {"DP0": {"droppedPackets": 2}}}}}, "mcastQueues": {"trafficClasses": {"TC0": {"dropPrecedences": {"DP0": {"droppedPackets": 3}}}, "TC1": {"dropPrecedences": {"DP0": {"droppedPackets": 0}}}}}}}}}'
+        show version | json: '{"modelName": "DCS-7280SR3-48YC8"}'
+    # skipped: not supported on cEOSLab
+    - outcome: OK
+      commands:
+        show interfaces counters queue detail | json: '{"egressQueueCounters": {"interfaces": {"Ethernet1/1": {"ucastQueues": {"trafficClasses": {"TC0": {"dropPrecedences": {"DP0": {"droppedPackets": 0}}}, "TC1": {"dropPrecedences": {"DP0": {"droppedPackets": 0}}}}}, "mcastQueues": {"trafficClasses": {"TC0": {"dropPrecedences": {"DP0": {"droppedPackets": 0}}}, "TC1": {"dropPrecedences": {"DP0": {"droppedPackets": 0}}}}}}, "Ethernet2/1": {"ucastQueues": {"trafficClasses": {"TC0": {"dropPrecedences": {"DP0": {"droppedPackets": 0}}}, "TC1": {"dropPrecedences": {"DP0": {"droppedPackets": 0}}}}}, "mcastQueues": {"trafficClasses": {"TC0": {"dropPrecedences": {"DP0": {"droppedPackets": 0}}}, "TC1": {"dropPrecedences": {"DP0": {"droppedPackets": 0}}}}}}}}}'
+        show version | json: '{"modelName": "cEOSLab"}'
+    # error: command failed / no JSON
+    - outcome: TESTS_FAILED
+      commands:
+        show interfaces counters queue detail | json: '% Invalid input'
+        show version | json: '{"modelName": "DCS-7280SR3-48YC8"}'
+    # not collected yet: skipped
+    - outcome: OK
+      commands:
+        show clock | json: '{}'
