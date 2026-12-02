@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,8 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifySnmpErrorCounters: The SNMP error counters are zero. '
-         'https://anta.arista.com/stable/api/tests/snmp/#anta.tests.snmp.VerifySnmpErrorCounters',
+    name='rule_anta_verify_snmp_error_counters',
     platform=['arista_eos'],
     commands=dict(
         show_snmp='show snmp | json',
@@ -59,6 +58,10 @@ def eos_output(commands, key, as_json=True):
 )
 def rule_anta_verify_snmp_error_counters(commands):
     # SNMP error counters to verify; None = all of them
+    """ANTA VerifySnmpErrorCounters: The SNMP error counters are zero.
+
+    https://anta.arista.com/stable/api/tests/snmp/#anta.tests.snmp.VerifySnmpErrorCounters
+    """
     ERROR_COUNTERS = None  # e.g. ["inVersionErrs", "inBadCommunityNames"]
     ALL_ERROR_COUNTERS = [
         "inVersionErrs", "inBadCommunityNames", "inBadCommunityUses", "inParseErrs", "outTooBigErrs",

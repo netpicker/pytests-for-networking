@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import high
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @high(
-    name='ANTA VerifyBGPPeersHealthRibd: all BGP peers established with empty TCP queues (ribd model). '
-         'https://anta.arista.com/stable/api/tests/routing.bgp/#anta.tests.routing.bgp.VerifyBGPPeersHealthRibd',
+    name='rule_anta_verify_bgp_peers_health_ribd',
     platform=['arista_eos'],
     commands=dict(show_ip_bgp_neighbors='show ip bgp neighbors vrf all | json'),
 )
 def rule_anta_verify_bgp_peers_health_ribd(commands):
+    """ANTA VerifyBGPPeersHealthRibd: all BGP peers established with empty TCP queues (ribd model).
+
+    https://anta.arista.com/stable/api/tests/routing.bgp/#anta.tests.routing.bgp.VerifyBGPPeersHealthRibd
+    """
     CHECK_TCP_QUEUES = True
 
     output = eos_output(commands, 'show_ip_bgp_neighbors')

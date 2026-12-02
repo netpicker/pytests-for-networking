@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import low
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,8 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @low(
-    name='ANTA VerifyLANZ: LANZ (Latency Analyzer) is enabled. '
-         'https://anta.arista.com/stable/api/tests/lanz/#anta.tests.lanz.VerifyLANZ',
+    name='rule_anta_verify_lanz',
     platform=['arista_eos'],
     commands=dict(
         show_queue_monitor_length_status='show queue-monitor length status | json',
@@ -59,6 +58,10 @@ def eos_output(commands, key, as_json=True):
     ),
 )
 def rule_anta_verify_lanz(commands):
+    """ANTA VerifyLANZ: LANZ (Latency Analyzer) is enabled.
+
+    https://anta.arista.com/stable/api/tests/lanz/#anta.tests.lanz.VerifyLANZ
+    """
     if (model := eos_output(commands, 'show_version').get('modelName')) in (
             "cEOSLab", "vEOS-lab", "cEOSCloudLab", "vEOS"):
         pytest.skip(f'VerifyLANZ test is not supported on {model}')

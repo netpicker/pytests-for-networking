@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifySTPBlockedPorts: there are no STP blocked ports. '
-         'https://anta.arista.com/stable/api/tests/stp/#anta.tests.stp.VerifySTPBlockedPorts',
+    name='rule_anta_verify_stp_blocked_ports',
     platform=['arista_eos'],
     commands=dict(show_stp_blockedports='show spanning-tree blockedports | json'),
 )
 def rule_anta_verify_stp_blocked_ports(commands):
+    """ANTA VerifySTPBlockedPorts: there are no STP blocked ports.
+
+    https://anta.arista.com/stable/api/tests/stp/#anta.tests.stp.VerifySTPBlockedPorts
+    """
     stp_instances = eos_output(commands, 'show_stp_blockedports').get('spanningTreeInstances') or {}
     failures = [f"STP Instance: {key} - Blocked ports - {', '.join(value.get('spanningTreeBlockedPorts') or [])}"
                 for key, value in stp_instances.items()]

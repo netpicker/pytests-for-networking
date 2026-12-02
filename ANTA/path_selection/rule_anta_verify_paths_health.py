@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,8 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyPathsHealth: All path-selection paths are IPsec established or resolved, telemetry active. '
-         'https://anta.arista.com/stable/api/tests/path_selection/#anta.tests.path_selection.VerifyPathsHealth',
+    name='rule_anta_verify_paths_health',
     platform=['arista_eos'],
     commands=dict(
         show_path_selection_paths='show path-selection paths | json',
@@ -59,6 +58,10 @@ def eos_output(commands, key, as_json=True):
     ),
 )
 def rule_anta_verify_paths_health(commands):
+    """ANTA VerifyPathsHealth: All path-selection paths are IPsec established or resolved, telemetry active.
+
+    https://anta.arista.com/stable/api/tests/path_selection/#anta.tests.path_selection.VerifyPathsHealth
+    """
     if (model := eos_output(commands, 'show_version').get('modelName')) in ("cEOSLab", "vEOS-lab"):
         pytest.skip(f'VerifyPathsHealth test is not supported on {model}')
 

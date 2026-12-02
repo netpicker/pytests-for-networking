@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,8 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyInterfacesEgressQueueDrops: Interface egress queue drop counters. '
-         'https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfacesEgressQueueDrops',
+    name='rule_anta_verify_interfaces_egress_queue_drops',
     platform=['arista_eos'],
     commands=dict(
         show_interfaces_counters_queue_detail='show interfaces counters queue detail | json',
@@ -59,6 +58,10 @@ def eos_output(commands, key, as_json=True):
     ),
 )
 def rule_anta_verify_interfaces_egress_queue_drops(commands):
+    """ANTA VerifyInterfacesEgressQueueDrops: Interface egress queue drop counters.
+
+    https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfacesEgressQueueDrops
+    """
     INTERFACES = []  # Ethernet interfaces to test; empty: all interfaces
     IGNORED_INTERFACES = []  # Ethernet interfaces to ignore
     TRAFFIC_CLASSES = []  # traffic classes to test, e.g. ['TC0', 'TC3']; empty: all traffic classes

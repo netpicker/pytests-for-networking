@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import high
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,8 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @high(
-    name='ANTA VerifyInventory: all power supply, fan tray, fabric, line card and supervisor slots are populated. '
-         'https://anta.arista.com/stable/api/tests/hardware/#anta.tests.hardware.VerifyInventory',
+    name='rule_anta_verify_inventory',
     platform=['arista_eos'],
     commands=dict(
         show_version='show version | json',
@@ -62,6 +61,10 @@ def rule_anta_verify_inventory(commands):
     # None: all slots of every component type must be populated. Otherwise a dict of component type
     # (power_supplies, fan_trays, fabric_cards, supervisors, line_cards) to a minimum count or 'all';
     # types left out are not checked. E.g. {'power_supplies': 2, 'fabric_cards': 'all'}
+    """ANTA VerifyInventory: all power supply, fan tray, fabric, line card and supervisor slots are populated.
+
+    https://anta.arista.com/stable/api/tests/hardware/#anta.tests.hardware.VerifyInventory
+    """
     REQUIREMENTS = None
 
     if (model := eos_output(commands, 'show_version').get('modelName')) in (

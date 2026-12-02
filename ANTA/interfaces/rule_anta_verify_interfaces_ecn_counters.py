@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,8 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyInterfacesECNCounters: ECN counters of all queues are below a threshold. '
-         'https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfacesECNCounters',
+    name='rule_anta_verify_interfaces_ecn_counters',
     platform=['arista_eos'],
     commands=dict(
         show_qos_interfaces_ecn_counters_queue='show qos interfaces ecn counters queue | json',
@@ -59,6 +58,10 @@ def eos_output(commands, key, as_json=True):
     ),
 )
 def rule_anta_verify_interfaces_ecn_counters(commands):
+    """ANTA VerifyInterfacesECNCounters: ECN counters of all queues are below a threshold.
+
+    https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfacesECNCounters
+    """
     INTERFACES = []  # Ethernet/Management interfaces to test; empty: all interfaces
     IGNORED_INTERFACES = []  # Ethernet/Management interfaces to ignore
     COUNTERS_THRESHOLD = 0  # maximum acceptable number of ECN-marked packets

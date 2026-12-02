@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyMaintenance: Verifies that the device is not currently under or entering maintenance. '
-         'https://anta.arista.com/stable/api/tests/system/#anta.tests.system.VerifyMaintenance',
+    name='rule_anta_verify_maintenance',
     platform=['arista_eos'],
     commands=dict(show_maintenance='show maintenance | json'),
 )
 def rule_anta_verify_maintenance(commands):
+    """ANTA VerifyMaintenance: Verifies that the device is not currently under or entering maintenance.
+
+    https://anta.arista.com/stable/api/tests/system/#anta.tests.system.VerifyMaintenance
+    """
     units = eos_output(commands, 'show_maintenance').get('units')
     if not units:
         return

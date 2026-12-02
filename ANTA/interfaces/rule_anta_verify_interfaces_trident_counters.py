@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,8 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyInterfacesTridentCounters: Trident debug drop and error counters of all interfaces. '
-         'https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfacesTridentCounters',
+    name='rule_anta_verify_interfaces_trident_counters',
     platform=['arista_eos'],
     commands=dict(
         show_platform_trident_counters='show platform trident counters | json',
@@ -59,6 +58,10 @@ def eos_output(commands, key, as_json=True):
     ),
 )
 def rule_anta_verify_interfaces_trident_counters(commands):
+    """ANTA VerifyInterfacesTridentCounters: Trident debug drop and error counters of all interfaces.
+
+    https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfacesTridentCounters
+    """
     PACKET_DROP_THRESHOLD = 0
     IGNORED_COUNTERS = []  # counters to ignore, e.g. ['nonCongestionDiscard', 'rxFpDrop']
 

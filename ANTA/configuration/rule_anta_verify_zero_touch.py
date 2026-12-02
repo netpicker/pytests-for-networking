@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import low
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @low(
-    name='ANTA VerifyZeroTouch: Verifies ZeroTouch is disabled. '
-         'https://anta.arista.com/stable/api/tests/configuration/#anta.tests.configuration.VerifyZeroTouch',
+    name='rule_anta_verify_zero_touch',
     platform=['arista_eos'],
     commands=dict(show_zerotouch='show zerotouch | json'),
 )
 def rule_anta_verify_zero_touch(commands):
+    """ANTA VerifyZeroTouch: Verifies ZeroTouch is disabled.
+
+    https://anta.arista.com/stable/api/tests/configuration/#anta.tests.configuration.VerifyZeroTouch
+    """
     mode = eos_output(commands, 'show_zerotouch').get('mode')
     if mode is None:
         raise RuntimeError("ANTA error: 'show zerotouch | json' has no ZTP mode")

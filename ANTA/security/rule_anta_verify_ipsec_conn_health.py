@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,14 +50,17 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyIPSecConnHealth: All IPv4 security connections are established in all VRFs. '
-         'https://anta.arista.com/stable/api/tests/security/#anta.tests.security.VerifyIPSecConnHealth',
+    name='rule_anta_verify_ipsec_conn_health',
     platform=['arista_eos'],
     commands=dict(
         show_ip_security_connection='show ip security connection vrf all | json',
     ),
 )
 def rule_anta_verify_ipsec_conn_health(commands):
+    """ANTA VerifyIPSecConnHealth: All IPv4 security connections are established in all VRFs.
+
+    https://anta.arista.com/stable/api/tests/security/#anta.tests.security.VerifyIPSecConnHealth
+    """
     command_output = eos_output(commands, 'show_ip_security_connection').get("connections")
 
     # Check if IP security connection is configured

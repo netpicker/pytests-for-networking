@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyOSPFMaxLSA: all OSPF instances did not cross the maximum LSA threshold. '
-         'https://anta.arista.com/stable/api/tests/routing.ospf/#anta.tests.routing.ospf.VerifyOSPFMaxLSA',
+    name='rule_anta_verify_ospf_max_lsa',
     platform=['arista_eos'],
     commands=dict(show_ip_ospf='show ip ospf | json'),
 )
 def rule_anta_verify_ospf_max_lsa(commands):
+    """ANTA VerifyOSPFMaxLSA: all OSPF instances did not cross the maximum LSA threshold.
+
+    https://anta.arista.com/stable/api/tests/routing.ospf/#anta.tests.routing.ospf.VerifyOSPFMaxLSA
+    """
     if not (vrfs := eos_output(commands, 'show_ip_ospf').get('vrfs')):
         pytest.skip('OSPF not configured')
 

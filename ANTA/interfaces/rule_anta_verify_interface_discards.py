@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyInterfaceDiscards: Interface packet discard counters are equal to zero. '
-         'https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfaceDiscards',
+    name='rule_anta_verify_interface_discards',
     platform=['arista_eos'],
     commands=dict(show_interfaces_counters_discards='show interfaces counters discards | json'),
 )
 def rule_anta_verify_interface_discards(commands):
+    """ANTA VerifyInterfaceDiscards: Interface packet discard counters are equal to zero.
+
+    https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfaceDiscards
+    """
     INTERFACES = []  # interfaces to test; empty: all interfaces
     IGNORED_INTERFACES = []  # interfaces or interface types (e.g. 'Management') to ignore
 

@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyL2MTU: L2 MTU of bridged interfaces is correct. '
-         'https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyL2MTU',
+    name='rule_anta_verify_l2_mtu',
     platform=['arista_eos'],
     commands=dict(show_interfaces='show interfaces | json'),
 )
 def rule_anta_verify_l2_mtu(commands):
+    """ANTA VerifyL2MTU: L2 MTU of bridged interfaces is correct.
+
+    https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyL2MTU
+    """
     MTU = 9214  # expected L2 MTU on all non-ignored bridged interfaces
     # interfaces or interface types to ignore; takes precedence over SPECIFIC_MTU
     IGNORED_INTERFACES = [

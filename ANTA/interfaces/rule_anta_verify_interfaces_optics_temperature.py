@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import high
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,8 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @high(
-    name='ANTA VerifyInterfacesOpticsTemperature: Optic transceiver temperature is within limits. '
-         'https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfacesOpticsTemperature',
+    name='rule_anta_verify_interfaces_optics_temperature',
     platform=['arista_eos'],
     commands=dict(
         show_interfaces_transceiver_dom_thresholds='show interfaces transceiver dom thresholds | json',
@@ -59,6 +58,10 @@ def eos_output(commands, key, as_json=True):
     ),
 )
 def rule_anta_verify_interfaces_optics_temperature(commands):
+    """ANTA VerifyInterfacesOpticsTemperature: Optic transceiver temperature is within limits.
+
+    https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfacesOpticsTemperature
+    """
     INTERFACES = []  # Ethernet interfaces to test; empty: all Ethernet interfaces with DOM support
     IGNORED_INTERFACES = []  # Ethernet interfaces to ignore
     MAX_TRANSCEIVER_TEMPERATURE = 68.00  # degrees Celsius

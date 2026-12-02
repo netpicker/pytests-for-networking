@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,14 +50,17 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifySSHStatus: SSHD agent is disabled in the default VRF. '
-         'https://anta.arista.com/stable/api/tests/security/#anta.tests.security.VerifySSHStatus',
+    name='rule_anta_verify_ssh_status',
     platform=['arista_eos'],
     commands=dict(
         show_management_ssh='show management ssh',
     ),
 )
 def rule_anta_verify_ssh_status(commands):
+    """ANTA VerifySSHStatus: SSHD agent is disabled in the default VRF.
+
+    https://anta.arista.com/stable/api/tests/security/#anta.tests.security.VerifySSHStatus
+    """
     command_output = eos_output(commands, 'show_management_ssh', as_json=False)
 
     try:

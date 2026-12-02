@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import low
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @low(
-    name='ANTA VerifyAgentLogs: Verifies there are no agent crash reports. '
-         'https://anta.arista.com/stable/api/tests/system/#anta.tests.system.VerifyAgentLogs',
+    name='rule_anta_verify_agent_logs',
     platform=['arista_eos'],
     commands=dict(show_agent_logs_crash='show agent logs crash'),
 )
 def rule_anta_verify_agent_logs(commands):
+    """ANTA VerifyAgentLogs: Verifies there are no agent crash reports.
+
+    https://anta.arista.com/stable/api/tests/system/#anta.tests.system.VerifyAgentLogs
+    """
     output = eos_output(commands, 'show_agent_logs_crash', as_json=False)
     if output:
         agents = '\n * '.join(re.findall(r'^===> (.*?) <===$', output, re.MULTILINE))

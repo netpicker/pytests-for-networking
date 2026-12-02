@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyVxlan1Interface: the Vxlan1 interface status. '
-         'https://anta.arista.com/stable/api/tests/vxlan/#anta.tests.vxlan.VerifyVxlan1Interface',
+    name='rule_anta_verify_vxlan1_interface',
     platform=['arista_eos'],
     commands=dict(show_interfaces_description='show interfaces description | json'),
 )
 def rule_anta_verify_vxlan1_interface(commands):
+    """ANTA VerifyVxlan1Interface: the Vxlan1 interface status.
+
+    https://anta.arista.com/stable/api/tests/vxlan/#anta.tests.vxlan.VerifyVxlan1Interface
+    """
     interface_details = eos_output(commands, 'show_interfaces_description').get('interfaceDescriptions', {})
     if 'Vxlan1' not in interface_details:
         pytest.skip('Interface: Vxlan1 - Not configured')

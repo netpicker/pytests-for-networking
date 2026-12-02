@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import low
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @low(
-    name='ANTA VerifyCoredump: Verifies there are no core dump files. '
-         'https://anta.arista.com/stable/api/tests/system/#anta.tests.system.VerifyCoredump',
+    name='rule_anta_verify_coredump',
     platform=['arista_eos'],
     commands=dict(show_system_coredump='show system coredump | json'),
 )
 def rule_anta_verify_coredump(commands):
+    """ANTA VerifyCoredump: Verifies there are no core dump files.
+
+    https://anta.arista.com/stable/api/tests/system/#anta.tests.system.VerifyCoredump
+    """
     output = eos_output(commands, 'show_system_coredump')
     core_files = [core_file for core_file in output.get('coreFiles', []) if core_file != 'minidump']
     if core_files:

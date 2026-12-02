@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,13 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyRunningConfigDiffs: Verifies there is no difference between the running-config and the '
-         'startup-config. '
-         'https://anta.arista.com/stable/api/tests/configuration/#anta.tests.configuration.VerifyRunningConfigDiffs',
+    name='rule_anta_verify_running_config_diffs',
     platform=['arista_eos'],
     commands=dict(show_running_config_diffs='show running-config diffs'),
 )
 def rule_anta_verify_running_config_diffs(commands):
+    """ANTA VerifyRunningConfigDiffs: Verifies there is no difference between the running-config and the startup-config.
+
+    https://anta.arista.com/stable/api/tests/configuration/#anta.tests.configuration.VerifyRunningConfigDiffs
+    """
     output = eos_output(commands, 'show_running_config_diffs', as_json=False)
     if output:
         raise AssertionError(output)

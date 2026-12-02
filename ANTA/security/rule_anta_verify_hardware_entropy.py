@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,14 +50,17 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyHardwareEntropy: Hardware entropy generation is enabled on the device. '
-         'https://anta.arista.com/stable/api/tests/security/#anta.tests.security.VerifyHardwareEntropy',
+    name='rule_anta_verify_hardware_entropy',
     platform=['arista_eos'],
     commands=dict(
         show_management_security='show management security | json',
     ),
 )
 def rule_anta_verify_hardware_entropy(commands):
+    """ANTA VerifyHardwareEntropy: Hardware entropy generation is enabled on the device.
+
+    https://anta.arista.com/stable/api/tests/security/#anta.tests.security.VerifyHardwareEntropy
+    """
     command_output = eos_output(commands, 'show_management_security')
 
     # Check if hardware entropy generation is enabled.

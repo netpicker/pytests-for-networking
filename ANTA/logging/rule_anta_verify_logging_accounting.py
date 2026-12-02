@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import low
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,11 +50,14 @@ def eos_output(commands, key, as_json=True):
 
 
 @low(
-    name='ANTA VerifyLoggingAccounting: Verifies if AAA accounting logs are generated. '
-         'https://anta.arista.com/stable/api/tests/logging/#anta.tests.logging.VerifyLoggingAccounting',
+    name='rule_anta_verify_logging_accounting',
     platform=['arista_eos'],
     commands=dict(show_aaa_accounting_logs='show aaa accounting logs | tail'),
 )
 def rule_anta_verify_logging_accounting(commands):
+    """ANTA VerifyLoggingAccounting: Verifies if AAA accounting logs are generated.
+
+    https://anta.arista.com/stable/api/tests/logging/#anta.tests.logging.VerifyLoggingAccounting
+    """
     if not re.search(r'cmd=show aaa accounting logs', eos_output(commands, 'show_aaa_accounting_logs', as_json=False)):
         raise AssertionError('AAA accounting logs are not generated')

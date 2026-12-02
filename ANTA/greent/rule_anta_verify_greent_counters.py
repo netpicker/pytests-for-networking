@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import low
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,14 +50,17 @@ def eos_output(commands, key, as_json=True):
 
 
 @low(
-    name='ANTA VerifyGreenTCounters: The GreenT (GRE Encapsulated Telemetry) counters are incremented. '
-         'https://anta.arista.com/stable/api/tests/greent/#anta.tests.greent.VerifyGreenTCounters',
+    name='rule_anta_verify_greent_counters',
     platform=['arista_eos'],
     commands=dict(
         show_monitor_telemetry_postcard_counters='show monitor telemetry postcard counters | json',
     ),
 )
 def rule_anta_verify_greent_counters(commands):
+    """ANTA VerifyGreenTCounters: The GreenT (GRE Encapsulated Telemetry) counters are incremented.
+
+    https://anta.arista.com/stable/api/tests/greent/#anta.tests.greent.VerifyGreenTCounters
+    """
     command_output = eos_output(commands, 'show_monitor_telemetry_postcard_counters')
 
     if not command_output.get("grePktSent", 0) > 0:

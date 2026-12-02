@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyPtpPortModeStatus: the PTP interfaces state. '
-         'https://anta.arista.com/stable/api/tests/ptp/#anta.tests.ptp.VerifyPtpPortModeStatus',
+    name='rule_anta_verify_ptp_port_mode_status',
     platform=['arista_eos'],
     commands=dict(show_version='show version | json', show_ptp='show ptp | json'),
 )
 def rule_anta_verify_ptp_port_mode_status(commands):
+    """ANTA VerifyPtpPortModeStatus: the PTP interfaces state.
+
+    https://anta.arista.com/stable/api/tests/ptp/#anta.tests.ptp.VerifyPtpPortModeStatus
+    """
     model = eos_output(commands, 'show_version').get('modelName')
     if model in ('cEOSLab', 'vEOS-lab', 'cEOSCloudLab', 'vEOS'):
         pytest.skip(f'VerifyPtpPortModeStatus test is not supported on {model}')

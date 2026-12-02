@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyFlashUtilization: Verifies the free space on the flash drive is sufficient. '
-         'https://anta.arista.com/stable/api/tests/system/#anta.tests.system.VerifyFlashUtilization',
+    name='rule_anta_verify_flash_utilization',
     platform=['arista_eos'],
     commands=dict(show_version='show version | json', show_file_systems='show file systems | json'),
 )
 def rule_anta_verify_flash_utilization(commands):
+    """ANTA VerifyFlashUtilization: Verifies the free space on the flash drive is sufficient.
+
+    https://anta.arista.com/stable/api/tests/system/#anta.tests.system.VerifyFlashUtilization
+    """
     MAX_UTILIZATION = 70.0  # maximum allowed percentage of flash memory utilization
 
     model = eos_output(commands, 'show_version').get('modelName')

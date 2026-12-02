@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,8 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyAVTPathHealth: All Adaptive Virtual Topology (AVT) paths for all VRFs are active and valid. '
-         'https://anta.arista.com/stable/api/tests/avt/#anta.tests.avt.VerifyAVTPathHealth',
+    name='rule_anta_verify_avt_path_health',
     platform=['arista_eos'],
     commands=dict(
         show_adaptive_virtual_topology_path='show adaptive-virtual-topology path | json',
@@ -59,6 +58,10 @@ def eos_output(commands, key, as_json=True):
     ),
 )
 def rule_anta_verify_avt_path_health(commands):
+    """ANTA VerifyAVTPathHealth: All Adaptive Virtual Topology (AVT) paths for all VRFs are active and valid.
+
+    https://anta.arista.com/stable/api/tests/avt/#anta.tests.avt.VerifyAVTPathHealth
+    """
     if (model := eos_output(commands, 'show_version').get('modelName')) in ("cEOSLab", "vEOS-lab"):
         pytest.skip(f'VerifyAVTPathHealth test is not supported on {model}')
 

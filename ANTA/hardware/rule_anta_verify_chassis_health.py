@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import high
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,8 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @high(
-    name='ANTA VerifyChassisHealth: linecards and fabric cards initialized, no fabric interrupts (7280R/7500R/7800R). '
-         'https://anta.arista.com/stable/api/tests/hardware/#anta.tests.hardware.VerifyChassisHealth',
+    name='rule_anta_verify_chassis_health',
     platform=['arista_eos'],
     commands=dict(
         show_version='show version | json',
@@ -59,6 +58,10 @@ def eos_output(commands, key, as_json=True):
     ),
 )
 def rule_anta_verify_chassis_health(commands):
+    """ANTA VerifyChassisHealth: linecards and fabric cards initialized, no fabric interrupts (7280R/7500R/7800R).
+
+    https://anta.arista.com/stable/api/tests/hardware/#anta.tests.hardware.VerifyChassisHealth
+    """
     MAX_FABRIC_INTERRUPTS = 0
 
     if (model := eos_output(commands, 'show_version').get('modelName')) in (

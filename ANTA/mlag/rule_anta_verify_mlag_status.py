@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import high
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @high(
-    name='ANTA VerifyMlagStatus: MLAG is active, negotiation connected, peer link and local interface up. '
-         'https://anta.arista.com/stable/api/tests/mlag/#anta.tests.mlag.VerifyMlagStatus',
+    name='rule_anta_verify_mlag_status',
     platform=['arista_eos'],
     commands=dict(show_mlag='show mlag | json'),
 )
 def rule_anta_verify_mlag_status(commands):
+    """ANTA VerifyMlagStatus: MLAG is active, negotiation connected, peer link and local interface up.
+
+    https://anta.arista.com/stable/api/tests/mlag/#anta.tests.mlag.VerifyMlagStatus
+    """
     mlag = eos_output(commands, 'show_mlag')
     if mlag['state'] == 'disabled':
         pytest.skip('MLAG is disabled')

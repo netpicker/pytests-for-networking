@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyISISNeighborState: the health of IS-IS neighbors. '
-         'https://anta.arista.com/stable/api/tests/routing.isis/#anta.tests.routing.isis.VerifyISISNeighborState',
+    name='rule_anta_verify_isis_neighbor_state',
     platform=['arista_eos'],
     commands=dict(show_isis_neighbors='show isis neighbors vrf all | json'),
 )
 def rule_anta_verify_isis_neighbor_state(commands):
+    """ANTA VerifyISISNeighborState: the health of IS-IS neighbors.
+
+    https://anta.arista.com/stable/api/tests/routing.isis/#anta.tests.routing.isis.VerifyISISNeighborState
+    """
     CHECK_ALL_VRFS = False
 
     if not (vrfs := eos_output(commands, 'show_isis_neighbors').get('vrfs')):

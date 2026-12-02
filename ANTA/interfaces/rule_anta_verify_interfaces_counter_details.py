@@ -3,7 +3,7 @@ import re
 from datetime import datetime, timezone
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -51,12 +51,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyInterfacesCounterDetails: Physical interface counters and link status changes. '
-         'https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfacesCounterDetails',
+    name='rule_anta_verify_interfaces_counter_details',
     platform=['arista_eos'],
     commands=dict(show_interfaces='show interfaces | json'),
 )
 def rule_anta_verify_interfaces_counter_details(commands):
+    """ANTA VerifyInterfacesCounterDetails: Physical interface counters and link status changes.
+
+    https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfacesCounterDetails
+    """
     INTERFACES = []  # Ethernet/Management interfaces to test; empty: all Ethernet/Management interfaces
     IGNORED_INTERFACES = []  # Ethernet/Management interfaces to ignore
     COUNTERS_THRESHOLD = 0  # maximum acceptable value for each counter

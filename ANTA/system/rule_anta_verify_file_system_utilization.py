@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyFileSystemUtilization: Verifies that no partition is utilizing more than 75% of its disk space. '
-         'https://anta.arista.com/stable/api/tests/system/#anta.tests.system.VerifyFileSystemUtilization',
+    name='rule_anta_verify_file_system_utilization',
     platform=['arista_eos'],
     commands=dict(df='bash timeout 10 df -h'),
 )
 def rule_anta_verify_file_system_utilization(commands):
+    """ANTA VerifyFileSystemUtilization: Verifies that no partition is utilizing more than 75% of its disk space.
+
+    https://anta.arista.com/stable/api/tests/system/#anta.tests.system.VerifyFileSystemUtilization
+    """
     DISK_SPACE_THRESHOLD = 75  # maximum disk space utilization of a partition, in percent
 
     output = eos_output(commands, 'df', as_json=False)

@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyInterfaceErrDisabled: No interfaces are in the errdisabled state. '
-         'https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfaceErrDisabled',
+    name='rule_anta_verify_interface_err_disabled',
     platform=['arista_eos'],
     commands=dict(show_interfaces_status_errdisabled='show interfaces status errdisabled | json'),
 )
 def rule_anta_verify_interface_err_disabled(commands):
+    """ANTA VerifyInterfaceErrDisabled: No interfaces are in the errdisabled state.
+
+    https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfaceErrDisabled
+    """
     INTERFACES = []  # interfaces to test; empty: all interfaces
     IGNORED_INTERFACES = []  # interfaces or interface types (e.g. 'Management') to ignore
 

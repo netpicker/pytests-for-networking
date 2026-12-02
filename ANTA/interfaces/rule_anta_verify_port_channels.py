@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyPortChannels: No inactive ports in port channels. '
-         'https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyPortChannels',
+    name='rule_anta_verify_port_channels',
     platform=['arista_eos'],
     commands=dict(show_port_channel='show port-channel | json'),
 )
 def rule_anta_verify_port_channels(commands):
+    """ANTA VerifyPortChannels: No inactive ports in port channels.
+
+    https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyPortChannels
+    """
     INTERFACES = []  # port-channels to test; empty: all port-channels
     IGNORED_INTERFACES = []  # port-channels to ignore
 

@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import medium
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,9 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyFieldNotice44Resolution: device uses an Aboot version that fixes Field Notice 44. '
-         'https://anta.arista.com/stable/api/tests/field_notices/'
-         '#anta.tests.field_notices.VerifyFieldNotice44Resolution',
+    name='rule_anta_verify_field_notice44_resolution',
     platform=['arista_eos'],
     commands=dict(
         show_version='show version | json',
@@ -60,6 +58,10 @@ def eos_output(commands, key, as_json=True):
     ),
 )
 def rule_anta_verify_field_notice44_resolution(commands):
+    """ANTA VerifyFieldNotice44Resolution: device uses an Aboot version that fixes Field Notice 44.
+
+    https://anta.arista.com/stable/api/tests/field_notices/#anta.tests.field_notices.VerifyFieldNotice44Resolution
+    """
     if (model := eos_output(commands, 'show_version').get('modelName')) in (
             'cEOSLab', 'vEOS-lab', 'cEOSCloudLab', 'vEOS'):
         pytest.skip(f'VerifyFieldNotice44Resolution test is not supported on {model}')

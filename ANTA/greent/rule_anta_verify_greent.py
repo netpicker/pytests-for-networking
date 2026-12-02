@@ -2,7 +2,7 @@ import json
 import re
 
 import pytest
-from comfy.compliance import low
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
 
 # Ported from ANTA v1.11.0 (Apache-2.0, https://github.com/aristanetworks/anta). See ANTA/README.md.
 
@@ -50,14 +50,17 @@ def eos_output(commands, key, as_json=True):
 
 
 @low(
-    name='ANTA VerifyGreenT: A GreenT (GRE Encapsulated Telemetry) policy other than the default is created. '
-         'https://anta.arista.com/stable/api/tests/greent/#anta.tests.greent.VerifyGreenT',
+    name='rule_anta_verify_greent',
     platform=['arista_eos'],
     commands=dict(
         show_monitor_telemetry_postcard_policy_profile='show monitor telemetry postcard policy profile | json',
     ),
 )
 def rule_anta_verify_greent(commands):
+    """ANTA VerifyGreenT: A GreenT (GRE Encapsulated Telemetry) policy other than the default is created.
+
+    https://anta.arista.com/stable/api/tests/greent/#anta.tests.greent.VerifyGreenT
+    """
     command_output = eos_output(commands, 'show_monitor_telemetry_postcard_policy_profile')
 
     profiles = [profile for profile in command_output.get("profiles", {}) if profile != "default"]

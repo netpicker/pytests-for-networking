@@ -6,7 +6,7 @@ Netpicker rules for Arista EOS devices (`arista_eos`), ported from
 
 The rules are plain Python and do not need the `anta` package: nothing has to be installed. Each rule declares
 the same `show … | json` command that the ANTA test runs. Netpicker collects these commands over the agent's CLI
-(SSH) connection when it backs up the device, so no eAPI is needed. The rule's description gives the ANTA test name
+(SSH) connection when it backs up the device, so no eAPI is needed. Each rule's docstring gives the ANTA test name
 and a link to its documentation.
 
 The policy is disabled by default. While it is disabled, its commands are not collected and its rules don't run.
