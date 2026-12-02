@@ -25,7 +25,7 @@ def rule_cve202552949(configuration, commands, device, devices):
     # Define the vulnerable versions
     vulnerable_versions = [
         # All versions before 21.4R3-S11
-        '21.4R1', '21.4R2', '21.4R3', '21.4R3-S1', '21.4R3-S2', '21.4R3-S3', '21.4R3-S4', 
+        '21.4R1', '21.4R2', '21.4R3', '21.4R3-S1', '21.4R3-S2', '21.4R3-S3', '21.4R3-S4',
         '21.4R3-S5', '21.4R3-S6', '21.4R3-S7', '21.4R3-S8', '21.4R3-S9', '21.4R3-S10',
         '21.3', '21.2', '21.1', '20.4', '20.3', '20.2', '20.1',
         # From 22.2 before 22.2R3-S7

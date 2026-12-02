@@ -18,7 +18,7 @@ def rule_cve20250130(configuration, commands, device, devices):
     """
     # Extract system info
     version_output = commands.show_system_info
-    
+
     def normalize_version(version_str: str) -> tuple:
         """Parse version string into comparable tuple"""
         match = re.search(r'(\d+)\.(\d+)\.(\d+)(?:-h(\d+))?', version_str)
@@ -29,15 +29,15 @@ def rule_cve20250130(configuration, commands, device, devices):
             hotfix = int(match.group(4)) if match.group(4) else 0
             return (major, minor, patch, hotfix)
         return (0, 0, 0, 0)
-    
+
     def is_version_affected(device_version: str) -> bool:
         """Check if device version is in vulnerable range"""
         device_norm = normalize_version(device_version)
-        
+
         # PAN-OS 11.2: < 11.2.5 is vulnerable
         if device_norm >= (11, 2, 0, 0) and device_norm < (11, 2, 5, 0):
             return True
-        
+
         # PAN-OS 11.1: < 11.1.6-h1, < 11.1.7-h2, < 11.1.8 is vulnerable
         if device_norm >= (11, 1, 0, 0) and device_norm < (11, 1, 6, 1):
             return True
@@ -49,24 +49,24 @@ def rule_cve20250130(configuration, commands, device, devices):
             return False
         if device_norm == (11, 1, 7, 2) or device_norm >= (11, 1, 8, 0):
             return False
-        
+
         # PAN-OS 11.0 is EoL and vulnerable
         if device_norm >= (11, 0, 0, 0) and device_norm < (11, 1, 0, 0):
             return True
-        
+
         # PAN-OS 10.2 and 10.1 are not affected
         if device_norm >= (10, 1, 0, 0) and device_norm < (11, 0, 0, 0):
             return False
-            
+
         return False
 
     # Extract version from sw-version line
     version_match = re.search(r'sw-version:\s*(\S+)', version_output)
     if not version_match:
         return
-    
+
     version = version_match.group(1)
-    
+
     # Check if version is vulnerable
     version_vulnerable = is_version_affected(version)
 
@@ -76,12 +76,12 @@ def rule_cve20250130(configuration, commands, device, devices):
 
     # Check if web proxy feature is enabled in configuration
     config_str = str(configuration)
-    
+
     # Web proxy is configured under device config
     web_proxy_enabled = False
     if 'web-proxy' in config_str.lower():
         web_proxy_enabled = True
-    
+
     # If web proxy is not enabled, device is not vulnerable
     if not web_proxy_enabled:
         return

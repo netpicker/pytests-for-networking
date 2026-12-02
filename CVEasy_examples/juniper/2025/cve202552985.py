@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202552985',
     platform=['juniper_junos'],
@@ -29,7 +30,7 @@ def rule_cve202552985(configuration, commands, device, devices):
 
     # Check if the current version is vulnerable (must be Junos OS Evolved)
     is_evolved = 'EVO' in version_output or 'Evolved' in version_output
-    
+
     if not is_evolved:
         return
 

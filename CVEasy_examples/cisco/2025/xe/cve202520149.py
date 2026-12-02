@@ -1,5 +1,6 @@
 from comfy import medium
 
+
 @medium(
     name='rule_cve202520149',
     platform=['cisco_ios-xe'],
@@ -11,14 +12,14 @@ from comfy import medium
 def rule_cve202520149(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20149 vulnerability in Cisco IOS XE Software.
-    
-    A vulnerability in the CLI of Cisco IOS Software and Cisco IOS XE Software could allow an 
-    authenticated, local attacker to cause an affected device to reload unexpectedly, resulting 
+
+    A vulnerability in the CLI of Cisco IOS Software and Cisco IOS XE Software could allow an
+    authenticated, local attacker to cause an affected device to reload unexpectedly, resulting
     in a denial of service (DoS) condition.
-    
-    This vulnerability is due to a buffer overflow. An attacker with a low-privileged account 
+
+    This vulnerability is due to a buffer overflow. An attacker with a low-privileged account
     could exploit this vulnerability by using crafted commands at the CLI prompt.
-    
+
     The vulnerability affects devices with 'shell processing full' command configured.
     """
     # Extract the version information from the command output

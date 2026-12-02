@@ -33,24 +33,24 @@ def rule_cve202520137(configuration, commands, device, devices):
 
     # Parse the configuration to find interfaces with both IPv4 ACL and IP Source Guard
     vulnerable_interfaces = []
-    
+
     # Split configuration into lines
     config_lines = config_output.split('\n')
-    
+
     current_interface = None
     has_acl = False
     has_ip_verify_source = False
     interface_vlan = None
-    
+
     for line in config_lines:
         line = line.strip()
-        
+
         # Check for interface definition
         if line.startswith('interface '):
             # Save previous interface if it was vulnerable
             if current_interface and has_acl and has_ip_verify_source:
                 # Check if DHCP snooping is enabled for the VLAN
-                if interface_vlan and f'DHCP snooping is configured on following VLANs' in dhcp_snooping_output:
+                if interface_vlan and 'DHCP snooping is configured on following VLANs' in dhcp_snooping_output:
                     # Extract configured VLANs from DHCP snooping output
                     dhcp_lines = dhcp_snooping_output.split('\n')
                     for i, dhcp_line in enumerate(dhcp_lines):
@@ -63,28 +63,28 @@ def rule_cve202520137(configuration, commands, device, devices):
                 elif not interface_vlan:
                     # If no VLAN specified, still consider it vulnerable if both features are configured
                     vulnerable_interfaces.append(current_interface)
-            
+
             # Reset for new interface
             current_interface = line.replace('interface ', '')
             has_acl = False
             has_ip_verify_source = False
             interface_vlan = None
-        
+
         # Check for IPv4 ACL (ip access-group)
         elif 'ip access-group' in line and current_interface:
             has_acl = True
-        
+
         # Check for IP Source Guard (ip verify source)
         elif 'ip verify source' in line and current_interface:
             has_ip_verify_source = True
-        
+
         # Check for VLAN assignment
         elif 'switchport access vlan' in line and current_interface:
             interface_vlan = line.split()[-1]
-    
+
     # Check last interface
     if current_interface and has_acl and has_ip_verify_source:
-        if interface_vlan and f'DHCP snooping is configured on following VLANs' in dhcp_snooping_output:
+        if interface_vlan and 'DHCP snooping is configured on following VLANs' in dhcp_snooping_output:
             dhcp_lines = dhcp_snooping_output.split('\n')
             for i, dhcp_line in enumerate(dhcp_lines):
                 if 'DHCP snooping is configured on following VLANs' in dhcp_line:

@@ -1,6 +1,7 @@
 import re
 from comfy import high
 
+
 @high(
     name='rule_cve202530648',
     platform=['juniper_junos'],

@@ -1,6 +1,7 @@
 import re
 from comfy import high
 
+
 @high(
     name='rule_cve202521602',
     platform=['juniper_junos'],
@@ -14,7 +15,7 @@ from comfy import high
 def rule_cve202521602(configuration, commands, device, devices):
     """
     This rule checks for CVE-2025-21602 vulnerability in Juniper Networks Junos OS.
-    The vulnerability allows an unauthenticated adjacent attacker sending a specific BGP 
+    The vulnerability allows an unauthenticated adjacent attacker sending a specific BGP
     update packet to cause rpd to crash and restart, resulting in a Denial of Service (DoS).
     This affects both iBGP and eBGP, and both IPv4 and IPv6.
     """
@@ -44,7 +45,7 @@ def rule_cve202521602(configuration, commands, device, devices):
     # Check if BGP is configured
     bgp_config_output = commands.show_bgp_config
     bgp_summary_output = commands.show_bgp_summary
-    
+
     # Check if BGP is enabled and has neighbors
     has_bgp_config = 'set protocols bgp' in bgp_config_output
     has_bgp_neighbors = 'Peer' in bgp_summary_output or 'peer' in bgp_summary_output.lower()

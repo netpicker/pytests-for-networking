@@ -25,17 +25,17 @@ def parse_version(version_str):
 def rule_cve202520365(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20365 vulnerability in Cisco Access Point Software.
-    The vulnerability is due to a logic error in the processing of IPv6 RA packets that are received 
-    from wireless clients. An attacker could exploit this vulnerability by associating to a wireless 
+    The vulnerability is due to a logic error in the processing of IPv6 RA packets that are received
+    from wireless clients. An attacker could exploit this vulnerability by associating to a wireless
     network and sending a series of crafted IPv6 RA packets to temporarily change the IPv6 gateway.
-    
+
     Affected products:
     - 6300 Series Embedded Services Access Points (APs)
     - Aironet 1540, 1560, 1800, 2800, 3800, 4800 Series APs
     - Catalyst 9100 APs
     - Catalyst IW6300 Heavy Duty Series APs
     - Integrated APs on 1100 ISRs
-    
+
     Vulnerable when configured for CAPWAP over IPv6.
     """
     # Extract the version information from the command output
@@ -64,7 +64,7 @@ def rule_cve202520365(configuration, commands, device, devices):
 
     # Check if the current device's software version is vulnerable
     version_vulnerable = False
-    
+
     # Check for IOS XE version patterns
     for line in version_output.split('\n'):
         if 'Version' in line and '17.' in line:
@@ -92,7 +92,7 @@ def rule_cve202520365(configuration, commands, device, devices):
 
     # Check if any AP is using IPv6 address (indicated by presence of colons in IP address)
     ipv6_configured = False
-    
+
     for line in ap_summary_output.split('\n'):
         # Skip header lines
         if 'AP Name' in line or 'Number of APs' in line or 'CC =' in line:

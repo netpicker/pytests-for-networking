@@ -22,7 +22,7 @@ def rule_cve202520316(configuration, commands, device, devices):
     # Check if the device is a Catalyst 9500X or 9600X Series Switch
     is_catalyst_9500x = 'Catalyst 9500X' in version_output or 'C9500X' in version_output
     is_catalyst_9600x = 'Catalyst 9600X' in version_output or 'C9600X' in version_output
-    
+
     # Only Catalyst 9500X and 9600X Series are vulnerable
     is_vulnerable_platform = is_catalyst_9500x or is_catalyst_9600x
 

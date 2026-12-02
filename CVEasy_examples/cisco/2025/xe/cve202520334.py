@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520334',
     platform=['cisco_ios-xe'],
@@ -11,15 +12,15 @@ from comfy import high
 def rule_cve202520334(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20334 vulnerability in Cisco IOS XE Software.
-    
-    A vulnerability in the HTTP API subsystem of Cisco IOS XE Software could allow a remote 
-    attacker to inject commands that will execute with root privileges into the underlying 
+
+    A vulnerability in the HTTP API subsystem of Cisco IOS XE Software could allow a remote
+    attacker to inject commands that will execute with root privileges into the underlying
     operating system.
-    
-    The vulnerability is due to insufficient input validation. An attacker with administrative 
-    privileges could exploit this vulnerability by authenticating to an affected system and 
-    performing an API call with crafted input. Alternatively, an unauthenticated attacker 
-    could persuade a legitimate user with administrative privileges who is currently logged 
+
+    The vulnerability is due to insufficient input validation. An attacker with administrative
+    privileges could exploit this vulnerability by authenticating to an affected system and
+    performing an API call with crafted input. Alternatively, an unauthenticated attacker
+    could persuade a legitimate user with administrative privileges who is currently logged
     in to the system to click a crafted link.
     """
     # Extract the version information from the command output
@@ -72,21 +73,21 @@ def rule_cve202520334(configuration, commands, device, devices):
 
     # Check if HTTP Server feature is enabled
     http_config = commands.show_http_config
-    
+
     # Check for HTTP server enabled (not disabled with "no")
     http_server_enabled = 'ip http server' in http_config and 'no ip http server' not in http_config
     # Check for HTTPS server enabled (not disabled with "no")
     https_server_enabled = 'ip http secure-server' in http_config and 'no ip http secure-server' not in http_config
-    
+
     # Check if HTTP is disabled via active-session-modules none
     http_disabled = 'ip http active-session-modules none' in http_config
     # Check if HTTPS is disabled via secure-active-session-modules none
     https_disabled = 'ip http secure-active-session-modules none' in http_config
-    
+
     # Determine if device is vulnerable
     http_vulnerable = http_server_enabled and not http_disabled
     https_vulnerable = https_server_enabled and not https_disabled
-    
+
     # If either HTTP or HTTPS is enabled and exploitable, the device is vulnerable
     if http_vulnerable or https_vulnerable:
         assert False, (

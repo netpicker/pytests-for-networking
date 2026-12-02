@@ -13,13 +13,13 @@ import re
 def rule_cve20250111(configuration, commands, device, devices):
     """
     This rule checks for CVE-2025-0111 in PAN-OS configurations.
-    An authenticated file read vulnerability in the management web interface enables an authenticated 
-    attacker with network access to the management web interface to read files on the PAN-OS filesystem 
+    An authenticated file read vulnerability in the management web interface enables an authenticated
+    attacker with network access to the management web interface to read files on the PAN-OS filesystem
     that are readable by the "nobody" user.
     """
     # Extract system info
     version_output = commands.show_system_info
-    
+
     def normalize_version(version_str: str) -> tuple:
         """Parse version string into comparable tuple"""
         match = re.search(r'(\d+)\.(\d+)\.(\d+)(?:-h(\d+))?', version_str)
@@ -30,15 +30,15 @@ def rule_cve20250111(configuration, commands, device, devices):
             hotfix = int(match.group(4)) if match.group(4) else 0
             return (major, minor, patch, hotfix)
         return (0, 0, 0, 0)
-    
+
     def is_version_affected(device_version: str) -> bool:
         """Check if device version is vulnerable"""
         device_norm = normalize_version(device_version)
-        
+
         # PAN-OS 10.1: < 10.1.14-h9
         if device_norm >= (10, 1, 0, 0) and device_norm < (10, 1, 14, 9):
             return True
-        
+
         # PAN-OS 10.2: < 10.2.7-h24, < 10.2.8-h21, < 10.2.9-h21, < 10.2.10-h14, < 10.2.11-h12, < 10.2.12-h6, < 10.2.13-h3
         if device_norm >= (10, 2, 0, 0) and device_norm < (10, 2, 7, 0):
             return True
@@ -56,7 +56,7 @@ def rule_cve20250111(configuration, commands, device, devices):
             return True
         if device_norm >= (10, 2, 13, 0) and device_norm < (10, 2, 13, 3):
             return True
-        
+
         # PAN-OS 11.1: < 11.1.2-h18, < 11.1.4-h13, < 11.1.6-h1
         if device_norm >= (11, 1, 0, 0) and device_norm < (11, 1, 2, 0):
             return True
@@ -70,7 +70,7 @@ def rule_cve20250111(configuration, commands, device, devices):
             return True
         if device_norm >= (11, 1, 6, 0) and device_norm < (11, 1, 6, 1):
             return True
-        
+
         # PAN-OS 11.2: < 11.2.4-h4, < 11.2.5
         if device_norm >= (11, 2, 0, 0) and device_norm < (11, 2, 4, 0):
             return True
@@ -78,20 +78,20 @@ def rule_cve20250111(configuration, commands, device, devices):
             return True
         if device_norm >= (11, 2, 4, 4) and device_norm < (11, 2, 5, 0):
             return True
-        
+
         # PAN-OS 11.0 and older (EoL) - presumed affected
         if device_norm >= (9, 0, 0, 0) and device_norm < (10, 1, 0, 0):
             return True
-        
+
         return False
 
     # Extract version from sw-version line
     version_match = re.search(r'sw-version:\s*(\S+)', version_output)
     if not version_match:
         return
-    
+
     version = version_match.group(1)
-    
+
     # Check if version is vulnerable
     version_vulnerable = is_version_affected(version)
 
@@ -102,13 +102,13 @@ def rule_cve20250111(configuration, commands, device, devices):
     # Check if management interface is exposed
     # Look for management interface configuration in the device configuration
     config_str = str(configuration)
-    
+
     # Check for management profile on dataplane interfaces
     management_profile_exposed = False
     if 'management-profile' in config_str.lower():
         # If management profile is configured on dataplane interfaces, it's potentially exposed
         management_profile_exposed = True
-    
+
     # Check if device is Panorama (not vulnerable) or Cloud NGFW/Prisma Access (not vulnerable)
     model_match = re.search(r'model:\s*(\S+)', version_output)
     if model_match:
@@ -120,7 +120,7 @@ def rule_cve20250111(configuration, commands, device, devices):
     # The vulnerability requires network access to management web interface
     # If we can't determine exposure from config, we assume it's potentially vulnerable
     # since the advisory states the attacker must have network access to exploit
-    
+
     # Assert that the device is vulnerable
     assert False, (
         f"Device {device.name} is vulnerable to CVE-2025-0111. "

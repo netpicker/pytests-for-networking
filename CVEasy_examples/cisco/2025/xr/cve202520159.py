@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520159',
     platform=['cisco_ios-xr'],
@@ -15,10 +16,10 @@ from comfy import high
 def rule_cve202520159(configuration, commands, device, devices):
     """
     This rule checks for CVE-2025-20159: Cisco IOS XR Software Management Interface ACL Bypass Vulnerability.
-    
+
     The vulnerability affects Cisco IOS XR Software Packet I/O infrastructure platforms where management
     interface ACLs are not enforced for Linux-handled features such as SSH, NetConf, and gRPC.
-    
+
     Vulnerable platforms include:
     - 8000 Series Routers (all releases before fix)
     - ASR 9000 Series (24.1.1 and later before fix)
@@ -56,14 +57,14 @@ def rule_cve202520159(configuration, commands, device, devices):
 
     # Check if device is running a vulnerable version
     is_vulnerable_version = False
-    
+
     # Check for versions before 25.1.1 or 25.1.2
     version_patterns = [
         '7.9.1', '7.9.2', '7.10.1',
         '24.1.1', '24.1.2', '24.2.1', '24.2.2',
         '25.1.1'  # Still vulnerable for gRPC
     ]
-    
+
     for version in version_patterns:
         if version in show_version_output:
             is_vulnerable_version = True

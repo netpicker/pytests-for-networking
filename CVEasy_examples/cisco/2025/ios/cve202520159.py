@@ -16,8 +16,8 @@ from comfy import high
 def rule_cve202520159(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20159 vulnerability in Cisco IOS XR Software.
-    The vulnerability allows an unauthenticated, remote attacker to bypass configured ACLs for the 
-    SSH, NetConf, and gRPC features on management interfaces due to lack of support for management 
+    The vulnerability allows an unauthenticated, remote attacker to bypass configured ACLs for the
+    SSH, NetConf, and gRPC features on management interfaces due to lack of support for management
     interface ACLs on Packet I/O infrastructure platforms for Linux-handled features.
     """
     # Extract the version information from the command output
@@ -28,10 +28,10 @@ def rule_cve202520159(configuration, commands, device, devices):
     # Include both with and without spaces/dashes
     native_packetio_platforms = [
         '8000 Series', '8000-Series', 'IOS XRd', 'IOS-XRd',
-        'NCS540L', 'NCS-540L', 'NCS 1010', 'NCS-1010', 
+        'NCS540L', 'NCS-540L', 'NCS 1010', 'NCS-1010',
         'NCS 1014', 'NCS-1014', 'NCS5700', 'NCS 5700', 'NCS-5700'
     ]
-    
+
     # Migrated Packet I/O platforms with specific version ranges
     migrated_platforms = {
         'ASR 9000': ('24.1.1', '24.2.21'),
@@ -45,22 +45,22 @@ def rule_cve202520159(configuration, commands, device, devices):
     # Check for fixed versions first
     # SSH/NetConf fixed in 25.1.1+, gRPC fixed in 25.1.2+
     is_fixed_for_ssh_netconf = 'Version 25.1.1' in version_output or \
-                                'Version 25.1.2' in version_output or \
-                                'Version 25.1.3' in version_output or \
-                                'Version 25.2' in version_output or \
-                                'Version 25.3' in version_output or \
-                                'Version 26.' in version_output
-    
+        'Version 25.1.2' in version_output or \
+        'Version 25.1.3' in version_output or \
+        'Version 25.2' in version_output or \
+        'Version 25.3' in version_output or \
+        'Version 26.' in version_output
+
     is_fixed_for_grpc = 'Version 25.1.2' in version_output or \
                         'Version 25.1.3' in version_output or \
                         'Version 25.2' in version_output or \
                         'Version 25.3' in version_output or \
                         'Version 26.' in version_output
-    
+
     # Check if device is a vulnerable platform
     is_native_packetio = any(platform in version_output for platform in native_packetio_platforms)
     is_migrated_packetio = any(platform in version_output for platform in migrated_platforms.keys())
-    
+
     # Check version vulnerability for migrated platforms
     version_vulnerable = False
     if is_migrated_packetio:
@@ -70,7 +70,7 @@ def rule_cve202520159(configuration, commands, device, devices):
                 if min_ver in version_output or max_ver in version_output:
                     version_vulnerable = True
                     break
-    
+
     # If not a vulnerable platform or version, no need to check further
     if not (is_native_packetio or version_vulnerable):
         return
@@ -86,11 +86,11 @@ def rule_cve202520159(configuration, commands, device, devices):
     # Check gRPC configuration
     grpc_config = commands.show_running_config_grpc
     grpc_enabled = 'grpc' in grpc_config and 'port' in grpc_config
-    
+
     # Check if Traffic Protection is configured for gRPC
     linux_config = commands.show_running_config_linux
     traffic_protection_configured = (
-        'linux networking' in linux_config and 
+        'linux networking' in linux_config and
         'protection' in linux_config and
         'protocol tcp' in linux_config
     )

@@ -1,5 +1,6 @@
 from comfy import medium
 
+
 @medium(
     name='rule_cve202520190',
     platform=['cisco_ios-xe'],
@@ -11,12 +12,12 @@ from comfy import medium
 )
 def rule_cve202520190(configuration, commands, device, devices):
     """
-    This rule checks for the presence of CVE-2025-20190 vulnerability in Cisco IOS XE 
-    Wireless Controller Software where an authenticated, remote attacker with lobby 
+    This rule checks for the presence of CVE-2025-20190 vulnerability in Cisco IOS XE
+    Wireless Controller Software where an authenticated, remote attacker with lobby
     ambassador credentials could remove arbitrary users including administrative users.
 
-    The vulnerability is due to insufficient access control of actions executed by 
-    lobby ambassador users. An attacker could exploit this by logging in with a lobby 
+    The vulnerability is due to insufficient access control of actions executed by
+    lobby ambassador users. An attacker could exploit this by logging in with a lobby
     ambassador account and sending crafted HTTP requests to the API.
     """
     # Extract the version information from the command output
@@ -26,14 +27,14 @@ def rule_cve202520190(configuration, commands, device, devices):
     # Based on the advisory, this affects Catalyst 9800 series and embedded wireless controllers
     # The advisory doesn't specify exact version numbers, so we check for IOS XE presence
     # and rely on configuration checks
-    
+
     # Check if this is an IOS XE device
     if 'Cisco IOS XE Software' not in version_output:
         return
 
     # Check if lobby ambassador accounts are configured
     lobby_admin_output = commands.show_lobby_admin
-    
+
     # Extract the count of lobby ambassador accounts
     lobby_admin_count = 0
     if 'Number of lines which match regexp' in lobby_admin_output:
@@ -50,18 +51,18 @@ def rule_cve202520190(configuration, commands, device, devices):
 
     # Check if HTTP server is enabled (not disabled with "no")
     http_server_output = commands.show_http_server
-    
+
     http_enabled = 'ip http server' in http_server_output and 'no ip http server' not in http_server_output
     https_enabled = 'ip http secure-server' in http_server_output and 'no ip http secure-server' not in http_server_output
-    
+
     # Check for configurations that make the vulnerability not exploitable
     http_disabled_modules = 'ip http active-session-modules none' in http_server_output
     https_disabled_modules = 'ip http secure-active-session-modules none' in http_server_output
-    
+
     # Determine if the device is vulnerable
     http_exploitable = http_enabled and not http_disabled_modules
     https_exploitable = https_enabled and not https_disabled_modules
-    
+
     # If HTTP server is enabled and lobby ambassador accounts exist, device is vulnerable
     if (http_exploitable or https_exploitable) and lobby_admin_count > 0:
         assert False, (
@@ -71,5 +72,5 @@ def rule_cve202520190(configuration, commands, device, devices):
             "An authenticated attacker with lobby ambassador credentials could delete arbitrary user accounts. "
             "For more information, see https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-ewlc-user-del-hQxMpUDj"
         )
-    
+
     return

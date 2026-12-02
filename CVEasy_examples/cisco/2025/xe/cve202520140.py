@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520140',
     platform=['cisco_ios-xe'],
@@ -13,11 +14,11 @@ def rule_cve202520140(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20140 vulnerability in Cisco IOS XE Software
     for Wireless LAN Controllers (WLCs).
-    
+
     A vulnerability in the Wireless Network Control daemon (wncd) could allow an unauthenticated,
     adjacent wireless attacker to cause a denial of service (DoS) condition by sending a series
     of IPv6 network requests from an associated wireless IPv6 client.
-    
+
     The vulnerability is due to improper memory management and affects devices with wireless
     IPv6 client support enabled (which is enabled by default).
     """

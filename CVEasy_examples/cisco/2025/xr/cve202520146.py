@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520146',
     platform=['cisco_ios-xr'],
@@ -11,12 +12,12 @@ from comfy import high
 )
 def rule_cve202520146(configuration, commands, device, devices):
     """
-    This rule checks for CVE-2025-20146: A vulnerability in the Layer 3 multicast 
-    feature of Cisco IOS XR Software for Cisco ASR 9000 Series Aggregation Services 
-    Routers, ASR 9902 Compact High-Performance Routers, and ASR 9903 Compact 
-    High-Performance Routers could allow an unauthenticated, remote attacker to 
+    This rule checks for CVE-2025-20146: A vulnerability in the Layer 3 multicast
+    feature of Cisco IOS XR Software for Cisco ASR 9000 Series Aggregation Services
+    Routers, ASR 9902 Compact High-Performance Routers, and ASR 9903 Compact
+    High-Performance Routers could allow an unauthenticated, remote attacker to
     cause a line card to reset, resulting in a denial of service (DoS) condition.
-    
+
     This vulnerability affects devices with:
     - Vulnerable IOS XR version (7.9.21, 7.10.2, 7.11, 24.1, 24.2, 24.3)
     - Lightspeed or Lightspeed-Plus-based line cards
@@ -51,7 +52,7 @@ def rule_cve202520146(configuration, commands, device, devices):
         'A99-16X100GE-X-SE',
         'A99-32X100GE-TR'
     ]
-    
+
     lightspeed_plus_cards = [
         'A9K-4HG-FLEX-SE',
         'A9K-4HG-FLEX-TR',
@@ -66,13 +67,13 @@ def rule_cve202520146(configuration, commands, device, devices):
         'A99-32X100GE-X-SE',
         'A99-32X100GE-X-TR'
     ]
-    
+
     vulnerable_line_cards = lightspeed_cards + lightspeed_plus_cards
-    
+
     # Check for vulnerable line cards or ASR 9902/9903 models
     has_vulnerable_linecard = any(card in show_platform_output for card in vulnerable_line_cards)
     is_asr_9902_9903 = 'ASR-9902' in show_platform_output or 'ASR-9903' in show_platform_output
-    
+
     if not (has_vulnerable_linecard or is_asr_9902_9903):
         return
 

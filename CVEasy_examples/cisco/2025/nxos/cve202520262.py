@@ -1,5 +1,6 @@
 from comfy import medium
 
+
 @medium(
     name='rule_cve202520262',
     platform=['cisco_nxos'],
@@ -19,7 +20,7 @@ def rule_cve202520262(configuration, commands, device, devices):
     The vulnerability in the Protocol Independent Multicast Version 6 (PIM6) feature
     could allow an authenticated, low-privileged, remote attacker to trigger a crash
     of the PIM6 process, resulting in a denial of service (DoS) condition.
-    
+
     Affected: Cisco Nexus 3000 and 9000 Series Switches in standalone NX-OS mode
     with PIM6 enabled AND at least one of: NX-API, NETCONF, RESTCONF, gRPC, or
     Model Driven Telemetry enabled.
@@ -31,7 +32,7 @@ def rule_cve202520262(configuration, commands, device, devices):
     # Since the advisory doesn't specify fixed versions, we assume all current versions
     # are potentially vulnerable if the configuration matches
     # The key is checking if PIM6 and at least one management interface is enabled
-    
+
     # Check if PIM6 feature is enabled
     pim6_output = commands.show_feature_pim6
     is_pim6_enabled = 'enabled' in pim6_output
@@ -55,10 +56,10 @@ def rule_cve202520262(configuration, commands, device, devices):
 
     # Check if at least one management interface is enabled
     management_interface_enabled = (
-        is_nxapi_enabled or 
-        is_netconf_enabled or 
-        is_restconf_enabled or 
-        is_grpc_enabled or 
+        is_nxapi_enabled or
+        is_netconf_enabled or
+        is_restconf_enabled or
+        is_grpc_enabled or
         is_telemetry_enabled
     )
 

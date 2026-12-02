@@ -1,5 +1,6 @@
 from comfy import medium
 
+
 @medium(
     name='rule_cve202520290',
     platform=['cisco_nxos'],
@@ -51,8 +52,8 @@ def rule_cve202520290(configuration, commands, device, devices):
 
     # Check if log files contain sensitive information
     logging_output = commands.show_logging or ''
-    has_sensitive_info = any(keyword in logging_output.lower() 
-                            for keyword in ['password', 'secret', 'key', 'credential'])
+    has_sensitive_info = any(keyword in logging_output.lower()
+                             for keyword in ['password', 'secret', 'key', 'credential'])
 
     # Assert that the device is not vulnerable
     # Device is vulnerable if it's running a vulnerable version AND has logging configured

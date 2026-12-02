@@ -13,27 +13,27 @@ from comfy import high
 def rule_cve202520154(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20154 vulnerability in Cisco IOS Software.
-    The vulnerability is in the Two-Way Active Measurement Protocol (TWAMP) server feature and is due to 
-    out-of-bounds array access when processing specially crafted TWAMP control packets. An unauthenticated, 
-    remote attacker could exploit this vulnerability by sending crafted TWAMP control packets to cause the 
+    The vulnerability is in the Two-Way Active Measurement Protocol (TWAMP) server feature and is due to
+    out-of-bounds array access when processing specially crafted TWAMP control packets. An unauthenticated,
+    remote attacker could exploit this vulnerability by sending crafted TWAMP control packets to cause the
     device to reload, resulting in a denial of service (DoS) condition.
     """
     # Extract the version information from the command output
     version_output = commands.show_version
-    
+
     # Check if TWAMP server is enabled
     config_output = commands.show_running_config
     twamp_enabled = 'ip sla server twamp' in config_output
-    
+
     # If TWAMP server is not enabled, device is not vulnerable
     if not twamp_enabled:
         return
-    
+
     # Extract version number for IOS XE specific check
     # For IOS XE 16.6.1 through 17.2.3, debugs must be enabled to be vulnerable
     # For other releases, debugs are not required
     is_ios_xe_debug_only = False
-    
+
     # Check for IOS XE versions 16.6.1 through 17.2.3
     if 'IOS XE Software' in version_output or 'Cisco IOS-XE' in version_output:
         # Extract version
@@ -42,16 +42,16 @@ def rule_cve202520154(configuration, commands, device, devices):
             '17.1.', '17.2.1', '17.2.2', '17.2.3'
         ]):
             is_ios_xe_debug_only = True
-    
+
     # If this is an IOS XE version that requires debugs, check if debugs are enabled
     if is_ios_xe_debug_only:
         debug_output = commands.show_debug
         debug_enabled = 'TWAMP Server Connection TRACE' in debug_output
-        
+
         # Only vulnerable if debugs are enabled
         if not debug_enabled:
             return
-    
+
     # Device is vulnerable: TWAMP server is enabled and either:
     # - It's IOS (always vulnerable when TWAMP enabled)
     # - It's IOS XE 16.6.1-17.2.3 with debugs enabled

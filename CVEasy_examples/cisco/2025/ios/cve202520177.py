@@ -19,13 +19,13 @@ def rule_cve202520177(configuration, commands, device, devices):
     # Extract the version information from the command output
     version_output = commands.show_version
     install_output = commands.show_install_active
-    
+
     # Combine outputs for version detection
     combined_output = version_output + '\n' + install_output
 
     # Check if device is running IOS XR (not IOS)
     is_ios_xr = 'IOS XR' in combined_output or 'Cisco IOS XR Software' in combined_output
-    
+
     # If not IOS XR, device is not vulnerable
     if not is_ios_xr:
         return
@@ -39,9 +39,9 @@ def rule_cve202520177(configuration, commands, device, devices):
         'NCS5700',
         'NCS-5700'
     ]
-    
+
     is_vulnerable_product = any(product in combined_output for product in vulnerable_products)
-    
+
     # If not a vulnerable product, device is not vulnerable
     if not is_vulnerable_product:
         return
@@ -52,9 +52,9 @@ def rule_cve202520177(configuration, commands, device, devices):
     # Versions 24.2 before 24.2.2 are vulnerable
     # Versions 24.3 before 24.3.2 are vulnerable
     # Versions 24.4 before 24.4.1 are vulnerable
-    
+
     version_vulnerable = False
-    
+
     # Check for 7.10 and earlier (vulnerable)
     if any(ver in combined_output for ver in [
         'Version 7.10', 'Version 7.9', 'Version 7.8', 'Version 7.7',
@@ -62,24 +62,24 @@ def rule_cve202520177(configuration, commands, device, devices):
         'Version 7.2', 'Version 7.1.', 'Version 7.0', 'Version 6.'
     ]):
         version_vulnerable = True
-    
+
     # Check for 7.11 before 7.11.21 (vulnerable)
     if 'Version 7.11' in combined_output:
         if not any(fixed in combined_output for fixed in [
             '7.11.21', '7.11.22', '7.11.23', '7.11.24', '7.11.25'
         ]):
             version_vulnerable = True
-    
+
     # Check for 24.2 before 24.2.2 (vulnerable)
     if 'Version 24.2' in combined_output:
         if '24.2.1' in combined_output or combined_output.count('24.2') > combined_output.count('24.2.'):
             version_vulnerable = True
-    
+
     # Check for 24.3 before 24.3.2 (vulnerable)
     if 'Version 24.3' in combined_output:
         if '24.3.1' in combined_output or combined_output.count('24.3') > combined_output.count('24.3.'):
             version_vulnerable = True
-    
+
     # Check for 24.4 before 24.4.1 (vulnerable)
     if 'Version 24.4.0' in combined_output:
         version_vulnerable = True

@@ -29,7 +29,7 @@ def rule_cve202520363(configuration, commands, device, devices):
     # Check if Remote Access SSL VPN is enabled
     # The device is vulnerable if webvpn gateway is configured with 'inservice'
     ssl_vpn_enabled = False
-    
+
     if 'webvpn' in config_output:
         # Check for 'inservice' command which indicates SSL VPN is active
         if 'inservice' in config_output:

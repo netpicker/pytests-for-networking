@@ -27,7 +27,7 @@ def rule_cve202520170(configuration, commands, device, devices):
         '15.9(3)M11', '15.9(3)M12', '15.9(3)M13',
         '16.', '17.'  # Major releases 16.x and 17.x are fixed
     ]
-    
+
     # Check if running a fixed version first
     is_fixed = any(fixed in version_output for fixed in fixed_versions)
     if is_fixed:

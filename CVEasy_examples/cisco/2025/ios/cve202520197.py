@@ -15,7 +15,7 @@ def rule_cve202520197(configuration, commands, device, devices):
     The vulnerability is due to insufficient input validation when processing specific configuration commands.
     An authenticated, local attacker with privilege level 15 could exploit this vulnerability to elevate
     privileges to root on the underlying operating system of an affected device.
-    
+
     Note: This vulnerability requires the attacker to already have privilege level 15 access.
     This test checks if the device is running a vulnerable version of IOS XE Software.
     """
@@ -49,7 +49,7 @@ def rule_cve202520197(configuration, commands, device, devices):
     # However, since this is a detection rule, we flag any vulnerable version
     # as the vulnerability exists regardless of current privilege level
     privilege_output = commands.show_privilege
-    
+
     # The device is vulnerable if running a vulnerable IOS XE version
     # The actual exploitation requires privilege level 15, but the vulnerability exists
     is_vulnerable = version_vulnerable and is_ios_xe

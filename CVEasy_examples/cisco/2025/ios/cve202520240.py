@@ -27,18 +27,18 @@ def rule_cve202520240(configuration, commands, device, devices):
 
     # Check if HTTP or HTTPS server is enabled
     http_config = commands.show_http_config
-    
+
     http_enabled = 'ip http server' in http_config
     https_enabled = 'ip http secure-server' in http_config
-    
+
     # Check if HTTP/HTTPS is disabled via active-session-modules none
     http_disabled = 'ip http active-session-modules none' in http_config
     https_disabled = 'ip http secure-active-session-modules none' in http_config
-    
+
     # Determine if HTTP server is exploitable
     http_exploitable = http_enabled and not http_disabled
     https_exploitable = https_enabled and not https_disabled
-    
+
     # If neither HTTP nor HTTPS is exploitable, device is not vulnerable
     if not (http_exploitable or https_exploitable):
         return

@@ -1,5 +1,6 @@
 from comfy import medium
 
+
 @medium(
     name='rule_cve202520365',
     platform=['cisco_ios-xe'],
@@ -11,12 +12,12 @@ from comfy import medium
 def rule_cve202520365(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20365 vulnerability in Cisco Access Point Software.
-    
-    A vulnerability in the IPv6 Router Advertisement (RA) packet processing of Cisco Access Point 
-    Software could allow an unauthenticated, adjacent attacker to modify the IPv6 gateway on an 
+
+    A vulnerability in the IPv6 Router Advertisement (RA) packet processing of Cisco Access Point
+    Software could allow an unauthenticated, adjacent attacker to modify the IPv6 gateway on an
     affected device.
-    
-    The vulnerability affects devices running vulnerable Cisco IOS XE releases with APs configured 
+
+    The vulnerability affects devices running vulnerable Cisco IOS XE releases with APs configured
     for CAPWAP over IPv6.
     """
     # Extract the version information from the command output
@@ -34,7 +35,7 @@ def rule_cve202520365(configuration, commands, device, devices):
         '17.14': None,  # Migrate to fixed release
         '17.15': '17.15.2',  # Fixed in 17.15.2
     }
-    
+
     # Versions 17.16, 17.17, 17.18 are not vulnerable
     non_vulnerable_versions = ['17.16', '17.17', '17.18']
 
@@ -63,7 +64,7 @@ def rule_cve202520365(configuration, commands, device, devices):
 
     # Check if any APs are configured for CAPWAP over IPv6
     ap_summary_output = commands.show_ap_summary
-    
+
     # Look for IPv6 addresses in the AP summary output
     # IPv6 addresses contain colons
     ipv6_configured = False

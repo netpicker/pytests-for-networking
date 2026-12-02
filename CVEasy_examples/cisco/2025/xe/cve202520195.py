@@ -1,5 +1,6 @@
 from comfy import medium
 
+
 @medium(
     name='rule_cve202520195',
     platform=['cisco_ios-xe'],
@@ -11,15 +12,15 @@ from comfy import medium
 def rule_cve202520195(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20195 vulnerability in Cisco IOS XE Software.
-    
-    A vulnerability in the web-based management interface of Cisco IOS XE Software could allow 
-    an unauthenticated, remote attacker to perform a CSRF attack and execute commands on the 
+
+    A vulnerability in the web-based management interface of Cisco IOS XE Software could allow
+    an unauthenticated, remote attacker to perform a CSRF attack and execute commands on the
     CLI of an affected device.
-    
-    This vulnerability is due to insufficient CSRF protections for the web-based management 
-    interface of an affected device. An attacker could exploit this vulnerability by persuading 
-    an already authenticated user to follow a crafted link. A successful exploit could allow 
-    the attacker to clear the syslog, parser, and licensing logs on the affected device if the 
+
+    This vulnerability is due to insufficient CSRF protections for the web-based management
+    interface of an affected device. An attacker could exploit this vulnerability by persuading
+    an already authenticated user to follow a crafted link. A successful exploit could allow
+    the attacker to clear the syslog, parser, and licensing logs on the affected device if the
     targeted user has privileges to clear those logs.
     """
     # Extract the version information from the command output
@@ -71,7 +72,7 @@ def rule_cve202520195(configuration, commands, device, devices):
     http_config = commands.show_http_config
     http_server_enabled = 'ip http server' in http_config and 'no ip http server' not in http_config
     https_server_enabled = 'ip http secure-server' in http_config and 'no ip http secure-server' not in http_config
-    
+
     # Check if HTTP is disabled via active-session-modules none
     http_disabled = 'ip http active-session-modules none' in http_config
     https_disabled = 'ip http secure-active-session-modules none' in http_config
@@ -79,7 +80,7 @@ def rule_cve202520195(configuration, commands, device, devices):
     # Determine if web UI is actually exploitable
     http_exploitable = http_server_enabled and not http_disabled
     https_exploitable = https_server_enabled and not https_disabled
-    
+
     web_ui_enabled = http_exploitable or https_exploitable
 
     # If web-based management interface is enabled, the device is vulnerable

@@ -1,5 +1,6 @@
 from comfy import medium
 
+
 @medium(
     name='rule_cve202520240',
     platform=['cisco_ios-xe'],
@@ -13,11 +14,11 @@ from comfy import medium
 def rule_cve202520240(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20240 vulnerability in Cisco IOS XE Software.
-    
+
     A vulnerability in the Web Authentication feature of Cisco IOS XE Software could allow an
     unauthenticated, remote attacker to conduct a reflected cross-site scripting attack (XSS)
     on an affected device.
-    
+
     The device is vulnerable if:
     1. Running a vulnerable version of IOS XE Software
     2. HTTP or HTTPS server is enabled
@@ -30,7 +31,7 @@ def rule_cve202520240(configuration, commands, device, devices):
     # Based on the advisory, this affects IOS XE Software when Web Auth is enabled
     # We'll check for common vulnerable version patterns
     vulnerable_version_patterns = [
-        '16.', '17.1.', '17.2.', '17.3.', '17.4.', '17.5.', '17.6.', 
+        '16.', '17.1.', '17.2.', '17.3.', '17.4.', '17.5.', '17.6.',
         '17.7.', '17.8.', '17.9.', '17.10.', '17.11.', '17.12.', '17.13.'
     ]
 
@@ -45,15 +46,15 @@ def rule_cve202520240(configuration, commands, device, devices):
     http_config = commands.show_http_config
     http_enabled = 'ip http server' in http_config
     https_enabled = 'ip http secure-server' in http_config
-    
+
     # Check if HTTP/HTTPS is disabled via active-session-modules
     http_disabled = 'ip http active-session-modules none' in http_config
     https_disabled = 'ip http secure-active-session-modules none' in http_config
-    
+
     # Determine if HTTP/HTTPS is exploitable
     http_exploitable = http_enabled and not http_disabled
     https_exploitable = https_enabled and not https_disabled
-    
+
     # If neither HTTP nor HTTPS is exploitable, device is not vulnerable
     if not (http_exploitable or https_exploitable):
         return

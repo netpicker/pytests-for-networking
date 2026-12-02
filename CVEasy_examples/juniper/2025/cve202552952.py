@@ -53,7 +53,7 @@ def rule_cve202552952(configuration, commands, device, devices):
     # Check for MPC-BUILTIN or MPC1-MPC9 line cards
     fpc_output = commands.show_chassis_fpc
     has_vulnerable_mpcs = False
-    
+
     if 'MPC-BUILTIN' in fpc_output or 'MPC BUILTIN' in fpc_output:
         has_vulnerable_mpcs = True
     elif any(f'MPC{i}' in fpc_output for i in range(1, 10)):

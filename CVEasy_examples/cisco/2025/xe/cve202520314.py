@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520314',
     platform=['cisco_ios-xe'],
@@ -12,13 +13,13 @@ from comfy import high
 def rule_cve202520314(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20314 vulnerability in Cisco IOS XE Software.
-    
-    A vulnerability in Cisco IOS XE Software could allow an authenticated, local attacker 
-    with level-15 privileges or an unauthenticated attacker with physical access to an 
+
+    A vulnerability in Cisco IOS XE Software could allow an authenticated, local attacker
+    with level-15 privileges or an unauthenticated attacker with physical access to an
     affected device to execute persistent code at boot time and break the chain of trust.
-    
-    This vulnerability is due to improper validation of software packages. An attacker 
-    could exploit this vulnerability by placing a crafted file into a specific location 
+
+    This vulnerability is due to improper validation of software packages. An attacker
+    could exploit this vulnerability by placing a crafted file into a specific location
     on an affected device.
     """
     # Extract the version information from the command output
@@ -113,7 +114,7 @@ def rule_cve202520314(configuration, commands, device, devices):
     # Note: This is a detection heuristic. The actual exploitation would require
     # physical access or level-15 privileges, which cannot be fully detected via
     # command output alone. This check looks for the vulnerable condition.
-    
+
     # The primary vulnerability is that the device CAN be exploited if an attacker
     # has the required access (physical or level-15). Since we cannot detect
     # if an attacker has already exploited this, we flag all vulnerable versions

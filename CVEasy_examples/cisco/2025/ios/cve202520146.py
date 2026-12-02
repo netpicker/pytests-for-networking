@@ -24,7 +24,7 @@ def rule_cve202520146(configuration, commands, device, devices):
 
     # Check if device is an affected platform (ASR 9000 Series, ASR 9902, ASR 9903)
     affected_platforms = ['ASR 9000', 'ASR9000', 'ASR 9902', 'ASR9902', 'ASR 9903', 'ASR9903']
-    is_affected_platform = any(platform in version_output or platform in platform_output 
+    is_affected_platform = any(platform in version_output or platform in platform_output
                                for platform in affected_platforms)
 
     # If not an affected platform, device is not vulnerable
@@ -38,9 +38,9 @@ def rule_cve202520146(configuration, commands, device, devices):
         'A9K-20HG-FLEX-SE', 'A9K-20HG-FLEX-TR', 'A99-4HG-FLEX-SE', 'A99-4HG-FLEX-TR',
         'A99-10X400GE-X-SE', 'A99-10X400GE-X-TR', 'A99-32X100GE-X-SE', 'A99-32X100GE-X-TR'
     ]
-    
+
     has_lightspeed_card = any(card in platform_output for card in lightspeed_cards)
-    
+
     # ASR 9902 and 9903 have integrated Lightspeed-Plus cards
     if 'ASR 9902' in version_output or 'ASR9902' in version_output or \
        'ASR 9903' in version_output or 'ASR9903' in version_output:
@@ -72,7 +72,7 @@ def rule_cve202520146(configuration, commands, device, devices):
 
     # Check if any interface has IPv4 ACL or QoS policy applied
     interface_config = commands.show_running_config_interfaces
-    
+
     has_acl = 'ipv4 access-group' in interface_config
     has_qos = 'service-policy' in interface_config
 

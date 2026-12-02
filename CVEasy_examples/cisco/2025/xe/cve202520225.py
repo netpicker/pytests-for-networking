@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520225',
     platform=['cisco_ios-xe'],
@@ -12,13 +13,13 @@ from comfy import high
 def rule_cve202520225(configuration, commands, device, devices):
     """
     This rule checks for CVE-2025-20225 vulnerability in Cisco IOS XE Software.
-    
-    A vulnerability in the IKEv2 feature could allow an unauthenticated, remote 
-    attacker to trigger a memory leak, resulting in a denial of service (DoS) 
+
+    A vulnerability in the IKEv2 feature could allow an unauthenticated, remote
+    attacker to trigger a memory leak, resulting in a denial of service (DoS)
     condition. The vulnerability is due to improper processing of IKEv2 packets.
-    
-    An attacker could exploit this vulnerability by sending crafted IKEv2 packets 
-    to an affected device. A successful exploit could allow the attacker to cause 
+
+    An attacker could exploit this vulnerability by sending crafted IKEv2 packets
+    to an affected device. A successful exploit could allow the attacker to cause
     the device to reload unexpectedly.
     """
     # Extract the version information from the command output

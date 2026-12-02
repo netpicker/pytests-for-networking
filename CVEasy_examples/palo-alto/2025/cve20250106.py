@@ -12,15 +12,15 @@ import re
 def rule_cve20250106(configuration, commands, device, devices):
     """
     This rule checks for CVE-2025-0106 in Expedition configurations.
-    A wildcard expansion vulnerability in Palo Alto Networks Expedition allows an unauthenticated 
+    A wildcard expansion vulnerability in Palo Alto Networks Expedition allows an unauthenticated
     attacker to enumerate files on the host filesystem.
-    
-    Note: This vulnerability affects Expedition, not PAN-OS firewalls, Panorama, Prisma Access, 
+
+    Note: This vulnerability affects Expedition, not PAN-OS firewalls, Panorama, Prisma Access,
     or Cloud NGFW. This rule checks if the device is running Expedition software.
     """
     # Extract system info
     system_info = commands.show_system_info
-    
+
     def normalize_version(version_str: str) -> tuple:
         """Parse version string into comparable tuple"""
         match = re.search(r'(\d+)\.(\d+)\.(\d+)', version_str)
@@ -30,14 +30,14 @@ def rule_cve20250106(configuration, commands, device, devices):
             patch = int(match.group(3))
             return (major, minor, patch)
         return (0, 0, 0)
-    
+
     def is_expedition_version_affected(device_version: str) -> bool:
         """Check if Expedition version is vulnerable to CVE-2025-0106"""
         device_norm = normalize_version(device_version)
         # Vulnerable: Expedition 1 < 1.2.101
         # Fixed: Expedition >= 1.2.101
         fixed_version = (1, 2, 101)
-        
+
         if device_norm < fixed_version:
             return True
         return False
@@ -52,9 +52,9 @@ def rule_cve20250106(configuration, commands, device, devices):
     version_match = re.search(r'(?:sw-version|version):\s*(\d+\.\d+\.\d+)', system_info, re.IGNORECASE)
     if not version_match:
         return
-    
+
     version = version_match.group(1)
-    
+
     # Check if version is vulnerable
     version_vulnerable = is_expedition_version_affected(version)
 

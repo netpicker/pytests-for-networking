@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520169',
     platform=['cisco_ios-xe'],
@@ -13,10 +14,10 @@ from comfy import high
 def rule_cve202520169(configuration, commands, device, devices):
     """
     This rule checks for CVE-2025-20169: Cisco IOS XE Software SNMP Denial of Service Vulnerability.
-    
+
     A vulnerability in the SNMP subsystem could allow an authenticated, remote attacker to cause
     a DoS condition by sending a crafted SNMP request that causes the device to reload unexpectedly.
-    
+
     The vulnerability affects SNMP versions 1, 2c, and 3. The device is vulnerable if:
     - Running a vulnerable software version
     - SNMP is enabled (any version)

@@ -1,5 +1,6 @@
 from comfy import medium
 
+
 @medium(
     name='rule_cve202520221',
     platform=['cisco_ios-xe'],
@@ -13,9 +14,9 @@ from comfy import medium
 )
 def rule_cve202520221(configuration, commands, device, devices):
     """
-    This rule checks for CVE-2025-20221: Cisco IOS XE SD-WAN Software Packet 
+    This rule checks for CVE-2025-20221: Cisco IOS XE SD-WAN Software Packet
     Filtering Bypass Vulnerability.
-    
+
     The vulnerability affects Cisco IOS XE Software running in Controller mode
     (releases 17.2.1r and later) or standalone SD-WAN releases, when SNMP is
     enabled on any SD-WAN Tunnel interface. An unauthenticated, remote attacker
@@ -75,7 +76,7 @@ def rule_cve202520221(configuration, commands, device, devices):
     snmpv1_v2c_enabled = snmp_community_output and 'snmp-server community' in snmp_community_output
 
     # SNMPv3 is enabled if both group and user are configured
-    snmpv3_enabled = (snmp_group_output and 'snmp-server group' in snmp_group_output and 
+    snmpv3_enabled = (snmp_group_output and 'snmp-server group' in snmp_group_output and
                       snmp_user_output and 'User name:' in snmp_user_output)
 
     snmp_enabled = snmpv1_v2c_enabled or snmpv3_enabled

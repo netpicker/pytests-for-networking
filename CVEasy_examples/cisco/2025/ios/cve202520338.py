@@ -14,7 +14,7 @@ def rule_cve202520338(configuration, commands, device, devices):
     The vulnerability is due to insufficient validation of user arguments that are passed to specific CLI commands.
     An authenticated, local attacker with administrative privileges could exploit this vulnerability to execute
     arbitrary commands as root on the underlying operating system of an affected device.
-    
+
     Note: This vulnerability affects all Cisco IOS XE Software versions at the time of publication,
     regardless of device configuration. The vulnerability requires administrative (level 15) credentials
     to exploit, so this test checks if the device is running vulnerable IOS XE software.
@@ -34,7 +34,7 @@ def rule_cve202520338(configuration, commands, device, devices):
     # Since the advisory doesn't specify fixed versions in the provided text,
     # we assume all IOS XE versions are vulnerable unless proven otherwise
     # Customers should use Cisco Software Checker to determine fixed versions
-    
+
     # For this test, we'll check for presence of IOS XE which indicates vulnerability
     # In a real scenario, you would check against a list of fixed versions
     is_vulnerable = is_ios_xe

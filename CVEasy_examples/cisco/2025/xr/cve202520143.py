@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520143',
     platform=['cisco_ios-xr'],
@@ -8,11 +9,11 @@ from comfy import high
 def rule_cve202520143(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20143 in Cisco IOS XR Software.
-    A vulnerability in the boot process could allow an authenticated, local attacker 
-    with high privileges to bypass the Secure Boot functionality and load unverified 
+    A vulnerability in the boot process could allow an authenticated, local attacker
+    with high privileges to bypass the Secure Boot functionality and load unverified
     software on an affected device.
-    
-    This vulnerability affects versions 7.8 and earlier, with 7.9.1 being the first 
+
+    This vulnerability affects versions 7.8 and earlier, with 7.9.1 being the first
     fixed release in the 7.9 train. Versions 7.10 and later are not affected.
     """
 

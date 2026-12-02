@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520138',
     platform=['cisco_ios-xr'],
@@ -8,12 +9,12 @@ from comfy import high
 def rule_cve202520138(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20138 in Cisco IOS XR Software.
-    
+
     A vulnerability in the CLI of Cisco IOS XR Software could allow an authenticated,
     local attacker to execute arbitrary commands as root on the underlying operating
     system of an affected device. This vulnerability is due to insufficient validation
     of user arguments that are passed to specific CLI commands.
-    
+
     Affected: Cisco IOS XR 64-bit Software versions 24.1 and earlier, 24.2 (before 24.2.21), 24.3
     Fixed: 24.2.21 (future release), 24.4 and later
     """
@@ -25,7 +26,7 @@ def rule_cve202520138(configuration, commands, device, devices):
     # IOS XR version format is typically like "Version 24.2.1" or "Cisco IOS XR Software, Version 24.2.1"
     import re
     version_match = re.search(r'Version\s+(\d+)\.(\d+)\.?(\d+)?', show_version_output)
-    
+
     if not version_match:
         # Cannot determine version, assume not vulnerable
         return
@@ -36,7 +37,7 @@ def rule_cve202520138(configuration, commands, device, devices):
 
     # Check if version is vulnerable
     is_vulnerable = False
-    
+
     # 24.1 and earlier are vulnerable
     if major < 24:
         is_vulnerable = True

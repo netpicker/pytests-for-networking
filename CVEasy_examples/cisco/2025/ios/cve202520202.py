@@ -45,10 +45,10 @@ def rule_cve202520202(configuration, commands, device, devices):
     # Parse AP profiles to check if CDP is enabled on any profile
     # CDP is enabled by default unless explicitly disabled with "no cdp"
     lines = config_output.split('\n')
-    
+
     current_profile = None
     profiles_with_cdp_enabled = []
-    
+
     for line in lines:
         line = line.strip()
         if line.startswith('ap profile '):

@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202530644',
     platform=['juniper_junos'],
@@ -46,7 +47,7 @@ def rule_cve202530644(configuration, commands, device, devices):
     # Check if device is one of the vulnerable platforms
     chassis_output = commands.show_chassis_hardware
     vulnerable_platforms = ['EX2300', 'EX3400', 'EX4100', 'EX4300', 'EX4300MP', 'EX4400', 'EX4600', 'EX4650-48Y', 'QFX5']
-    
+
     is_vulnerable_platform = any(platform in chassis_output for platform in vulnerable_platforms)
 
     if not is_vulnerable_platform:

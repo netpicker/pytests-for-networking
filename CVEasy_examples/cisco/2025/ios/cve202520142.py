@@ -25,8 +25,8 @@ def rule_cve202520142(configuration, commands, device, devices):
     # Check if device is an affected platform (ASR 9000 Series, ASR 9902, ASR 9903)
     # Platform output may show 'A9K' or 'A99' prefixes for line cards
     affected_platforms = ['ASR 9000', 'ASR 9902', 'ASR 9903', 'ASR9K', 'A9K', 'A99', 'ASR-9000', 'ASR-9902', 'ASR-9903']
-    platform_affected = any(platform.lower() in version_output.lower() or platform.lower() in platform_output.lower() 
-                           for platform in affected_platforms)
+    platform_affected = any(platform.lower() in version_output.lower() or platform.lower() in platform_output.lower()
+                            for platform in affected_platforms)
 
     # If platform is not affected, no need to check further
     if not platform_affected:
@@ -39,9 +39,9 @@ def rule_cve202520142(configuration, commands, device, devices):
         'A9K-20HG-FLEX-SE', 'A9K-20HG-FLEX-TR', 'A99-4HG-FLEX-SE', 'A99-4HG-FLEX-TR',
         'A99-10X400GE-X-SE', 'A99-10X400GE-X-TR', 'A99-32X100GE-X-SE', 'A99-32X100GE-X-TR'
     ]
-    
+
     has_vulnerable_linecard = any(card in platform_output for card in lightspeed_cards)
-    
+
     # ASR 9902 and 9903 have integrated Lightspeed-Plus cards
     if 'ASR 9902' in version_output or 'ASR 9903' in version_output or 'ASR 9902' in platform_output or 'ASR 9903' in platform_output:
         has_vulnerable_linecard = True
@@ -52,11 +52,11 @@ def rule_cve202520142(configuration, commands, device, devices):
 
     # List of vulnerable software versions (use more specific patterns to avoid substring matches)
     vulnerable_version_patterns = [
-        'Version 7.0.', 'Version 7.1.', 'Version 7.2.', 'Version 7.3.', 'Version 7.4.', 
+        'Version 7.0.', 'Version 7.1.', 'Version 7.2.', 'Version 7.3.', 'Version 7.4.',
         'Version 7.5.', 'Version 7.6.', 'Version 7.7.', 'Version 7.8.',
-        'Version 7.9.1\n', 'Version 7.9.2\n', 'Version 7.9.3\n', 'Version 7.9.4\n', 
+        'Version 7.9.1\n', 'Version 7.9.2\n', 'Version 7.9.3\n', 'Version 7.9.4\n',
         'Version 7.9.5\n', 'Version 7.9.6\n', 'Version 7.9.7\n', 'Version 7.9.8\n', 'Version 7.9.9\n',
-        'Version 7.9.10', 'Version 7.9.11', 'Version 7.9.12', 'Version 7.9.13', 'Version 7.9.14', 
+        'Version 7.9.10', 'Version 7.9.11', 'Version 7.9.12', 'Version 7.9.13', 'Version 7.9.14',
         'Version 7.9.15', 'Version 7.9.16', 'Version 7.9.17', 'Version 7.9.18', 'Version 7.9.19', 'Version 7.9.20',
         'Version 7.10.1\n', 'Version 6.'
     ]

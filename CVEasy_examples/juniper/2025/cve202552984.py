@@ -1,6 +1,7 @@
 import re
 from comfy import high
 
+
 @high(
     name='rule_cve202552984',
     platform=['juniper_junos'],
@@ -57,7 +58,7 @@ def rule_cve202552984(configuration, commands, device, devices):
 
     # Check for gNMI configuration (implicit vulnerability if reject routes exist)
     # The vulnerability is triggered when gNMI queries are processed for static routes with reject next hop
-    
+
     # Check for rpd crashes
     rpd_crashes_output = commands.show_rpd_crashes
     has_rpd_crashes = 'rpd' in rpd_crashes_output and rpd_crashes_output.strip()

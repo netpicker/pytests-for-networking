@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520340',
     platform=['cisco_ios-xr'],
@@ -13,7 +14,7 @@ def rule_cve202520340(configuration, commands, device, devices):
     This rule checks for the presence of CVE-2025-20340 vulnerability in Cisco IOS XR Software.
     The vulnerability affects the ARP implementation and could allow an unauthenticated, adjacent
     attacker to trigger a broadcast storm, leading to a denial of service (DoS) condition.
-    
+
     Vulnerable conditions:
     - Running vulnerable IOS XR software version (7.11 and earlier, 24.1, 24.3, 24.4)
     - Management interface is configured with an IP address and is in Up state
@@ -41,10 +42,10 @@ def rule_cve202520340(configuration, commands, device, devices):
     # Check if management interface is up and has an IP address
     mgmt_interface_up = False
     mgmt_has_ip = False
-    
+
     if 'is up' in show_interfaces_output and 'line protocol is up' in show_interfaces_output:
         mgmt_interface_up = True
-    
+
     if 'Internet address is' in show_interfaces_output:
         mgmt_has_ip = True
 

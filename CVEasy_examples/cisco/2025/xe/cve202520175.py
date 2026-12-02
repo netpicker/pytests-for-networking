@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520175',
     platform=['cisco_ios-xe'],
@@ -13,11 +14,11 @@ from comfy import high
 def rule_cve202520175(configuration, commands, device, devices):
     """
     This rule checks for CVE-2025-20175 vulnerability in Cisco IOS XE Software.
-    
-    A vulnerability in the SNMP subsystem could allow an authenticated, remote 
-    attacker to cause a DoS condition on an affected device. This vulnerability 
+
+    A vulnerability in the SNMP subsystem could allow an authenticated, remote
+    attacker to cause a DoS condition on an affected device. This vulnerability
     is due to improper error handling when parsing SNMP requests.
-    
+
     The vulnerability affects SNMP versions 1, 2c, and 3. An attacker must have
     valid SNMP credentials (community string or user credentials) to exploit.
     """
@@ -28,16 +29,16 @@ def rule_cve202520175(configuration, commands, device, devices):
     # Versions that will be fixed in March 2025
     vulnerable_versions = [
         # 3.11E - fixed in 3.11.12E
-        '3.11.0E', '3.11.1E', '3.11.2E', '3.11.3E', '3.11.4E', '3.11.5E', 
+        '3.11.0E', '3.11.1E', '3.11.2E', '3.11.3E', '3.11.4E', '3.11.5E',
         '3.11.6E', '3.11.7E', '3.11.8E', '3.11.9E', '3.11.10E', '3.11.11E',
         # 16.12 - fixed in 16.12.13
-        '16.12.1', '16.12.1s', '16.12.1a', '16.12.1c', '16.12.2', '16.12.2a', 
-        '16.12.3', '16.12.8', '16.12.2s', '16.12.1t', '16.12.4', '16.12.3s', 
+        '16.12.1', '16.12.1s', '16.12.1a', '16.12.1c', '16.12.2', '16.12.2a',
+        '16.12.3', '16.12.8', '16.12.2s', '16.12.1t', '16.12.4', '16.12.3s',
         '16.12.3a', '16.12.4a', '16.12.5', '16.12.6', '16.12.5a', '16.12.5b',
         '16.12.6a', '16.12.7', '16.12.9', '16.12.10', '16.12.10a', '16.12.11',
         '16.12.12',
         # 17.9 - fixed in 17.9.7
-        '17.9.1', '17.9.2', '17.9.1a', '17.9.3', '17.9.2a', '17.9.3a', 
+        '17.9.1', '17.9.2', '17.9.1a', '17.9.3', '17.9.2a', '17.9.3a',
         '17.9.4', '17.9.4a', '17.9.5', '17.9.6',
         # 17.12 - fixed in 17.12.5
         '17.12.1', '17.12.1a', '17.12.2', '17.12.2a', '17.12.3', '17.12.4',
@@ -61,7 +62,7 @@ def rule_cve202520175(configuration, commands, device, devices):
     snmp_v1_v2c_enabled = 'snmp-server community' in snmp_community_output
 
     # SNMP v3 is enabled if there are groups and users configured
-    snmp_v3_enabled = ('snmp-server group' in snmp_group_output and 
+    snmp_v3_enabled = ('snmp-server group' in snmp_group_output and
                        'User name:' in snmp_user_output)
 
     # If SNMP is enabled (any version), the device is vulnerable

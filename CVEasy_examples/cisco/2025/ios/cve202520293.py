@@ -11,7 +11,7 @@ from comfy import high
 )
 def rule_cve202520293(configuration, commands, device, devices):
     """
-    This rule checks for the presence of CVE-2025-20293 vulnerability in Cisco IOS XE Software 
+    This rule checks for the presence of CVE-2025-20293 vulnerability in Cisco IOS XE Software
     for Catalyst 9800 Series Wireless Controllers for Cloud (9800-CL).
     The vulnerability is due to incomplete cleanup upon completion of the Day One setup process,
     which could allow an unauthenticated, remote attacker to access the PKI server and request
@@ -40,7 +40,7 @@ def rule_cve202520293(configuration, commands, device, devices):
     # Check if any PKI server with _WLC_CA suffix is running (not shutdown)
     # The vulnerability exists when the PKI server is still active after Day One setup
     pki_server_active = False
-    
+
     if pki_server_output and '_WLC_CA' in pki_server_output:
         # Check if the server status shows it's running (not shutdown)
         # Look for status indicators that suggest the server is active

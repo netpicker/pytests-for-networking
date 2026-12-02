@@ -1,6 +1,7 @@
 import re
 from comfy import high
 
+
 @high(
     name='rule_cve202552964',
     platform=['juniper_junos'],
@@ -46,7 +47,7 @@ def rule_cve202552964(configuration, commands, device, devices):
 
     # Check for vulnerable configuration: BGP multipath with pause-computation-during-churn
     bgp_config = commands.show_config_bgp
-    
+
     has_bgp_multipath = 'multipath' in bgp_config
     has_pause_computation = 'pause-computation-during-churn' in bgp_config
 

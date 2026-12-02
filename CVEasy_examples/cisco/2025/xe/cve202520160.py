@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520160',
     platform=['cisco_ios-xe'],
@@ -12,32 +13,32 @@ from comfy import high
 )
 def rule_cve202520160(configuration, commands, device, devices):
     """
-    This rule checks for CVE-2025-20160: Cisco IOS and IOS XE Software TACACS+ 
+    This rule checks for CVE-2025-20160: Cisco IOS and IOS XE Software TACACS+
     Authentication Bypass Vulnerability.
-    
-    The vulnerability exists when TACACS+ is configured but the required shared 
-    secret is missing. An unauthenticated, remote attacker could exploit this 
+
+    The vulnerability exists when TACACS+ is configured but the required shared
+    secret is missing. An unauthenticated, remote attacker could exploit this
     to view sensitive data or bypass authentication.
     """
     # Check if TACACS+ is configured
     tacacs_config = commands.show_tacacs_config
     tacacs_section = commands.show_tacacs_section
-    
+
     # If no TACACS+ configuration exists, device is not vulnerable
     if not tacacs_config and not tacacs_section:
         return
-    
+
     # TACACS+ is configured, now check if all servers have shared secrets
     tacacs_server_key_output = commands.show_tacacs_server_key
-    
+
     # Check for global TACACS+ key
     has_global_key = 'tacacs-server key' in tacacs_server_key_output
-    
+
     # Extract all TACACS+ server lines
     lines = tacacs_server_key_output.split('\n')
     tacacs_servers = []
     server_keys = []
-    
+
     for line in lines:
         line = line.strip()
         if line.startswith('tacacs server '):
@@ -49,17 +50,17 @@ def rule_cve202520160(configuration, commands, device, devices):
                 # Check if this line has a key
                 if ' key ' in line:
                     server_keys.append(server_name)
-    
+
     # If there are TACACS+ servers configured
     if tacacs_servers:
         # Check if all servers have keys or if there's a global key
         if has_global_key:
             # Global key covers all servers
             return
-        
+
         # Check if every server has an individual key
         servers_without_keys = [server for server in tacacs_servers if server not in server_keys]
-        
+
         if servers_without_keys:
             assert False, (
                 f"Device {device.name} is vulnerable to CVE-2025-20160. "
@@ -68,7 +69,7 @@ def rule_cve202520160(configuration, commands, device, devices):
                 "Configure a shared secret for each TACACS+ server or use a global tacacs-server key. "
                 "For more information, see https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-ios-tacacs-hdB7thJw"
             )
-    
+
     # Additional check: if TACACS+ config exists but no servers are explicitly defined
     # Check for older configuration style with just "aaa group server tacacs+"
     if 'aaa group server tacacs+' in tacacs_section or 'tacacs' in tacacs_config:

@@ -19,27 +19,27 @@ def rule_cve202520352(configuration, commands, device, devices):
     """
     # Extract the version information from the command output
     version_output = commands.show_version
-    
+
     # Check if this is Cisco IOS or IOS XE Software
     is_cisco_ios = 'Cisco IOS Software' in version_output or 'Cisco IOS XE Software' in version_output
-    
+
     # If not Cisco IOS/IOS XE, device is not vulnerable
     if not is_cisco_ios:
         return
-    
+
     # Check if SNMP is enabled
     config_output = commands.show_running_config
     snmp_user_output = commands.show_snmp_user
-    
+
     # Check for SNMPv1/v2c community strings
     snmpv1v2_enabled = 'snmp-server community' in config_output
-    
+
     # Check for SNMPv3 configuration
     snmpv3_enabled = 'snmp-server group' in config_output and snmp_user_output.strip() != ''
-    
+
     # Device is vulnerable if any version of SNMP is enabled
     is_vulnerable = snmpv1v2_enabled or snmpv3_enabled
-    
+
     # Assert that the device is not vulnerable
     # If the device is vulnerable, the test will fail, indicating the presence of the vulnerability
     assert not is_vulnerable, (

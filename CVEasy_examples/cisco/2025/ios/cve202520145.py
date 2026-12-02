@@ -25,9 +25,9 @@ def rule_cve202520145(configuration, commands, device, devices):
         '8608', '8804', '8808', '8812', '8818',
         'NCS-5504', 'NCS-5508', 'NCS-5516'
     ]
-    
+
     platform_vulnerable = any(platform in version_output for platform in vulnerable_platforms)
-    
+
     # If platform is not vulnerable, no need to check further
     if not platform_vulnerable:
         return
@@ -36,14 +36,14 @@ def rule_cve202520145(configuration, commands, device, devices):
     # For 8000 Series: 24.4 and earlier (before 25.1.1)
     # For NCS 5500: 7.10 and earlier, 7.11 (before 7.11.21), 24.1, 24.2 (before 24.2.2)
     version_vulnerable = False
-    
+
     # Check 8000 Series vulnerable versions
     if any(model in version_output for model in ['8608', '8804', '8808', '8812', '8818']):
         if 'Version 24.4' in version_output or 'Version 24.3' in version_output or \
            'Version 24.2' in version_output or 'Version 24.1' in version_output or \
            'Version 23.' in version_output or 'Version 22.' in version_output:
             version_vulnerable = True
-    
+
     # Check NCS 5500 vulnerable versions
     if any(model in version_output for model in ['NCS-5504', 'NCS-5508', 'NCS-5516']):
         if 'Version 7.10' in version_output or 'Version 7.9' in version_output or \

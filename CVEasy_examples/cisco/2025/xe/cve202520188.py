@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520188',
     platform=['cisco_ios-xe'],
@@ -14,18 +15,18 @@ def rule_cve202520188(configuration, commands, device, devices):
     """
     This rule checks for CVE-2025-20188 vulnerability in Cisco IOS XE Software
     for Wireless LAN Controllers (WLCs).
-    
+
     A vulnerability in the Out-of-Band Access Point (AP) Image Download, the Clean Air
     Spectral Recording, and the client debug bundles features could allow an unauthenticated,
     remote attacker to upload arbitrary files to an affected system.
-    
+
     This vulnerability is due to the presence of a hard-coded JSON Web Token (JWT) on an
     affected system. An attacker could exploit this vulnerability by sending crafted HTTPS
     requests to the AP file upload interface.
     """
     # Extract the version information from the command output
     version_output = commands.show_version
-    
+
     # List of vulnerable software versions (versions before fixes)
     # Based on Cisco advisory, this affects IOS XE WLC software
     vulnerable_versions = [
@@ -45,14 +46,14 @@ def rule_cve202520188(configuration, commands, device, devices):
         '17.14.1', '17.14.1a',
         '17.15.1'
     ]
-    
+
     # Check if the current device's software version is in the list of vulnerable versions
     version_vulnerable = any(version in version_output for version in vulnerable_versions)
-    
+
     # If version is not vulnerable, no need to check further
     if not version_vulnerable:
         return
-    
+
     # Check if this is a WLC device (Catalyst 9800 series or embedded WLC)
     device_type_output = commands.show_device_type
     is_wlc_device = any(model in device_type_output for model in [
@@ -64,15 +65,15 @@ def rule_cve202520188(configuration, commands, device, devices):
         'C9800',
         'Embedded Wireless Controller'
     ])
-    
+
     # Check if wireless configuration exists
     wireless_config = commands.show_wireless_config
     has_wireless_config = 'wireless' in wireless_config.lower() or len(wireless_config.strip()) > 0
-    
+
     # Check if AP file transfer interface is operational
     ap_file_transfer_output = commands.show_ap_file_transfer
     ap_file_transfer_enabled = 'Operational port' in ap_file_transfer_output
-    
+
     # Device is vulnerable if:
     # 1. Running vulnerable version
     # 2. Is a WLC device OR has wireless configuration

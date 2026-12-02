@@ -1,5 +1,6 @@
 from comfy import medium
 
+
 @medium(
     name='rule_cve202520364',
     platform=['cisco_ios-xe'],
@@ -10,8 +11,8 @@ from comfy import medium
 )
 def rule_cve202520364(configuration, commands, device, devices):
     """
-    This rule checks for the presence of CVE-2025-20364 vulnerability in Cisco 
-    Wireless Access Point Software where an unauthenticated, adjacent attacker 
+    This rule checks for the presence of CVE-2025-20364 vulnerability in Cisco
+    Wireless Access Point Software where an unauthenticated, adjacent attacker
     could inject wireless 802.11 action frames with arbitrary information.
 
     The vulnerability affects Cisco APs running vulnerable software versions with
@@ -25,7 +26,7 @@ def rule_cve202520364(configuration, commands, device, devices):
     # 17.12.6, 17.15.4, and 17.18+ are fixed
     vulnerable_version_ranges = [
         # 17.11 and earlier (checking for common vulnerable versions)
-        '17.1.', '17.2.', '17.3.', '17.4.', '17.5.', '17.6.', '17.7.', 
+        '17.1.', '17.2.', '17.3.', '17.4.', '17.5.', '17.6.', '17.7.',
         '17.8.', '17.9.', '17.10.', '17.11.',
         # 17.12.0 through 17.12.5 (vulnerable)
         '17.12.1', '17.12.2', '17.12.3', '17.12.4', '17.12.5',
@@ -50,10 +51,10 @@ def rule_cve202520364(configuration, commands, device, devices):
 
     # Check if Device Analytics is enabled on any WLAN
     wlan_output = commands.show_wlan
-    
+
     # Look for Device Analytics configuration with Advertise Support enabled
     device_analytics_enabled = False
-    
+
     if 'Device Analytics' in wlan_output and 'Advertise Support' in wlan_output:
         # Parse the output to check if any WLAN has Device Analytics enabled
         lines = wlan_output.split('\n')

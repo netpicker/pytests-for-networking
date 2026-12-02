@@ -16,7 +16,7 @@ def rule_cve202520141(configuration, commands, device, devices):
     An unauthenticated, adjacent attacker can exploit this by sending traffic that must be handled
     by the Linux stack on the route processor, causing control plane traffic to stop working,
     resulting in a denial of service (DoS) condition.
-    
+
     Affected products running IOS XR Release 7.9.2:
     - IOS XR White box (IOSXRWBD)
     - Network Convergence System (NCS) 540 Series Routers (NCS540-iosxr base image)
@@ -26,20 +26,20 @@ def rule_cve202520141(configuration, commands, device, devices):
     # Extract the version information from the command output
     version_output = commands.show_version
     install_output = commands.show_install_active
-    
+
     # Combine outputs for version checking
     combined_output = version_output + '\n' + install_output
-    
+
     # Check if the device is running IOS XR (not IOS)
     is_iosxr = 'IOS XR' in combined_output or 'Cisco IOS XR Software' in combined_output
-    
+
     # If not IOS XR, device is not vulnerable
     if not is_iosxr:
         return
-    
+
     # Check if running the specific vulnerable version 7.9.2
     version_vulnerable = '7.9.2' in combined_output and 'Version 7.9.2' in combined_output
-    
+
     # Check if device is one of the affected platforms
     affected_platforms = [
         'IOSXRWBD',  # IOS XR White box
@@ -50,12 +50,12 @@ def rule_cve202520141(configuration, commands, device, devices):
         'NCS-5700',  # NCS 5700 Series
         'NCS5700'
     ]
-    
+
     platform_affected = any(platform in combined_output for platform in affected_platforms)
-    
+
     # Device is vulnerable if it's running version 7.9.2 on an affected platform
     is_vulnerable = version_vulnerable and platform_affected
-    
+
     # Assert that the device is not vulnerable
     # If the device is vulnerable, the test will fail, indicating the presence of the vulnerability
     assert not is_vulnerable, (

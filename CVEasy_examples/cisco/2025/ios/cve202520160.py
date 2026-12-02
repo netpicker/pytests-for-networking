@@ -12,9 +12,9 @@ from comfy import high
 def rule_cve202520160(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20160 vulnerability in Cisco IOS and IOS XE Software.
-    The vulnerability exists because the system does not properly check whether the required TACACS+ 
-    shared secret is configured. An unauthenticated, remote attacker could exploit this vulnerability 
-    by intercepting and reading unencrypted TACACS+ messages or impersonating the TACACS+ server and 
+    The vulnerability exists because the system does not properly check whether the required TACACS+
+    shared secret is configured. An unauthenticated, remote attacker could exploit this vulnerability
+    by intercepting and reading unencrypted TACACS+ messages or impersonating the TACACS+ server and
     falsely accepting arbitrary authentication requests.
     """
     # Extract the version and configuration information from the command output
@@ -30,18 +30,18 @@ def rule_cve202520160(configuration, commands, device, devices):
 
     # Parse the configuration to check for TACACS+ servers and their keys
     config_lines = config_output.split('\n')
-    
+
     # Check for global TACACS+ key
     global_key_configured = False
     for line in config_lines:
         if 'tacacs-server key' in line.lower():
             global_key_configured = True
             break
-    
+
     # Track TACACS+ servers and their keys
     tacacs_servers = []
     server_keys = {}
-    
+
     for line in config_lines:
         line = line.strip()
         if 'tacacs server' in line.lower() and 'tacacs-server' not in line.lower():
@@ -55,7 +55,7 @@ def rule_cve202520160(configuration, commands, device, devices):
                     server_keys[server_name] = True
                 else:
                     server_keys[server_name] = False
-    
+
     # If there are TACACS+ servers configured
     if tacacs_servers:
         # Check if any server is missing a key
@@ -65,7 +65,7 @@ def rule_cve202520160(configuration, commands, device, devices):
             if not server_keys.get(server, False) and not global_key_configured:
                 vulnerable = True
                 break
-        
+
         # Assert that the device is not vulnerable
         assert not vulnerable, (
             f"Device {device.name} is vulnerable to CVE-2025-20160. "

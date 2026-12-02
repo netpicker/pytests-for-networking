@@ -29,7 +29,7 @@ def rule_cve202520214(configuration, commands, device, devices):
     # The advisory states vulnerable releases exist but doesn't specify exact versions
     # In practice, you would need to check against the Cisco Software Checker
     # For this rule, we'll assume IOS XE versions are potentially vulnerable and check configuration
-    
+
     # Check for model-driven programmability protocols configuration
     nacm_config_output = commands.show_nacm_config
     aaa_config_output = commands.show_aaa_config

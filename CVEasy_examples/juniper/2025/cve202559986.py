@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202559986',
     platform=['juniper_junos'],
@@ -29,16 +30,16 @@ def rule_cve202559986(configuration, commands, device, devices):
     # Define vulnerable version patterns
     # All versions before 24.1R4 are vulnerable
     vulnerable = False
-    
+
     # Extract version number
     import re
     version_match = re.search(r'(\d+)\.(\d+)R(\d+)', version_output)
-    
+
     if version_match:
         major = int(version_match.group(1))
         minor = int(version_match.group(2))
         release = int(version_match.group(3))
-        
+
         # Vulnerable if version is before 24.1R4
         if major < 24:
             vulnerable = True

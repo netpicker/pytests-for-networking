@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520172',
     platform=['cisco_ios-xr'],
@@ -11,9 +12,9 @@ from comfy import high
 def rule_cve202520172(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20172 vulnerability in Cisco IOS XR Software.
-    The vulnerability in the SNMP subsystem could allow an authenticated, remote attacker to 
+    The vulnerability in the SNMP subsystem could allow an authenticated, remote attacker to
     cause the SNMP process to restart, resulting in an interrupted SNMP response.
-    
+
     This vulnerability affects SNMP versions 1, 2c, and 3. Devices are vulnerable if they are
     running a vulnerable release with SNMP enabled.
     """
@@ -28,7 +29,7 @@ def rule_cve202520172(configuration, commands, device, devices):
         '24.4.2', '24.4.3', '24.4.4',
         '25.2.1', '25.2.2', '25.3', '26.'
     ]
-    
+
     # Check if running a fixed version first
     is_fixed = any(fixed in show_version_output for fixed in fixed_versions)
     if is_fixed:

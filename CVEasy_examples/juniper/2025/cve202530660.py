@@ -56,7 +56,7 @@ def rule_cve202530660(configuration, commands, device, devices):
     # Check if GRE is configured or GRE interfaces exist
     gre_config_output = commands.show_config_gre
     gre_interfaces_output = commands.show_interfaces_gre
-    
+
     has_gre_config = 'protocols gre' in gre_config_output
     has_gre_interfaces = 'gr-' in gre_interfaces_output
 

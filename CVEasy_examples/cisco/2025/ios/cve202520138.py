@@ -21,7 +21,7 @@ def rule_cve202520138(configuration, commands, device, devices):
 
     # Check if this is IOS XR 64-bit Software
     is_iosxr = 'IOS XR' in version_output and '64 bit' in version_output.lower()
-    
+
     # If not IOS XR, device is not vulnerable
     if not is_iosxr:
         return
@@ -29,9 +29,9 @@ def rule_cve202520138(configuration, commands, device, devices):
     # Define vulnerable version patterns
     # Vulnerable: 24.1 and earlier, 24.2 (before 24.2.21), 24.3
     # Not vulnerable: 24.4 and later, 24.2.21 and later
-    
+
     version_vulnerable = False
-    
+
     # Check for version 24.1 and earlier
     if 'Version 24.1' in version_output:
         version_vulnerable = True
@@ -43,14 +43,14 @@ def rule_cve202520138(configuration, commands, device, devices):
         version_vulnerable = True
     elif 'Version 7.' in version_output or 'Version 6.' in version_output or 'Version 5.' in version_output:
         version_vulnerable = True
-    
+
     # Check for version 24.2 (before 24.2.21)
     elif 'Version 24.2' in version_output:
         # Extract minor version if possible
         if '24.2.21' not in version_output:
             # Assume vulnerable if not explicitly 24.2.21 or higher
             version_vulnerable = True
-    
+
     # Check for version 24.3
     elif 'Version 24.3' in version_output:
         version_vulnerable = True

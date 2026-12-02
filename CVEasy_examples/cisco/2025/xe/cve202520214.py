@@ -1,5 +1,6 @@
 from comfy import medium
 
+
 @medium(
     name='rule_cve202520214',
     platform=['cisco_ios-xe'],
@@ -14,12 +15,12 @@ from comfy import medium
 def rule_cve202520214(configuration, commands, device, devices):
     """
     This rule checks for CVE-2025-20214 vulnerability in Cisco IOS XE Software.
-    
+
     A vulnerability in the Network Configuration Access Control Module (NACM) could allow
     an authenticated, remote attacker to obtain unauthorized read access to configuration
     or operational data. This vulnerability exists because a subtle change in inner API
     call behavior causes results to be filtered incorrectly.
-    
+
     The vulnerability requires:
     - Vulnerable IOS XE version
     - NETCONF, RESTCONF, or gNMI enabled

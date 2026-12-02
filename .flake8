@@ -1,6 +1,9 @@
 [flake8]
 exclude = .git,__pycache__,docs,old,build,dist,.env/*
 max-line-length = 120
+# generated CVE examples: long command strings, unused outputs kept for reference
+per-file-ignores =
+    CVEasy_examples/*: E501,F841
 
 [flake8:local-plugins]
 extension =

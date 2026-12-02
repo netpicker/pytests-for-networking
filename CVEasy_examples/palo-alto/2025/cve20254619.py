@@ -13,17 +13,17 @@ import re
 def rule_cve20254619(configuration, commands, device, devices):
     """
     This rule checks for CVE-2025-4619 in PAN-OS configurations.
-    A denial-of-service (DoS) vulnerability in Palo Alto Networks PAN-OS software enables 
-    an unauthenticated attacker to reboot a firewall by sending a specially crafted packet 
-    through the dataplane. Repeated attempts to initiate a reboot causes the firewall to 
+    A denial-of-service (DoS) vulnerability in Palo Alto Networks PAN-OS software enables
+    an unauthenticated attacker to reboot a firewall by sending a specially crafted packet
+    through the dataplane. Repeated attempts to initiate a reboot causes the firewall to
     enter maintenance mode.
-    
+
     This issue is only applicable to firewalls where URL proxy or any decrypt-policy is configured.
     """
     # Extract system info
     version_output = commands.show_system_info
     config_output = commands.show_config
-    
+
     def normalize_version(version_str: str) -> tuple:
         """Parse version string into comparable tuple"""
         match = re.search(r'(\d+)\.(\d+)\.(\d+)(?:-h(\d+))?', version_str)
@@ -34,27 +34,27 @@ def rule_cve20254619(configuration, commands, device, devices):
             hotfix = int(match.group(4)) if match.group(4) else 0
             return (major, minor, patch, hotfix)
         return (0, 0, 0, 0)
-    
+
     def is_version_affected(device_version: str, versions: list) -> bool:
         """Check if device version is in vulnerable range"""
         device_norm = normalize_version(device_version)
-        
+
         for version_range in versions:
             base_version = normalize_version(version_range['version'])
             cap_version = normalize_version(version_range['lessThan'])
-            
+
             if base_version <= device_norm < cap_version:
                 return True
-                
+
         return False
 
     # Extract version from sw-version line
     version_match = re.search(r'sw-version:\s*(\S+)', version_output)
     if not version_match:
         return
-    
+
     version = version_match.group(1)
-    
+
     # Define version ranges for vulnerable versions based on CVE advisory
     vulnerable_version_ranges = [
         # PAN-OS 11.2
@@ -77,7 +77,7 @@ def rule_cve20254619(configuration, commands, device, devices):
         {'version': '10.2.12', 'lessThan': '10.2.12-h6'},
         {'version': '10.2.13', 'lessThan': '10.2.13-h3'},
     ]
-    
+
     # Check if version is vulnerable
     version_vulnerable = is_version_affected(version, vulnerable_version_ranges)
 
@@ -89,12 +89,12 @@ def rule_cve20254619(configuration, commands, device, devices):
     url_proxy_enabled = False
     if re.search(r'url-proxy\s+yes', config_output):
         url_proxy_enabled = True
-    
+
     # Check if any decrypt policy is configured
     decrypt_policy_configured = False
     if re.search(r'decrypt-policy|decryption\s+rule', config_output, re.IGNORECASE):
         decrypt_policy_configured = True
-    
+
     # Device is only vulnerable if URL proxy OR decrypt policy is configured
     if not (url_proxy_enabled or decrypt_policy_configured):
         return

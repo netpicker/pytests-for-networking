@@ -1,5 +1,6 @@
 from comfy import medium
 
+
 @medium(
     name='rule_cve202520196',
     platform=['cisco_ios-xe'],
@@ -13,12 +14,12 @@ from comfy import medium
 def rule_cve202520196(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20196 vulnerability in Cisco IOS XE Software.
-    
-    A vulnerability in the Cisco IOx application hosting environment could allow an 
-    unauthenticated, remote attacker to cause the Cisco IOx application hosting environment 
+
+    A vulnerability in the Cisco IOx application hosting environment could allow an
+    unauthenticated, remote attacker to cause the Cisco IOx application hosting environment
     to stop responding, resulting in a denial of service (DoS) condition.
-    
-    This vulnerability is due to the improper handling of HTTP requests. An attacker could 
+
+    This vulnerability is due to the improper handling of HTTP requests. An attacker could
     exploit this vulnerability by sending crafted HTTP requests to an affected device.
     """
     # Extract the version information from the command output
@@ -66,21 +67,21 @@ def rule_cve202520196(configuration, commands, device, devices):
     http_config_output = commands.show_http_config
     http_server_enabled = 'ip http server' in http_config_output
     https_server_enabled = 'ip http secure-server' in http_config_output
-    
+
     # Check for mitigation configurations
     http_mitigated = http_server_enabled and 'ip http active-session-modules none' in http_config_output
     https_mitigated = https_server_enabled and 'ip http secure-active-session-modules none' in http_config_output
-    
+
     # If both HTTP and HTTPS are mitigated or neither is enabled, device is not vulnerable
     if not http_server_enabled and not https_server_enabled:
         return
-    
+
     if http_server_enabled and not https_server_enabled and http_mitigated:
         return
-    
+
     if https_server_enabled and not http_server_enabled and https_mitigated:
         return
-    
+
     if http_server_enabled and https_server_enabled and http_mitigated and https_mitigated:
         return
 

@@ -1,6 +1,7 @@
 import re
 from comfy import high
 
+
 @high(
     name='rule_cve202521590',
     platform=['juniper_junos'],
@@ -22,43 +23,43 @@ def rule_cve202521590(configuration, commands, device, devices):
 
     # Define the vulnerable version ranges
     vulnerable_versions = []
-    
+
     # All versions before 21.2R3-S9
     vulnerable_versions.extend([
         '21.2R1', '21.2R2', '21.2R3',
         '21.2R3-S1', '21.2R3-S2', '21.2R3-S3', '21.2R3-S4', '21.2R3-S5', '21.2R3-S6', '21.2R3-S7', '21.2R3-S8'
     ])
-    
+
     # 21.4 versions before 21.4R3-S10
     vulnerable_versions.extend([
         '21.4R1', '21.4R2', '21.4R3',
         '21.4R3-S1', '21.4R3-S2', '21.4R3-S3', '21.4R3-S4', '21.4R3-S5', '21.4R3-S6', '21.4R3-S7', '21.4R3-S8', '21.4R3-S9'
     ])
-    
+
     # 22.2 versions before 22.2R3-S6
     vulnerable_versions.extend([
         '22.2R1', '22.2R2', '22.2R3',
         '22.2R3-S1', '22.2R3-S2', '22.2R3-S3', '22.2R3-S4', '22.2R3-S5'
     ])
-    
+
     # 22.4 versions before 22.4R3-S6
     vulnerable_versions.extend([
         '22.4R1', '22.4R2', '22.4R3',
         '22.4R3-S1', '22.4R3-S2', '22.4R3-S3', '22.4R3-S4', '22.4R3-S5'
     ])
-    
+
     # 23.2 versions before 23.2R2-S3
     vulnerable_versions.extend([
         '23.2R1', '23.2R2',
         '23.2R2-S1', '23.2R2-S2'
     ])
-    
+
     # 23.4 versions before 23.4R2-S4
     vulnerable_versions.extend([
         '23.4R1', '23.4R2',
         '23.4R2-S1', '23.4R2-S2', '23.4R2-S3'
     ])
-    
+
     # 24.2 versions before 24.2R1-S2, 24.2R2
     vulnerable_versions.extend([
         '24.2R1', '24.2R1-S1', '24.2R2'
@@ -76,10 +77,10 @@ def rule_cve202521590(configuration, commands, device, devices):
     # Check if there are users with shell access (high privilege requirement)
     cli_auth_output = commands.show_cli_authorization
     users_output = commands.show_users
-    
+
     # Check for super-user or root class users who could have shell access
     has_privileged_users = any(keyword in cli_auth_output.lower() for keyword in ['super-user', 'superuser', 'root'])
-    
+
     # Check if there are active user sessions
     has_active_users = 'root' in users_output or len(users_output.splitlines()) > 1
 

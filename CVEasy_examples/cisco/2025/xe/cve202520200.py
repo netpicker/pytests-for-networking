@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520200',
     platform=['cisco_ios-xe'],
@@ -12,16 +13,16 @@ from comfy import high
 def rule_cve202520200(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20200 vulnerability in Cisco IOS XE Software.
-    
-    A vulnerability in the CLI of Cisco IOS XE Software could allow an authenticated, local 
-    attacker with privilege level 15 to elevate privileges to root on the underlying operating 
+
+    A vulnerability in the CLI of Cisco IOS XE Software could allow an authenticated, local
+    attacker with privilege level 15 to elevate privileges to root on the underlying operating
     system of an affected device.
-    
-    This vulnerability is due to insufficient input validation when processing specific 
-    configuration commands. An attacker could exploit this vulnerability by including crafted 
+
+    This vulnerability is due to insufficient input validation when processing specific
+    configuration commands. An attacker could exploit this vulnerability by including crafted
     input in specific configuration commands.
-    
-    Note: The attacker must have privileges to enter configuration mode on the affected device 
+
+    Note: The attacker must have privileges to enter configuration mode on the affected device
     (privilege level 15). This is a detection rule for vulnerable versions.
     """
     # Extract the version information from the command output
@@ -76,7 +77,7 @@ def rule_cve202520200(configuration, commands, device, devices):
     # Since this is a privilege escalation vulnerability that requires authenticated access with
     # privilege level 15, we flag all vulnerable versions as they are exploitable if an attacker
     # has the required access level
-    
+
     assert False, (
         f"Device {device.name} is running a version vulnerable to CVE-2025-20200. "
         "This vulnerability allows an authenticated, local attacker with privilege level 15 to "

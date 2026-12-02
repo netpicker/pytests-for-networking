@@ -23,7 +23,7 @@ def rule_cve202520221(configuration, commands, device, devices):
 
     # Check if device is running IOS XE in Controller mode with SD-WAN
     is_ios_xe = 'IOS XE' in version_output or 'IOS-XE' in version_output
-    
+
     # List of vulnerable universal IOS XE versions (17.2.1r and later with SD-WAN)
     vulnerable_universal_versions = [
         '17.2.1r', '17.2.2', '17.2.3',
@@ -41,7 +41,7 @@ def rule_cve202520221(configuration, commands, device, devices):
         '17.14.1',
         '17.15.1'
     ]
-    
+
     # List of vulnerable standalone IOS XE SD-WAN versions
     vulnerable_standalone_versions = [
         '16.9.1', '16.9.2', '16.9.3', '16.9.4',
@@ -49,51 +49,51 @@ def rule_cve202520221(configuration, commands, device, devices):
         '16.11.1a',
         '16.12.2r', '16.12.3', '16.12.4'
     ]
-    
+
     # Check if the current device's software version is in the list of vulnerable versions
     version_vulnerable = False
-    
+
     if is_ios_xe:
         version_vulnerable = any(version in version_output for version in vulnerable_universal_versions)
-    
+
     # Also check for standalone SD-WAN versions
     if not version_vulnerable:
         version_vulnerable = any(version in version_output for version in vulnerable_standalone_versions)
-    
+
     # If version is not vulnerable, no need to check further
     if not version_vulnerable:
         return
-    
+
     # Check if SD-WAN is enabled
     sdwan_output = commands.show_sdwan_running
     sdwan_enabled = 'sdwan' in sdwan_output.lower() or 'controller' in sdwan_output.lower()
-    
+
     # If SD-WAN is not enabled, device is not vulnerable
     if not sdwan_enabled:
         return
-    
+
     # Check if SNMP is enabled on the device
     config_output = commands.show_running_config
     snmp_user_output = commands.show_snmp_user
-    
+
     # Check for SNMPv1/v2c (community strings)
     snmpv1v2_enabled = 'snmp-server community' in config_output
-    
+
     # Check for SNMPv3 (requires both group and user configuration)
     snmpv3_group = 'snmp-server group' in config_output
     snmpv3_user = 'User name:' in snmp_user_output
     snmpv3_enabled = snmpv3_group and snmpv3_user
-    
+
     # Device is vulnerable if SNMP is enabled on SD-WAN Tunnel interface
     snmp_enabled = snmpv1v2_enabled or snmpv3_enabled
-    
+
     # If SNMP is not enabled, the device is not vulnerable
     if not snmp_enabled:
         return
-    
+
     # Device is vulnerable: running vulnerable version, SD-WAN enabled, and SNMP enabled
     is_vulnerable = version_vulnerable and sdwan_enabled and snmp_enabled
-    
+
     # Assert that the device is not vulnerable
     assert not is_vulnerable, (
         f"Device {device.name} is vulnerable to CVE-2025-20221. "

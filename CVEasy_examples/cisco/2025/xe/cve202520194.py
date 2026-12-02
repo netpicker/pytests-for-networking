@@ -1,5 +1,6 @@
 from comfy import medium
 
+
 @medium(
     name='rule_cve202520194',
     platform=['cisco_ios-xe'],
@@ -11,14 +12,14 @@ from comfy import medium
 def rule_cve202520194(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20194 vulnerability in Cisco IOS XE Software.
-    
-    A vulnerability in the web-based management interface of Cisco IOS XE Software could allow 
-    an authenticated, low-privileged, remote attacker to perform an injection attack against 
+
+    A vulnerability in the web-based management interface of Cisco IOS XE Software could allow
+    an authenticated, low-privileged, remote attacker to perform an injection attack against
     an affected device.
-    
-    This vulnerability is due to insufficient input validation. An attacker could exploit this 
-    vulnerability by sending crafted input to the web-based management interface. A successful 
-    exploit could allow the attacker to read limited files from the underlying operating system 
+
+    This vulnerability is due to insufficient input validation. An attacker could exploit this
+    vulnerability by sending crafted input to the web-based management interface. A successful
+    exploit could allow the attacker to read limited files from the underlying operating system
     or clear the syslog and licensing logs on the affected device.
     """
     # Extract the version information from the command output
@@ -46,18 +47,18 @@ def rule_cve202520194(configuration, commands, device, devices):
 
     # Check if HTTP/HTTPS server is enabled (not disabled with "no")
     http_config = commands.show_http_config
-    
+
     http_server_enabled = 'ip http server' in http_config and 'no ip http server' not in http_config
     https_server_enabled = 'ip http secure-server' in http_config and 'no ip http secure-server' not in http_config
-    
+
     # Check if active session modules are disabled (which would make it not exploitable)
     http_disabled = 'ip http active-session-modules none' in http_config
     https_disabled = 'ip http secure-active-session-modules none' in http_config
-    
+
     # Determine if the device is vulnerable
     http_exploitable = http_server_enabled and not http_disabled
     https_exploitable = https_server_enabled and not https_disabled
-    
+
     # If either HTTP or HTTPS is exploitable, the device is vulnerable
     if http_exploitable or https_exploitable:
         assert False, (

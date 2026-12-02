@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520189',
     platform=['cisco_ios-xe'],
@@ -13,7 +14,7 @@ def rule_cve202520189(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20189 vulnerability in Cisco IOS XE Software
     for Cisco ASR 903 Aggregation Services Routers with Route Switch Processor 3 (RSP3C).
-    
+
     The vulnerability is due to improper memory management when processing ARP messages,
     which could allow an unauthenticated, adjacent attacker to trigger a denial of service
     condition by exhausting system resources.
@@ -21,15 +22,15 @@ def rule_cve202520189(configuration, commands, device, devices):
     # Extract the version and platform information from the command output
     version_output = commands.show_version
     platform_output = commands.show_platform
-    
+
     # Check if the device is a Cisco ASR 903 with RSP3C
     is_asr903 = 'ASR 903' in platform_output or 'ASR903' in platform_output or 'ASR 903' in version_output or 'ASR903' in version_output
     has_rsp3c = 'RSP3C' in platform_output or 'RSP3' in platform_output
-    
+
     # If not ASR 903 with RSP3C, device is not vulnerable
     if not (is_asr903 and has_rsp3c):
         return
-    
+
     # List of vulnerable software versions
     # Based on the advisory, all versions are vulnerable until fixed releases
     vulnerable_versions = [
@@ -64,17 +65,17 @@ def rule_cve202520189(configuration, commands, device, devices):
         '17.11.1', '17.11.1a', '17.11.99SW',
         '17.12.1', '17.12.1a', '17.12.2', '17.12.2a'
     ]
-    
+
     # Check if the current device's software version is in the list of vulnerable versions
     version_vulnerable = any(version in version_output for version in vulnerable_versions)
-    
+
     # If version is not vulnerable, no need to check further
     if not version_vulnerable:
         return
-    
+
     # Check for indicators of compromise - high RSS memory usage of uea_mgr process
     process_memory_output = commands.show_process_memory
-    
+
     # Parse RSS memory usage for uea_mgr process
     if 'uea_mgr' in process_memory_output:
         lines = process_memory_output.split('\n')
@@ -97,7 +98,7 @@ def rule_cve202520189(configuration, commands, device, devices):
                             )
                     except (ValueError, IndexError):
                         pass
-    
+
     # Device is vulnerable but not currently showing signs of active exploitation
     assert False, (
         f"Device {device.name} is vulnerable to CVE-2025-20189. "

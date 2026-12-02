@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520154',
     platform=['cisco_ios-xr'],
@@ -14,7 +15,7 @@ def rule_cve202520154(configuration, commands, device, devices):
     This rule checks for the presence of CVE-2025-20154 vulnerability in Cisco IOS XR Software.
     The vulnerability in the TWAMP server feature could cause the ipsla_ippm_server process
     to reload unexpectedly when debugs are enabled and crafted TWAMP control packets are received.
-    
+
     For IOS XR, the device is vulnerable only if:
     1. Running a vulnerable version (24.2 and earlier, or 24.3.0-24.3.1)
     2. TWAMP server is enabled

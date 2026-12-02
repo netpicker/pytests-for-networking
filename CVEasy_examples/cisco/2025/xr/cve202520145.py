@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520145',
     platform=['cisco_ios-xr'],
@@ -11,14 +12,14 @@ from comfy import high
 def rule_cve202520145(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20145 in Cisco IOS XR Software.
-    
+
     A vulnerability in the access control list (ACL) processing in the egress direction
     could allow an unauthenticated, remote attacker to bypass a configured ACL.
-    
+
     This affects:
     - 8000 Series Modular Platforms (8608, 8804, 8808, 8812, 8818, IOSXRWBD)
     - NCS 5500 Modular Platforms (NCS S5504, S5508, S5516)
-    
+
     When egress IPv4 or IPv6 ACLs are configured and traffic crosses line cards.
     """
 
@@ -43,29 +44,29 @@ def rule_cve202520145(configuration, commands, device, devices):
     # Define vulnerable software versions for 8000 Series (use specific patterns)
     vulnerable_8000_versions = [
         'Version 24.4.', 'Version 24.3.', 'Version 24.2.', 'Version 24.1.',
-        'Version 23.', 'Version 22.', 'Version 21.', 'Version 20.', 'Version 19.', 
+        'Version 23.', 'Version 22.', 'Version 21.', 'Version 20.', 'Version 19.',
         'Version 18.', 'Version 17.', 'Version 16.', 'Version 15.'
     ]
 
     # Define vulnerable software versions for NCS 5500 (use specific patterns to avoid substring matches)
     vulnerable_ncs5500_versions = [
-        'Version 7.10.', 'Version 7.9.', 'Version 7.8.', 'Version 7.7.', 'Version 7.6.', 
+        'Version 7.10.', 'Version 7.9.', 'Version 7.8.', 'Version 7.7.', 'Version 7.6.',
         'Version 7.5.', 'Version 7.4.', 'Version 7.3.', 'Version 7.2.', 'Version 7.1.', 'Version 7.0.',
         'Version 6.', 'Version 5.', 'Version 4.', 'Version 3.', 'Version 2.', 'Version 1.',
-        'Version 7.11.1\n', 'Version 7.11.2\n', 'Version 7.11.3\n', 'Version 7.11.4\n', 
+        'Version 7.11.1\n', 'Version 7.11.2\n', 'Version 7.11.3\n', 'Version 7.11.4\n',
         'Version 7.11.5\n', 'Version 7.11.6\n', 'Version 7.11.7\n', 'Version 7.11.8\n', 'Version 7.11.9\n',
-        'Version 7.11.10', 'Version 7.11.11', 'Version 7.11.12', 'Version 7.11.13', 'Version 7.11.14', 
+        'Version 7.11.10', 'Version 7.11.11', 'Version 7.11.12', 'Version 7.11.13', 'Version 7.11.14',
         'Version 7.11.15', 'Version 7.11.16', 'Version 7.11.17', 'Version 7.11.18', 'Version 7.11.19', 'Version 7.11.20',
         'Version 24.2.1\n', 'Version 24.2.11', 'Version 24.2.12'
     ]
 
     # Check if running vulnerable version
     is_vulnerable_version = False
-    
+
     # Check for 8000 Series versions
     if any(model in show_version_output for model in ['8608', '8804', '8808', '8812', '8818', 'IOSXRWBD']):
         is_vulnerable_version = any(version in show_version_output for version in vulnerable_8000_versions)
-    
+
     # Check for NCS 5500 versions
     if any(model in show_version_output for model in ['NCS-5504', 'NCS-5508', 'NCS-5516', 'NCS 5504', 'NCS 5508', 'NCS 5516']):
         is_vulnerable_version = any(version in show_version_output for version in vulnerable_ncs5500_versions)

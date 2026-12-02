@@ -19,35 +19,35 @@ def rule_cve202520239(configuration, commands, device, devices):
     """
     # Extract the version information from the command output
     version_output = commands.show_version
-    
+
     # Check if this is Cisco IOS Software
     if 'Cisco IOS Software' not in version_output:
         return
-    
+
     # Check if IKE is enabled by looking for UDP ports 500 or 4500
     udp_output = commands.show_udp
-    
+
     # If UDP ports 500 or 4500 are not open, IKE is not enabled
     ike_enabled = '500' in udp_output
-    
+
     if not ike_enabled:
         # Device is not vulnerable if IKE is not enabled
         return
-    
+
     # Check if IKEv2 is being used
     crypto_map_output = commands.show_crypto_map
-    
+
     # Check for IKEv2 Profile in crypto map configuration
     ikev2_enabled = 'IKEv2 Profile:' in crypto_map_output
-    
+
     # If IKEv2 is not enabled, device is not vulnerable
     if not ikev2_enabled:
         return
-    
+
     # If we reach here, the device has IKEv2 enabled and is potentially vulnerable
     # The advisory does not specify fixed versions in the provided text, so we assume
     # any device with IKEv2 enabled is vulnerable unless patched
-    
+
     # Assert that the device is not vulnerable
     assert False, (
         f"Device {device.name} is vulnerable to CVE-2025-20239. "

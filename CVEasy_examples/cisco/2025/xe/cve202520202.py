@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520202',
     platform=['cisco_ios-xe'],
@@ -10,13 +11,13 @@ from comfy import high
 )
 def rule_cve202520202(configuration, commands, device, devices):
     """
-    This rule checks for the presence of CVE-2025-20202 vulnerability in Cisco IOS XE 
-    Wireless Controller Software where an unauthenticated, adjacent attacker could cause 
+    This rule checks for the presence of CVE-2025-20202 vulnerability in Cisco IOS XE
+    Wireless Controller Software where an unauthenticated, adjacent attacker could cause
     a denial of service (DoS) condition.
 
-    The vulnerability is due to insufficient input validation of access point (AP) Cisco 
-    Discovery Protocol (CDP) neighbor reports when they are processed by the wireless 
-    controller. An attacker could exploit this vulnerability by sending a crafted CDP 
+    The vulnerability is due to insufficient input validation of access point (AP) Cisco
+    Discovery Protocol (CDP) neighbor reports when they are processed by the wireless
+    controller. An attacker could exploit this vulnerability by sending a crafted CDP
     packet to an AP.
     """
     # Extract the version information from the command output
@@ -60,13 +61,13 @@ def rule_cve202520202(configuration, commands, device, devices):
     # Parse AP profiles to check if CDP is enabled on any profile
     # CDP is enabled by default unless explicitly disabled with "no cdp"
     profiles = ap_profile_output.split('ap profile ')
-    
+
     cdp_enabled_on_any_profile = False
-    
+
     for profile in profiles:
         if not profile.strip():
             continue
-        
+
         # Check if this profile has "no cdp" configured
         if 'no cdp' not in profile:
             # CDP is enabled (default behavior)

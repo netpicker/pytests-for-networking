@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202559987',
     platform=['juniper_junos'],
@@ -11,8 +12,8 @@ from comfy import high
 def rule_cve202559987(configuration, commands, device, devices):
     """
     This rule checks for CVE-2025-59987 vulnerability in Juniper Networks Junos Space.
-    The vulnerability allows an attacker to inject script tags in the arbitrary device 
-    search field that enables XSS attacks, allowing execution of commands with the 
+    The vulnerability allows an attacker to inject script tags in the arbitrary device
+    search field that enables XSS attacks, allowing execution of commands with the
     target's permissions, including an administrator.
     """
     # Extract the version information from the command output
@@ -21,22 +22,22 @@ def rule_cve202559987(configuration, commands, device, devices):
     # Define the vulnerable versions - all versions before 24.1R4
     # Check for Junos Space version pattern
     is_junos_space = 'Junos Space' in version_output or 'junos-space' in version_output.lower()
-    
+
     if not is_junos_space:
         return
 
     # Parse version to check if it's before 24.1R4
     version_vulnerable = False
-    
+
     # Check for versions before 24.1R4
     vulnerable_version_patterns = [
         '23.4', '23.3', '23.2', '23.1',
         '22.', '21.', '20.', '19.', '18.', '17.', '16.', '15.',
         '24.1R1', '24.1R2', '24.1R3'
     ]
-    
+
     version_vulnerable = any(pattern in version_output for pattern in vulnerable_version_patterns)
-    
+
     # Check if version is 24.1R4 or later (not vulnerable)
     if '24.1R4' in version_output or '24.2' in version_output or '25.' in version_output:
         version_vulnerable = False

@@ -1,5 +1,6 @@
 from comfy import medium
 
+
 @medium(
     name='rule_cve202520155',
     platform=['cisco_ios-xe'],
@@ -13,7 +14,7 @@ from comfy import medium
 def rule_cve202520155(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20155 vulnerability in Cisco IOS XE Software.
-    
+
     A vulnerability in the bootstrap loading of Cisco IOS XE Software could allow an authenticated,
     local attacker to write arbitrary files to an affected system. This vulnerability is due to
     insufficient input validation of the bootstrap file that is read by the system software when

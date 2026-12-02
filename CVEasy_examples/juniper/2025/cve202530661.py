@@ -14,7 +14,7 @@ from comfy import high
 def rule_cve202530661(configuration, commands, device, devices):
     """
     This rule checks for CVE-2025-30661 vulnerability in Juniper Networks Junos OS.
-    The vulnerability allows a local, low-privileged user to install scripts to be 
+    The vulnerability allows a local, low-privileged user to install scripts to be
     executed as root, leading to privilege escalation on specific line cards.
     """
     # Extract the version information from the command output
@@ -46,11 +46,11 @@ def rule_cve202530661(configuration, commands, device, devices):
 
     # Check for specific vulnerable line cards
     vulnerable_line_cards = [
-        'MPC10', 'MPC11', 'LC4800', 'LC9600', 
+        'MPC10', 'MPC11', 'LC4800', 'LC9600',
         'MX304-LMIC16', 'SRX4700', 'EX9200-15C'
     ]
 
-    has_vulnerable_line_card = any(line_card in combined_output 
+    has_vulnerable_line_card = any(line_card in combined_output
                                    for line_card in vulnerable_line_cards)
 
     # Assert that the device is not vulnerable

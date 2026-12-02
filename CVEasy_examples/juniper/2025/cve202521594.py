@@ -1,6 +1,7 @@
 import re
 from comfy import high
 
+
 @high(
     name='rule_cve202521594',
     platform=['juniper_junos'],
@@ -60,10 +61,10 @@ def rule_cve202521594(configuration, commands, device, devices):
     # Check for DS-Lite and NAT configuration
     config_nat = commands.show_config_nat
     config_dslite = commands.show_config_dslite
-    
+
     has_nat_config = 'services nat' in config_nat and 'source' in config_nat
     has_dslite_config = 'softwire' in config_dslite
-    
+
     # Check if DS-Lite and NAT are both configured (vulnerable scenario)
     is_vulnerable_config = has_nat_config and has_dslite_config
 

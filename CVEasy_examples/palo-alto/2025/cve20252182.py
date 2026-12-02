@@ -14,14 +14,14 @@ import re
 def rule_cve20252182(configuration, commands, device, devices):
     """
     This rule checks for CVE-2025-2182 in PA-7500 Series devices.
-    The vulnerability exposes the connectivity association key (CAK) in cleartext when MACsec 
+    The vulnerability exposes the connectivity association key (CAK) in cleartext when MACsec
     protocol is used in NGFW clusters on PA-7500 Series devices.
     """
     # Extract system info
     version_output = commands.show_system_info
     ha_state_output = commands.show_high_availability_state
     ha_config_output = commands.show_running_config
-    
+
     def normalize_version(version_str: str) -> tuple:
         """Parse version string into comparable tuple"""
         match = re.search(r'(\d+)\.(\d+)\.(\d+)(?:-h(\d+))?', version_str)
@@ -32,44 +32,44 @@ def rule_cve20252182(configuration, commands, device, devices):
             hotfix = int(match.group(4)) if match.group(4) else 0
             return (major, minor, patch, hotfix)
         return (0, 0, 0, 0)
-    
+
     def is_version_affected(device_version: str, versions: list) -> bool:
         """Check if device version is in vulnerable range"""
         device_norm = normalize_version(device_version)
-        
+
         for version_range in versions:
             base_version = normalize_version(version_range['version'])
             cap_version = normalize_version(version_range['lessThan'])
-            
+
             if base_version <= device_norm < cap_version:
                 return True
-                
+
         return False
 
     # Extract version from sw-version line
     version_match = re.search(r'sw-version:\s*(\S+)', version_output)
     if not version_match:
         return
-    
+
     version = version_match.group(1)
-    
+
     # Extract model from system info
     model_match = re.search(r'model:\s*(\S+)', version_output)
     if not model_match:
         return
-    
+
     model = model_match.group(1)
-    
+
     # Check if device is PA-7500 Series
     if not model.startswith('PA-7500'):
         return
-    
+
     # Define version ranges for vulnerable versions on PA-7500
     vulnerable_version_ranges = [
         {'version': '11.2.0', 'lessThan': '11.2.8'},
         {'version': '11.1.0', 'lessThan': '11.1.10'},
     ]
-    
+
     # Check if version is vulnerable
     version_vulnerable = is_version_affected(version, vulnerable_version_ranges)
 
@@ -81,16 +81,16 @@ def rule_cve20252182(configuration, commands, device, devices):
     is_clustered = False
     if re.search(r'(cluster|ha-mode:\s*active-active)', ha_state_output, re.IGNORECASE):
         is_clustered = True
-    
+
     # If not clustered, device is not vulnerable
     if not is_clustered:
         return
-    
+
     # Check if MACsec is configured and enabled
     macsec_enabled = False
     if re.search(r'macsec', ha_config_output, re.IGNORECASE):
         macsec_enabled = True
-    
+
     # If MACsec is not enabled, device is not vulnerable
     if not macsec_enabled:
         return

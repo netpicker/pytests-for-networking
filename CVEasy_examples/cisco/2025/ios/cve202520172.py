@@ -26,7 +26,7 @@ def rule_cve202520172(configuration, commands, device, devices):
         '15.9(3)M11', '15.9(3)M12', '15.9(3)M13',
         '16.', '17.15.3', '17.15.4', '17.15.5', '18.'
     ]
-    
+
     # Check if running a fixed version first
     is_fixed = any(fixed in version_output for fixed in fixed_versions)
     if is_fixed:
@@ -49,17 +49,17 @@ def rule_cve202520172(configuration, commands, device, devices):
 
     # Check if the current device's software version is in the list of vulnerable versions
     version_vulnerable = False
-    
+
     # Check IOS versions
     for version in vulnerable_ios_versions:
         if version in version_output:
             version_vulnerable = True
             break
-    
+
     # Check IOS XE versions if not already found vulnerable
     if not version_vulnerable:
         for version in vulnerable_iosxe_versions:
-            if f'IOS XE Software' in version_output and version in version_output:
+            if 'IOS XE Software' in version_output and version in version_output:
                 version_vulnerable = True
                 break
 

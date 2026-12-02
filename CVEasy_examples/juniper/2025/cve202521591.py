@@ -1,6 +1,7 @@
 import re
 from comfy import high
 
+
 @high(
     name='rule_cve202521591',
     platform=['juniper_junos'],
@@ -22,18 +23,18 @@ def rule_cve202521591(configuration, commands, device, devices):
 
     # Define the vulnerable version ranges
     vulnerable_versions = []
-    
+
     # 23.1 before 23.2R2-S3
     vulnerable_versions.extend([
         '23.1R1', '23.1R2', '23.1R3',
         '23.2R1', '23.2R2', '23.2R2-S1', '23.2R2-S2'
     ])
-    
+
     # 23.4 before 23.4R2-S3
     vulnerable_versions.extend([
         '23.4R1', '23.4R2', '23.4R2-S1', '23.4R2-S2'
     ])
-    
+
     # 24.2 before 24.2R2
     vulnerable_versions.extend([
         '24.2R1', '24.2R1-S1', '24.2R1-S2'

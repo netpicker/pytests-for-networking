@@ -15,7 +15,7 @@ def rule_cve202520201(configuration, commands, device, devices):
     The vulnerability is due to insufficient input validation when processing specific configuration commands.
     An authenticated, local attacker with privilege level 15 could exploit this vulnerability to elevate
     privileges to root on the underlying operating system of an affected device.
-    
+
     Note: This vulnerability requires the attacker to already have privilege level 15 access.
     This test checks if the device is running a vulnerable version of IOS XE Software.
     """
@@ -33,11 +33,11 @@ def rule_cve202520201(configuration, commands, device, devices):
     # The advisory references the Cisco Software Checker for determining vulnerable versions
     # Since specific version numbers are not provided in the advisory, we check for IOS XE presence
     # and note that fixed versions should be obtained from Cisco Software Checker
-    
+
     # Extract version string for checking
     # Common IOS XE version formats: "Version 17.3.3", "Version 16.12.5", etc.
     version_vulnerable = False
-    
+
     # Check for common vulnerable version patterns
     # Based on the advisory date (May 2025), versions prior to fixes would be vulnerable
     # This is a conservative check - in production, specific version ranges should be used
@@ -55,7 +55,7 @@ def rule_cve202520201(configuration, commands, device, devices):
         'Version 16.',
         'Version 15.'
     ]
-    
+
     for pattern in vulnerable_version_patterns:
         if pattern in version_output:
             version_vulnerable = True
@@ -69,7 +69,7 @@ def rule_cve202520201(configuration, commands, device, devices):
     # Since this is a privilege escalation vulnerability that requires privilege level 15,
     # and affects the underlying OS through crafted configuration commands,
     # all devices running vulnerable IOS XE versions are potentially at risk
-    
+
     # Assert that the device is not vulnerable
     # If the device is vulnerable, the test will fail
     assert not version_vulnerable, (

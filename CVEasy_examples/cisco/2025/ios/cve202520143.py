@@ -19,14 +19,14 @@ def rule_cve202520143(configuration, commands, device, devices):
     # Extract the version information from the command output
     version_output = commands.show_version
     install_output = commands.show_install_active
-    
+
     # Check if this is IOS XR (not IOS, IOS XE, or NX-OS)
     is_ios_xr = 'IOS XR' in version_output or 'iosxr' in version_output.lower()
-    
+
     # If not IOS XR, device is not vulnerable
     if not is_ios_xr:
         return
-    
+
     # Check for vulnerable device models (include both space and dash variants)
     vulnerable_models = [
         'ASR 9', 'ASR-9',
@@ -36,18 +36,18 @@ def rule_cve202520143(configuration, commands, device, devices):
         'NCS 1', 'NCS-1',
         'NCS 5', 'NCS-5'
     ]
-    
+
     device_is_vulnerable_model = any(model in version_output for model in vulnerable_models)
-    
+
     # If not a vulnerable model, return
     if not device_is_vulnerable_model:
         return
-    
+
     # Parse version to check if it's vulnerable
     # Vulnerable: 7.8 and earlier, 7.9.0
     # Fixed: 7.9.1 and later, 7.10 and later
     version_vulnerable = False
-    
+
     # Extract version number
     import re
     version_match = re.search(r'Version\s+(\d+)\.(\d+)\.(\d+)', version_output)
@@ -55,7 +55,7 @@ def rule_cve202520143(configuration, commands, device, devices):
         major = int(version_match.group(1))
         minor = int(version_match.group(2))
         patch = int(version_match.group(3))
-        
+
         # Check if version is vulnerable
         if major < 7:
             version_vulnerable = True
@@ -75,7 +75,7 @@ def rule_cve202520143(configuration, commands, device, devices):
             r'[1-6]\.\d+\.'  # Any version 6.x or earlier
         ]
         version_vulnerable = any(re.search(pattern, version_output) for pattern in vulnerable_version_patterns)
-    
+
     # Assert that the device is not vulnerable
     assert not version_vulnerable, (
         f"Device {device.name} is vulnerable to CVE-2025-20143. "

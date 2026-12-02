@@ -18,30 +18,30 @@ def rule_cve202520225(configuration, commands, device, devices):
     """
     # Extract the version information from the command output
     version_output = commands.show_version
-    
+
     # Check if this is a vulnerable IOS version
     # Based on advisory, this affects IOS Software with IKEv2 enabled
     # We'll check if it's IOS (not IOS XE, XR, NX-OS)
     is_ios = 'Cisco IOS Software' in version_output and 'IOS-XE' not in version_output
-    
+
     if not is_ios:
         return
-    
+
     # Check if IKE is enabled by looking for UDP ports 500 or 4500
     udp_output = commands.show_udp
     ike_enabled = ('500' in udp_output) if udp_output else False
-    
+
     # If IKE is not enabled, device is not vulnerable
     if not ike_enabled:
         return
-    
+
     # Check if IKEv2 is being used by looking for IKEv2 Profile in crypto map
     crypto_map_output = commands.show_crypto_map
     ikev2_enabled = 'IKEv2 Profile:' in crypto_map_output if crypto_map_output else False
-    
+
     # Device is vulnerable if IKEv2 is enabled
     is_vulnerable = ikev2_enabled
-    
+
     # Assert that the device is not vulnerable
     assert not is_vulnerable, (
         f"Device {device.name} is vulnerable to CVE-2025-20225. "

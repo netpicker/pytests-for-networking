@@ -15,7 +15,7 @@ def rule_cve202520199(configuration, commands, device, devices):
     The vulnerability is due to insufficient input validation when processing specific configuration commands.
     An authenticated, local attacker with privilege level 15 could exploit this vulnerability to elevate
     privileges to root on the underlying operating system of an affected device.
-    
+
     Note: This vulnerability requires the attacker to already have privilege level 15 access.
     This test checks if the device is running a vulnerable version of IOS XE Software.
     """
@@ -33,30 +33,30 @@ def rule_cve202520199(configuration, commands, device, devices):
     # until patched according to the advisory which states "regardless of device configuration")
     # The advisory indicates this affects IOS XE Software but does not list specific safe versions
     # We check for presence of IOS XE and assume vulnerability unless proven otherwise
-    
+
     # Check for fixed versions (these would be listed in the Cisco Software Checker)
     # Since the advisory was published in May 2025, we assume versions released after this date
     # or specific fixed versions would be safe. For this test, we'll check for very recent versions.
-    
+
     # Extract version number
     import re
     version_match = re.search(r'Version\s+(\d+\.\d+\.\d+[^\s,]*)', version_output)
-    
+
     if not version_match:
         # Cannot determine version, assume vulnerable for safety
         is_vulnerable = True
     else:
         current_version = version_match.group(1)
-        
+
         # Based on typical Cisco patching patterns, assume versions below certain thresholds are vulnerable
         # This is a simplified check - in production, you would reference the Cisco Software Checker
         # For this example, we'll mark as vulnerable if it's a known older version pattern
-        
+
         # Check for fixed versions based on typical patching patterns
         # Fixed versions include 17.15.x and above, 18.x and above
         fixed_patterns = ['17.15.', '17.16.', '17.17.', '18.', '19.', '20.']
         is_fixed = any(pattern in current_version for pattern in fixed_patterns)
-        
+
         if is_fixed:
             is_vulnerable = False
         else:

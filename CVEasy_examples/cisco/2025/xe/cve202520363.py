@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520363',
     platform=['cisco_ios-xe'],
@@ -12,11 +13,11 @@ from comfy import high
 def rule_cve202520363(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20363 vulnerability in Cisco IOS XE Software.
-    
-    A vulnerability in the web services could allow an authenticated, remote attacker with low 
-    user privileges to execute arbitrary code on an affected device. This vulnerability is due 
+
+    A vulnerability in the web services could allow an authenticated, remote attacker with low
+    user privileges to execute arbitrary code on an affected device. This vulnerability is due
     to improper validation of user-supplied input in HTTP requests.
-    
+
     The device is vulnerable if:
     - Running a vulnerable IOS XE version
     - AND Remote Access SSL VPN feature is enabled
@@ -43,7 +44,7 @@ def rule_cve202520363(configuration, commands, device, devices):
 
     # Check if Remote Access SSL VPN is enabled
     ssl_policy_output = commands.show_ssl_policy
-    
+
     # SSL VPN is vulnerable if there's a crypto ssl policy without 'shutdown'
     ssl_vpn_enabled = False
     if ssl_policy_output and 'crypto ssl policy' in ssl_policy_output:

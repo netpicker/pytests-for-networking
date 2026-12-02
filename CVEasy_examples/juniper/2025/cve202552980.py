@@ -1,6 +1,7 @@
 import re
 from comfy import high
 
+
 @high(
     name='rule_cve202552980',
     platform=['juniper_junos'],
@@ -48,7 +49,7 @@ def rule_cve202552980(configuration, commands, device, devices):
     # Check if BGP is configured and active
     bgp_summary = commands.show_bgp_summary
     bgp_config = commands.show_bgp_config
-    
+
     has_bgp_configured = 'set protocols bgp' in bgp_config
     has_active_bgp_sessions = 'Established' in bgp_summary or 'Active' in bgp_summary or 'Connect' in bgp_summary
 

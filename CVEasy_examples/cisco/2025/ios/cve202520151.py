@@ -30,24 +30,24 @@ def rule_cve202520151(configuration, commands, device, devices):
     # Check startup configuration for encrypted SNMPv3 entries with potential truncation
     # Look for lines with 'encrypted' keyword and 'access' keyword (indicating ACL usage)
     startup_lines = startup_config.split('\n')
-    
+
     vulnerable_config_found = False
     truncated_acl_found = False
-    
+
     for line in startup_lines:
         if 'snmp-server user' in line and ' v3 ' in line and 'encrypted' in line:
             # Check if line length exceeds 255 characters
             if len(line) > 255:
                 vulnerable_config_found = True
                 break
-            
+
             # Check if line has 'access' keyword but appears truncated
             # (has 'access' but ACL name seems incomplete or missing)
             if 'access' in line:
                 # Extract the part after 'access'
                 access_index = line.find('access')
                 after_access = line[access_index + 6:].strip()
-                
+
                 # If the ACL name after 'access' is very short (< 3 chars) or empty,
                 # it might be truncated
                 if len(after_access) < 3:
@@ -57,19 +57,19 @@ def rule_cve202520151(configuration, commands, device, devices):
     # Check running config for SNMPv3 users with ACLs that might be affected
     running_lines = snmp_config.split('\n')
     has_acl_config = False
-    
+
     for line in running_lines:
         if 'snmp-server user' in line and ' v3 ' in line and 'access' in line:
             has_acl_config = True
-            
+
             # Check if this configuration would exceed 255 chars when encrypted
             # Estimate: auth protocol adds ~59-143 chars, priv adds ~47-95 chars
             # If current line + estimated encryption overhead > 255, it's vulnerable
-            
+
             # Count authentication and privacy protocols
             auth_overhead = 0
             priv_overhead = 0
-            
+
             if 'auth md5' in line.lower():
                 auth_overhead = 47
             elif 'auth sha' in line.lower() and 'sha-2 512' not in line.lower():
@@ -80,7 +80,7 @@ def rule_cve202520151(configuration, commands, device, devices):
                 auth_overhead = 95
             elif 'auth sha-2 512' in line.lower() or 'auth sha512' in line.lower():
                 auth_overhead = 143
-            
+
             if 'priv 3des' in line.lower():
                 priv_overhead = 95
             elif 'priv aes 128' in line.lower():
@@ -89,11 +89,11 @@ def rule_cve202520151(configuration, commands, device, devices):
                 priv_overhead = 71
             elif 'priv aes 256' in line.lower():
                 priv_overhead = 95
-            
+
             # Estimate encrypted line length
             # Base line + auth overhead + priv overhead + 'encrypted' keyword (10 chars)
             estimated_length = len(line) + auth_overhead + priv_overhead + 10
-            
+
             if estimated_length > 255:
                 vulnerable_config_found = True
                 break

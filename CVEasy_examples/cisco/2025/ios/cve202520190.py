@@ -35,7 +35,7 @@ def rule_cve202520190(configuration, commands, device, devices):
 
     # Check for lobby ambassador account configuration
     lobby_admin_output = commands.show_lobby_admin_count
-    
+
     # Parse the count of lobby ambassador accounts
     # Expected format: "Number of lines which match regexp = X"
     lobby_admin_count = 0
@@ -44,25 +44,25 @@ def rule_cve202520190(configuration, commands, device, devices):
             lobby_admin_count = int(lobby_admin_output.split('=')[-1].strip())
         except (ValueError, IndexError):
             lobby_admin_count = 0
-    
+
     # Alternative check: look for lobby-admin in running config
     config_output = commands.show_running_config
     has_lobby_admin = 'type lobby-admin' in config_output or 'lobby-admin' in config_output or lobby_admin_count > 0
 
     # Check if HTTP server is enabled
     http_config_output = commands.show_http_config
-    
+
     http_server_enabled = 'ip http server' in http_config_output
     https_server_enabled = 'ip http secure-server' in http_config_output
-    
+
     # Check if HTTP/HTTPS is disabled via active-session-modules none
     http_disabled = 'ip http active-session-modules none' in config_output
     https_disabled = 'ip http secure-active-session-modules none' in config_output
-    
+
     # Determine if HTTP/HTTPS is exploitable
     http_exploitable = http_server_enabled and not http_disabled
     https_exploitable = https_server_enabled and not https_disabled
-    
+
     web_interface_enabled = http_exploitable or https_exploitable
 
     # Device is vulnerable if:

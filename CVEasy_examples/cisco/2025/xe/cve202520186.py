@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520186',
     platform=['cisco_ios-xe'],
@@ -13,15 +14,15 @@ from comfy import high
 def rule_cve202520186(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20186 vulnerability in Cisco IOS XE Software.
-    
+
     A vulnerability in the web-based management interface of the Wireless LAN Controller feature
     could allow an authenticated, remote attacker with a lobby ambassador user account to perform
     a command injection attack against an affected device.
-    
+
     The vulnerability affects devices that have:
     1. A lobby ambassador account configured
     2. HTTP server feature enabled (ip http server or ip http secure-server)
-    
+
     Affected products:
     - Catalyst 9800-CL Wireless Controllers for Cloud
     - Catalyst 9800 Embedded Wireless Controller for Catalyst 9300, 9400, and 9500 Series Switches
@@ -30,10 +31,10 @@ def rule_cve202520186(configuration, commands, device, devices):
     - Integrated access points (APs) in ISR1100 (Wi-Fi 6)
     - Wi-Fi 6 pluggable module for Catalyst IR1800 Rugged Series Routers
     """
-    
+
     # Extract version information
     version_output = commands.show_version
-    
+
     # Check if device is an affected product type
     # Check for both "C9800" format and "Catalyst 9800" format
     affected_products = [
@@ -45,18 +46,18 @@ def rule_cve202520186(configuration, commands, device, devices):
         'ISR1100',  # ISR1100 series
         'IR1800'  # IR1800 series
     ]
-    
+
     # Also check for "Wireless Controller" in version to identify WLC devices
     is_wireless_controller = 'Wireless Controller' in version_output
     is_affected_product = any(product in version_output for product in affected_products) and is_wireless_controller
-    
+
     # If not an affected product type, device is not vulnerable
     if not is_affected_product:
         return
-    
+
     # Check for lobby ambassador account configuration
     lobby_admin_output = commands.show_lobby_admin
-    
+
     # Parse the count of lobby-admin accounts
     lobby_admin_count = 0
     if 'Number of lines which match regexp' in lobby_admin_output:
@@ -65,18 +66,18 @@ def rule_cve202520186(configuration, commands, device, devices):
             lobby_admin_count = int(lobby_admin_output.split('=')[-1].strip())
         except (ValueError, IndexError):
             lobby_admin_count = 0
-    
+
     # Check for AAA configuration that might have lobby-admin role
     aaa_output = commands.show_aaa
     has_aaa_lobby_admin = 'lobby-admin' in aaa_output or 'cisco-av-pair=lobby-admin' in aaa_output
-    
+
     # If no lobby ambassador account is configured, device is not vulnerable
     if lobby_admin_count == 0 and not has_aaa_lobby_admin:
         return
-    
+
     # Check if HTTP server is enabled
     http_output = commands.show_http_server
-    
+
     # Check for enabled HTTP servers (not disabled with 'no' prefix)
     http_lines = http_output.splitlines()
     http_enabled = any(
@@ -87,20 +88,20 @@ def rule_cve202520186(configuration, commands, device, devices):
         line.strip() == 'ip http secure-server' or line.strip().startswith('ip http secure-server ')
         for line in http_lines
     )
-    
+
     # Check for mitigation configurations
     http_mitigated = http_enabled and 'ip http active-session-modules none' in http_output
     https_mitigated = https_enabled and 'ip http secure-active-session-modules none' in http_output
-    
+
     # Determine if device is vulnerable
     is_vulnerable = False
-    
+
     if http_enabled and not http_mitigated:
         is_vulnerable = True
-    
+
     if https_enabled and not https_mitigated:
         is_vulnerable = True
-    
+
     # Assert if device is vulnerable
     assert not is_vulnerable, (
         f"Device {device.name} is vulnerable to CVE-2025-20186. "

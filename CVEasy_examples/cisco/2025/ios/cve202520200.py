@@ -15,7 +15,7 @@ def rule_cve202520200(configuration, commands, device, devices):
     The vulnerability is due to insufficient input validation when processing specific configuration commands.
     An authenticated, local attacker with privilege level 15 could exploit this vulnerability to elevate
     privileges to root on the underlying operating system of an affected device.
-    
+
     Note: This vulnerability requires the attacker to already have privilege level 15 access.
     This test checks if the device is running a vulnerable version of IOS XE Software.
     """
@@ -33,17 +33,17 @@ def rule_cve202520200(configuration, commands, device, devices):
     # until patched according to the advisory)
     # The advisory indicates this affects IOS XE Software but doesn't specify exact vulnerable versions
     # We check for IOS XE presence and assume vulnerability unless proven otherwise by version checking
-    
+
     # Extract version number from output
     # Common format: "Cisco IOS XE Software, Version 17.3.1"
     version_vulnerable = False
-    
+
     # Check for common vulnerable version patterns
     # Since the advisory doesn't specify exact versions, we look for IOS XE presence
     # In production, this should be updated with specific vulnerable version ranges
     if 'Version 16.' in version_output or 'Version 17.' in version_output:
         version_vulnerable = True
-    
+
     # Check for fixed versions (these would be safe)
     # Based on advisory pattern, fixed versions would be specified in Cisco Software Checker
     # For this test, we assume versions 17.12.1 and later are fixed (example)

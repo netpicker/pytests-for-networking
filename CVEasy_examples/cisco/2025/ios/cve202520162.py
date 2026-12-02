@@ -57,7 +57,7 @@ def rule_cve202520162(configuration, commands, device, devices):
     # Extract all active VLANs
     vlan_output = commands.show_vlan
     all_vlans = set()
-    
+
     if vlan_output:
         lines = vlan_output.split('\n')
         for line in lines:

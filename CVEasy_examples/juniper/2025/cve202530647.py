@@ -1,6 +1,7 @@
 import re
 from comfy import high
 
+
 @high(
     name='rule_cve202530647',
     platform=['juniper_junos'],
@@ -14,8 +15,8 @@ from comfy import high
 def rule_cve202530647(configuration, commands, device, devices):
     """
     This rule checks for CVE-2025-30647 vulnerability in Juniper Networks Junos OS.
-    A Missing Release of Memory after Effective Lifetime vulnerability in the packet 
-    forwarding engine (PFE) allows an unauthenticated adjacent attacker to cause a 
+    A Missing Release of Memory after Effective Lifetime vulnerability in the packet
+    forwarding engine (PFE) allows an unauthenticated adjacent attacker to cause a
     Denial-of-Service (DoS) in a subscriber management scenario.
     """
     # Extract the version information from the command output

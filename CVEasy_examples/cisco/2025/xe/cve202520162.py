@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520162',
     platform=['cisco_ios-xe'],
@@ -13,18 +14,18 @@ from comfy import high
 def rule_cve202520162(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20162 vulnerability in Cisco IOS XE Software.
-    
+
     A vulnerability in the DHCP snooping security feature could allow an unauthenticated,
     remote attacker to cause a full interface queue wedge, resulting in a DoS condition.
-    
+
     The vulnerability is due to improper handling of DHCP request packets. It can be exploited
     with either unicast or broadcast DHCP packets on a VLAN that does not have DHCP snooping enabled.
-    
+
     Vulnerable products:
     - 1100 Series Integrated Service Routers (ISRs)
     - Catalyst 8200 Series Edge Platforms
     - Catalyst 8300 Series Edge Platforms
-    
+
     The device is vulnerable if:
     - Running a vulnerable release of Cisco IOS XE Software
     - DHCP snooping is enabled for at least one, but not all, VLANs configured on the device
@@ -92,7 +93,7 @@ def rule_cve202520162(configuration, commands, device, devices):
     if snooping_vlans and all_vlans:
         if snooping_vlans != all_vlans and len(snooping_vlans) > 0:
             # DHCP snooping is enabled for some but not all VLANs - vulnerable configuration
-            
+
             # Check for indicators of compromise (queue wedge)
             interfaces_output = commands.show_interfaces
             queue_wedged = False
@@ -119,15 +120,15 @@ def rule_cve202520162(configuration, commands, device, devices):
                 f"The device is running a vulnerable product series with DHCP snooping enabled "
                 f"for some VLANs ({snooping_vlans}) but not all VLANs ({all_vlans}). "
             )
-            
+
             if queue_wedged:
                 vulnerability_msg += "CRITICAL: Input queue wedge detected - device may be under active exploitation! "
-            
+
             vulnerability_msg += (
                 "Workaround: Enable DHCP snooping on all VLANs using 'ip dhcp snooping vlan <vlan-range>'. "
                 "For more information, see https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-iosxe-dhcpsn-dos-xBn8Mtks"
             )
-            
+
             assert False, vulnerability_msg
 
     # If we reach here, device is not vulnerable

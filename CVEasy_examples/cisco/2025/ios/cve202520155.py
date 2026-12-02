@@ -46,7 +46,7 @@ def rule_cve202520155(configuration, commands, device, devices):
 
     # Check if SD-WAN mode is enabled (but not disabled with "no sdwan")
     sdwan_enabled = ('sdwan' in config_output.lower() or 'sd-wan' in config_output.lower()) and \
-                    'no sdwan' not in config_output.lower() and 'no sd-wan' not in config_output.lower()
+        'no sdwan' not in config_output.lower() and 'no sd-wan' not in config_output.lower()
 
     # Check if SD-Routing is configured (but not disabled with "no sd-routing")
     sd_routing_enabled = 'sd-routing' in config_output.lower() and 'no sd-routing' not in config_output.lower()

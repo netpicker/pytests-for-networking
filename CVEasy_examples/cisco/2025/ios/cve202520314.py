@@ -55,20 +55,20 @@ def rule_cve202520314(configuration, commands, device, devices):
     # Extract version number
     version_vulnerable = False
     current_version = None
-    
+
     # Parse version from output (e.g., "Version 17.8.1" or "17.8.1")
     import re
     version_match = re.search(r'Version\s+(\d+\.\d+\.\d+)', version_output)
     if version_match:
         current_version = version_match.group(1)
-        
+
         # Extract major.minor.patch
         version_parts = current_version.split('.')
         if len(version_parts) >= 3:
             major = int(version_parts[0])
             minor = int(version_parts[1])
             patch = int(version_parts[2])
-            
+
             # Check if version is 17.3.1 or later (vulnerable range starts at 17.3.1)
             if major > 17:
                 version_vulnerable = True
@@ -85,10 +85,10 @@ def rule_cve202520314(configuration, commands, device, devices):
                             first_major = int(first_parts[0])
                             first_minor = int(first_parts[1])
                             first_patch = int(first_parts[2])
-                            
-                            if (major > first_major or 
+
+                            if (major > first_major or
                                 (major == first_major and minor > first_minor) or
-                                (major == first_major and minor == first_minor and patch >= first_patch)):
+                                    (major == first_major and minor == first_minor and patch >= first_patch)):
                                 version_vulnerable = True
                                 break
 

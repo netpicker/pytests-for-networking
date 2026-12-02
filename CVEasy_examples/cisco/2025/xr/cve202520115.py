@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520115',
     platform=['cisco_ios-xr'],

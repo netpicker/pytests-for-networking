@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520315',
     platform=['cisco_ios-xe'],
@@ -12,11 +13,11 @@ from comfy import high
 def rule_cve202520315(configuration, commands, device, devices):
     """
     This rule checks for CVE-2025-20315 vulnerability in Cisco IOS XE Software.
-    
+
     A vulnerability in the Network-Based Application Recognition (NBAR) feature
     could allow an unauthenticated, remote attacker to cause an affected device
     to reload, causing a denial of service (DoS) condition.
-    
+
     This vulnerability is due to improper handling of malformed Control and
     Provisioning of Wireless Access Points (CAPWAP) packets.
     """

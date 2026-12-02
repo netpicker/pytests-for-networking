@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520363',
     platform=['cisco_ios-xr'],
@@ -12,11 +13,11 @@ from comfy import high
 def rule_cve202520363(configuration, commands, device, devices):
     """
     This rule checks for CVE-2025-20363 in Cisco IOS XR Software.
-    
+
     The vulnerability affects 32-bit Cisco IOS XR Software running on Cisco ASR 9001 Routers
-    that have the HTTP server enabled. An authenticated, remote attacker with low user 
+    that have the HTTP server enabled. An authenticated, remote attacker with low user
     privileges could execute arbitrary code on an affected device.
-    
+
     Vulnerable conditions:
     - Device is running 32-bit IOS XR (QNX-based)
     - HTTP server is enabled

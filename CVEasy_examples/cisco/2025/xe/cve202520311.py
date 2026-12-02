@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520311',
     platform=['cisco_ios-xe'],
@@ -14,10 +15,10 @@ def rule_cve202520311(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20311 vulnerability in Cisco IOS XE Software
     for Catalyst 9000 Series Switches.
-    
+
     The vulnerability allows an unauthenticated, adjacent attacker to cause an egress port
     to become blocked and drop all outbound traffic by sending crafted Ethernet frames.
-    
+
     Affected devices must be:
     - Running a vulnerable version of Cisco IOS XE Software
     - Have one of the following enabled:
@@ -75,10 +76,10 @@ def rule_cve202520311(configuration, commands, device, devices):
 
     # Check if trunk port is enabled
     trunk_enabled = bool(commands.show_trunk.strip())
-    
+
     # Check if TrustSec is enabled
     trustsec_enabled = 'cts manual' in commands.show_trustsec
-    
+
     # Check if MACsec is enabled (output contains interface information)
     macsec_output = commands.show_macsec
     macsec_enabled = 'Gi' in macsec_output or 'Te' in macsec_output or 'Fo' in macsec_output or 'Tw' in macsec_output or 'Hu' in macsec_output
@@ -92,9 +93,9 @@ def rule_cve202520311(configuration, commands, device, devices):
             vulnerable_features.append('TrustSec-enabled port')
         if macsec_enabled:
             vulnerable_features.append('MACsec-enabled port')
-        
+
         features_str = ', '.join(vulnerable_features)
-        
+
         assert False, (
             f"Device {device.name} is vulnerable to CVE-2025-20311. "
             f"The device is running a vulnerable version of Cisco IOS XE Software AND has {features_str} enabled. "

@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202559998',
     platform=['juniper_junos'],
@@ -29,11 +30,11 @@ def rule_cve202559998(configuration, commands, device, devices):
     # Define vulnerable version pattern - all versions before 24.1R4
     # Check for versions 24.1R4 and later (non-vulnerable)
     is_fixed_version = False
-    
+
     # Check for 24.1R4 or later
     if '24.1R4' in version_output or '24.2' in version_output or '24.3' in version_output or '24.4' in version_output:
         is_fixed_version = True
-    
+
     # Check for versions 25.x and later
     for major_version in range(25, 30):
         if f'{major_version}.' in version_output:
@@ -47,12 +48,12 @@ def rule_cve202559998(configuration, commands, device, devices):
     # Check if version appears to be before 24.1R4
     version_vulnerable = False
     vulnerable_major_versions = ['19.', '20.', '21.', '22.', '23.']
-    
+
     for ver in vulnerable_major_versions:
         if ver in version_output:
             version_vulnerable = True
             break
-    
+
     # Check for 24.1 versions before R4
     if '24.1R1' in version_output or '24.1R2' in version_output or '24.1R3' in version_output:
         version_vulnerable = True

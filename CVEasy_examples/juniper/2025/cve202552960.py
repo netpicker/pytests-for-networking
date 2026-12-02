@@ -22,7 +22,7 @@ def rule_cve202552960(configuration, commands, device, devices):
 
     # Define the vulnerable version ranges
     vulnerable_versions = []
-    
+
     # All versions before 22.4R3-S7
     vulnerable_versions.extend([
         '21.2R', '21.3R', '21.4R',
@@ -30,19 +30,19 @@ def rule_cve202552960(configuration, commands, device, devices):
         '22.4R1', '22.4R2', '22.4R3',
         '22.4R3-S1', '22.4R3-S2', '22.4R3-S3', '22.4R3-S4', '22.4R3-S5', '22.4R3-S6'
     ])
-    
+
     # From 23.2 before 23.2R2-S4
     vulnerable_versions.extend([
         '23.2R1', '23.2R2',
         '23.2R2-S1', '23.2R2-S2', '23.2R2-S3'
     ])
-    
+
     # From 23.4 before 23.4R2-S5
     vulnerable_versions.extend([
         '23.4R1', '23.4R2',
         '23.4R2-S1', '23.4R2-S2', '23.4R2-S3', '23.4R2-S4'
     ])
-    
+
     # From 24.2 before 24.2R2
     vulnerable_versions.extend([
         '24.2R1'

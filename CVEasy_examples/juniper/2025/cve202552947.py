@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202552947',
     platform=['juniper_junos'],
@@ -21,9 +22,9 @@ def rule_cve202552947(configuration, commands, device, devices):
 
     # Check if device is vulnerable ACX Series platform
     chassis_output = commands.show_chassis_hardware
-    vulnerable_platforms = ['ACX1000', 'ACX1100', 'ACX2000', 'ACX2100', 'ACX2200', 
-                          'ACX4000', 'ACX5048', 'ACX5096']
-    
+    vulnerable_platforms = ['ACX1000', 'ACX1100', 'ACX2000', 'ACX2100', 'ACX2200',
+                            'ACX4000', 'ACX5048', 'ACX5096']
+
     is_vulnerable_platform = any(platform in chassis_output for platform in vulnerable_platforms)
 
     if not is_vulnerable_platform:
@@ -32,14 +33,14 @@ def rule_cve202552947(configuration, commands, device, devices):
     # Parse version - vulnerable if before 21.2R3-S9
     # All versions before 21.2R3-S9 are vulnerable
     version_vulnerable = False
-    
+
     # Check for versions that are vulnerable (before 21.2R3-S9)
     if 'Junos:' in version_output:
         # Extract version string
         for line in version_output.splitlines():
             if 'Junos:' in line:
                 version_str = line.split('Junos:')[1].strip()
-                
+
                 # Parse major.minor version
                 if version_str.startswith('21.2R3-S'):
                     # Check if S version is less than S9
@@ -47,7 +48,7 @@ def rule_cve202552947(configuration, commands, device, devices):
                         s_version = int(version_str.split('21.2R3-S')[1].split()[0])
                         if s_version < 9:
                             version_vulnerable = True
-                    except:
+                    except Exception:
                         version_vulnerable = True
                 elif version_str.startswith('21.2R3'):
                     # Base 21.2R3 without S version is vulnerable

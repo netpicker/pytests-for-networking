@@ -19,7 +19,7 @@ def rule_cve20250133(configuration, commands, device, devices):
     """
     # Extract system info
     version_output = commands.show_system_info
-    
+
     def normalize_version(version_str: str) -> tuple:
         """Parse version string into comparable tuple"""
         match = re.search(r'(\d+)\.(\d+)\.(\d+)(?:-h(\d+))?', version_str)
@@ -30,27 +30,27 @@ def rule_cve20250133(configuration, commands, device, devices):
             hotfix = int(match.group(4)) if match.group(4) else 0
             return (major, minor, patch, hotfix)
         return (0, 0, 0, 0)
-    
+
     def is_version_affected(device_version: str, versions: list) -> bool:
         """Check if device version is in vulnerable range"""
         device_norm = normalize_version(device_version)
-        
+
         for version_range in versions:
             base_version = normalize_version(version_range['version'])
             cap_version = normalize_version(version_range['lessThan'])
-            
+
             if base_version <= device_norm < cap_version:
                 return True
-                
+
         return False
 
     # Extract version from sw-version line
     version_match = re.search(r'sw-version:\s*(\S+)', version_output)
     if not version_match:
         return
-    
+
     version = version_match.group(1)
-    
+
     # Define version ranges for vulnerable versions
     vulnerable_version_ranges = [
         {'version': '10.1.0', 'lessThan': '10.2.16-h1'},
@@ -62,7 +62,7 @@ def rule_cve20250133(configuration, commands, device, devices):
         {'version': '11.2.4', 'lessThan': '11.2.4-h9'},
         {'version': '11.2.5', 'lessThan': '11.2.7'},
     ]
-    
+
     # Check if version is vulnerable
     version_vulnerable = is_version_affected(version, vulnerable_version_ranges)
 
@@ -72,18 +72,18 @@ def rule_cve20250133(configuration, commands, device, devices):
 
     # Check if GlobalProtect gateway or portal is enabled
     config_text = str(configuration)
-    
+
     # Look for GlobalProtect gateway or portal configuration
     globalprotect_gateway_enabled = bool(
         re.search(r'set\s+network\s+global-protect\s+gateway', config_text, re.IGNORECASE) or
         re.search(r'gateway\s+{', config_text, re.IGNORECASE)
     )
-    
+
     globalprotect_portal_enabled = bool(
         re.search(r'set\s+network\s+global-protect\s+portal', config_text, re.IGNORECASE) or
         re.search(r'portal\s+{', config_text, re.IGNORECASE)
     )
-    
+
     # If neither GlobalProtect gateway nor portal is enabled, device is not vulnerable
     if not globalprotect_gateway_enabled and not globalprotect_portal_enabled:
         return
@@ -100,7 +100,7 @@ def rule_cve20250133(configuration, commands, device, devices):
         " Clientless VPN is enabled, which increases the risk of credential theft. "
         "Consider disabling Clientless VPN to reduce impact. "
     ) if clientless_vpn_enabled else ""
-    
+
     # Assert that the device is vulnerable
     assert False, (
         f"Device {device.name} is vulnerable to CVE-2025-0133 (Severity: {severity}). "

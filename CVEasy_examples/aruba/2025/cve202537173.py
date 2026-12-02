@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202537173',
     platform=['aruba_os'],

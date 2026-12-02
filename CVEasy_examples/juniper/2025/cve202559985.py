@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202559985',
     platform=['juniper_junos'],
@@ -29,7 +30,7 @@ def rule_cve202559985(configuration, commands, device, devices):
     # Check for vulnerable Junos Space versions (before 24.1R4)
     # Vulnerable version patterns
     vulnerable = False
-    
+
     # Check for versions before 24.1R4
     if 'Junos Space' in version_output:
         # Extract version number
@@ -39,7 +40,7 @@ def rule_cve202559985(configuration, commands, device, devices):
             major = int(version_match.group(1))
             minor = int(version_match.group(2))
             release = int(version_match.group(3))
-            
+
             # Vulnerable if version < 24.1R4
             if major < 24:
                 vulnerable = True

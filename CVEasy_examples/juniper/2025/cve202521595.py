@@ -1,6 +1,7 @@
 import re
 from comfy import high
 
+
 @high(
     name='rule_cve202521595',
     platform=['juniper_junos'],
@@ -60,14 +61,14 @@ def rule_cve202521595(configuration, commands, device, devices):
     # Check for EVPN-VXLAN configuration
     evpn_output = commands.show_evpn_config
     vxlan_output = commands.show_vxlan_config
-    
+
     has_evpn = 'protocols evpn' in evpn_output
     has_vxlan = 'vxlan' in vxlan_output
 
     # Check for heap memory growth in FPC
     fpc_output = commands.show_chassis_fpc
     has_heap_growth = False
-    
+
     for line in fpc_output.splitlines():
         if 'Online' in line:
             parts = line.split()

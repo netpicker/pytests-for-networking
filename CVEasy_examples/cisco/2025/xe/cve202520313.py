@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520313',
     platform=['cisco_ios-xe'],
@@ -13,7 +14,7 @@ from comfy import high
 def rule_cve202520313(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20313 vulnerability in Cisco IOS XE Software.
-    
+
     The vulnerability allows an authenticated, local attacker with level-15 privileges or an
     unauthenticated attacker with physical access to execute persistent code at boot time and
     break the chain of trust. This is due to path traversal and improper image integrity validation.

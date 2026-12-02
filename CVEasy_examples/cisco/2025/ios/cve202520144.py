@@ -14,8 +14,8 @@ from comfy import high
 def rule_cve202520144(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20144 vulnerability in Cisco IOS XR Software.
-    The vulnerability is due to incorrect handling of packets when a specific configuration of 
-    hybrid ACL exists. An attacker could exploit this vulnerability by attempting to send traffic 
+    The vulnerability is due to incorrect handling of packets when a specific configuration of
+    hybrid ACL exists. An attacker could exploit this vulnerability by attempting to send traffic
     through an affected device to bypass a configured ACL.
     """
     # Extract the version information from the command output
@@ -31,7 +31,7 @@ def rule_cve202520144(configuration, commands, device, devices):
 
     # Check if version is vulnerable (7.10 and earlier, or 7.11.0/7.11.1)
     version_vulnerable = False
-    
+
     # Extract version number
     if 'Version 7.10' in version_output or 'Version 7.9' in version_output or 'Version 7.8' in version_output or \
        'Version 7.7' in version_output or 'Version 7.6' in version_output or 'Version 7.5' in version_output or \
@@ -47,7 +47,7 @@ def rule_cve202520144(configuration, commands, device, devices):
 
     # Check if hybrid IPv4 ACL with compress level 3 is configured
     config_output = commands.show_running_config
-    
+
     hybrid_acl_configured = 'ipv4 access-group' in config_output and 'compress level 3' in config_output
 
     # If no hybrid ACL is configured, device is not vulnerable
@@ -56,11 +56,11 @@ def rule_cve202520144(configuration, commands, device, devices):
 
     # Check if ACL has 32 or more unique source or destination network object groups
     acl_output = commands.show_access_lists
-    
+
     # Count unique network object groups in source and destination
     source_groups = set()
     dest_groups = set()
-    
+
     for line in acl_output.split('\n'):
         if 'net-group' in line:
             parts = line.split()

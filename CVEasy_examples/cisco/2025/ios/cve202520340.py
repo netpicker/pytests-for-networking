@@ -13,9 +13,9 @@ import re
 def rule_cve202520340(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20340 vulnerability in Cisco IOS XR Software.
-    The vulnerability is due to how Cisco IOS XR Software processes a high, sustained rate of ARP 
-    traffic hitting the management interface. An unauthenticated, adjacent attacker could exploit 
-    this vulnerability by sending an excessive amount of traffic to the management interface of an 
+    The vulnerability is due to how Cisco IOS XR Software processes a high, sustained rate of ARP
+    traffic hitting the management interface. An unauthenticated, adjacent attacker could exploit
+    this vulnerability by sending an excessive amount of traffic to the management interface of an
     affected device, overwhelming its ARP processing capabilities, leading to a DoS condition.
     """
     # Extract the version information from the command output
@@ -29,7 +29,7 @@ def rule_cve202520340(configuration, commands, device, devices):
 
     # Version prefixes that are vulnerable (all patch levels)
     vulnerable_prefixes = ['7.0.', '7.1.', '7.2.', '7.3.', '7.4.', '7.5.', '7.6.', '7.7.', '7.8.', '7.9.', '7.10.', '7.11.',
-                          '24.1.', '24.3.', '24.4.']
+                           '24.1.', '24.3.', '24.4.']
     # Specific vulnerable versions (exact match needed)
     vulnerable_exact = ['24.2.1', '24.2.2', '24.2.11', '24.2.12', '25.1.1', '25.1.11']
 

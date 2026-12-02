@@ -12,10 +12,10 @@ from comfy import high
 )
 def rule_cve202520189(configuration, commands, device, devices):
     """
-    This rule checks for the presence of CVE-2025-20189 vulnerability in Cisco ASR 903 
+    This rule checks for the presence of CVE-2025-20189 vulnerability in Cisco ASR 903
     Aggregation Services Routers with RSP3C running Cisco IOS XE Software.
     The vulnerability is due to improper memory management when processing ARP messages,
-    which can be exploited by an unauthenticated, adjacent attacker to cause a denial of 
+    which can be exploited by an unauthenticated, adjacent attacker to cause a denial of
     service (DoS) condition by exhausting system resources and triggering an RSP reload.
     """
     # Extract the version information from the command output
@@ -46,11 +46,11 @@ def rule_cve202520189(configuration, commands, device, devices):
     # List of vulnerable software versions (based on advisory, specific versions would be listed in Fixed Software section)
     # Since the advisory doesn't specify exact vulnerable versions, we check for IOS XE on ASR 903 with RSP3C
     # In a real scenario, you would check against specific version ranges from the Fixed Software section
-    
+
     # Check for indicators of compromise if available
     memory_output = commands.show_process_memory
     high_memory_usage = False
-    
+
     if memory_output and 'uea_mgr' in memory_output:
         # Parse RSS memory usage for uea_mgr process
         for line in memory_output.split('\n'):

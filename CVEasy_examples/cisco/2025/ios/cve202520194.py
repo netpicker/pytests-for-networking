@@ -12,9 +12,9 @@ from comfy import high
 def rule_cve202520194(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20194 vulnerability in Cisco IOS XE Software.
-    The vulnerability is in the web-based management interface and allows an authenticated, 
+    The vulnerability is in the web-based management interface and allows an authenticated,
     low-privileged, remote attacker to perform an injection attack against an affected device.
-    A successful exploit could allow the attacker to read limited files from the underlying 
+    A successful exploit could allow the attacker to read limited files from the underlying
     operating system or clear the syslog and licensing logs on the affected device.
     """
     # Extract the version information from the command output

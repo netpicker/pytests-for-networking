@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520197',
     platform=['cisco_ios-xe'],
@@ -12,15 +13,15 @@ from comfy import high
 def rule_cve202520197(configuration, commands, device, devices):
     """
     This rule checks for the presence of CVE-2025-20197 vulnerability in Cisco IOS XE Software.
-    
-    A vulnerability in the CLI of Cisco IOS XE Software could allow an authenticated, local 
-    attacker with privilege level 15 to elevate privileges to root on the underlying operating 
+
+    A vulnerability in the CLI of Cisco IOS XE Software could allow an authenticated, local
+    attacker with privilege level 15 to elevate privileges to root on the underlying operating
     system of an affected device.
-    
-    This vulnerability is due to insufficient input validation when processing specific 
-    configuration commands. An attacker could exploit this vulnerability by including crafted 
+
+    This vulnerability is due to insufficient input validation when processing specific
+    configuration commands. An attacker could exploit this vulnerability by including crafted
     input in specific configuration commands.
-    
+
     Note: The attacker must have privileges to enter configuration mode (privilege level 15).
     """
     # Extract the version information from the command output
@@ -71,7 +72,7 @@ def rule_cve202520197(configuration, commands, device, devices):
     # However, the attacker must have privilege level 15 to exploit it
     # Since this is a privilege escalation vulnerability that requires privilege level 15,
     # all devices running vulnerable versions are at risk if privilege level 15 access exists
-    
+
     assert False, (
         f"Device {device.name} is vulnerable to CVE-2025-20197. "
         "The device is running a vulnerable version of Cisco IOS XE Software that allows "

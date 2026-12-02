@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202520141',
     platform=['cisco_ios-xr'],
@@ -11,13 +12,13 @@ def rule_cve202520141(configuration, commands, device, devices):
     A vulnerability in the handling of specific packets that are punted from a line card
     to a route processor in Cisco IOS XR Software Release 7.9.2 could allow an unauthenticated,
     adjacent attacker to cause control plane traffic to stop working, resulting in a DoS condition.
-    
+
     Affected Products:
     - IOS XR White box (IOSXRWBD)
     - Network Convergence System (NCS) 540 Series Routers (NCS540-iosxr base image)
     - NCS 5500 Series
     - NCS 5700 Series (NCS5500-iosxr base image)
-    
+
     Only affects Cisco IOS XR Release 7.9.2
     """
 

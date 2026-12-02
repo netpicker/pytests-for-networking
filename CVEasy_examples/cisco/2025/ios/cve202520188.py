@@ -23,7 +23,7 @@ def rule_cve202520188(configuration, commands, device, devices):
 
     # Check if this is a Cisco IOS XE device functioning as a WLC
     is_ios_xe = 'IOS XE' in version_output or 'Cisco IOS XE Software' in version_output
-    
+
     # Check if device is a Wireless LAN Controller
     is_wlc = any(keyword in version_output for keyword in [
         'Catalyst 9800',
@@ -53,7 +53,7 @@ def rule_cve202520188(configuration, commands, device, devices):
 
     # Check if AP file transfer HTTPS interface is operational
     ap_file_transfer_output = commands.show_ap_file_transfer
-    
+
     # The AP file upload interface is operational if the operational port shows a port number (not "disabled")
     ap_file_transfer_enabled = bool(re.search(r'Operational port\s*:\s*\d+', ap_file_transfer_output))
 

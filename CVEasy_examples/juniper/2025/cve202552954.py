@@ -1,5 +1,6 @@
 from comfy import high
 
+
 @high(
     name='rule_cve202552954',
     platform=['juniper_junos'],
@@ -24,37 +25,37 @@ def rule_cve202552954(configuration, commands, device, devices):
 
     # Define the vulnerable version ranges
     vulnerable_versions = []
-    
+
     # All versions before 22.2R3-S7-EVO
     vulnerable_versions.extend([
         '21.1', '21.2', '21.3', '21.4',
         '22.1', '22.2R1', '22.2R2', '22.2R3',
         '22.2R3-S1-EVO', '22.2R3-S2-EVO', '22.2R3-S3-EVO', '22.2R3-S4-EVO', '22.2R3-S5-EVO', '22.2R3-S6-EVO'
     ])
-    
+
     # from 22.4 before 22.4R3-S7-EVO
     vulnerable_versions.extend([
         '22.4R1', '22.4R2', '22.4R3',
         '22.4R3-S1-EVO', '22.4R3-S2-EVO', '22.4R3-S3-EVO', '22.4R3-S4-EVO', '22.4R3-S5-EVO', '22.4R3-S6-EVO'
     ])
-    
+
     # from 23.2 before 23.2R2-S4-EVO
     vulnerable_versions.extend([
         '23.2R1', '23.2R2',
         '23.2R2-S1-EVO', '23.2R2-S2-EVO', '23.2R2-S3-EVO'
     ])
-    
+
     # from 23.4 before 23.4R2-S5-EVO
     vulnerable_versions.extend([
         '23.4R1', '23.4R2',
         '23.4R2-S1-EVO', '23.4R2-S2-EVO', '23.4R2-S3-EVO', '23.4R2-S4-EVO'
     ])
-    
+
     # from 24.2 before 24.2R2-S1-EVO
     vulnerable_versions.extend([
         '24.2R1', '24.2R2'
     ])
-    
+
     # from 24.4 before 24.4R1-S2-EVO, 24.4R2-EVO
     vulnerable_versions.extend([
         '24.4R1', '24.4R1-S1-EVO'

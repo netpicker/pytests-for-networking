@@ -13,15 +13,15 @@ import re
 def rule_cve20250128(configuration, commands, device, devices):
     """
     This rule checks for CVE-2025-0128 in PAN-OS configurations.
-    A denial-of-service (DoS) vulnerability in the Simple Certificate Enrollment Protocol (SCEP) 
-    authentication feature enables an unauthenticated attacker to initiate system reboots using 
+    A denial-of-service (DoS) vulnerability in the Simple Certificate Enrollment Protocol (SCEP)
+    authentication feature enables an unauthenticated attacker to initiate system reboots using
     a maliciously crafted packet. Repeated attempts cause the firewall to enter maintenance mode.
-    
+
     NOTE: You do not need to have explicitly configured SCEP on your firewall to be at risk.
     """
     # Extract system info
     version_output = commands.show_system_info
-    
+
     def normalize_version(version_str: str) -> tuple:
         """Parse version string into comparable tuple"""
         match = re.search(r'(\d+)\.(\d+)\.(\d+)(?:-h(\d+))?', version_str)
@@ -32,11 +32,11 @@ def rule_cve20250128(configuration, commands, device, devices):
             hotfix = int(match.group(4)) if match.group(4) else 0
             return (major, minor, patch, hotfix)
         return (0, 0, 0, 0)
-    
+
     def is_version_affected(device_version: str) -> bool:
         """Check if device version is vulnerable"""
         device_norm = normalize_version(device_version)
-        
+
         # Define vulnerable version ranges
         vulnerable_ranges = [
             # PAN-OS 11.2: < 11.2.3
@@ -50,24 +50,24 @@ def rule_cve20250128(configuration, commands, device, devices):
             # PAN-OS 10.1: < 10.1.14-h11
             ((10, 1, 0, 0), (10, 1, 14, 11)),
         ]
-        
+
         for min_version, max_version in vulnerable_ranges:
             if min_version <= device_norm < max_version:
                 return True
-        
+
         # All versions older than 10.1 are presumed affected (EoL)
         if device_norm < (10, 1, 0, 0):
             return True
-                
+
         return False
 
     # Extract version from sw-version line
     version_match = re.search(r'sw-version:\s*(\S+)', version_output)
     if not version_match:
         return
-    
+
     version = version_match.group(1)
-    
+
     # Check if version is vulnerable
     version_vulnerable = is_version_affected(version)
 
@@ -78,7 +78,7 @@ def rule_cve20250128(configuration, commands, device, devices):
     # Check if SCEP mitigation is applied
     scep_status = commands.show_scep_status
     mitigation_applied = 'yes' in scep_status.lower() if scep_status else False
-    
+
     # If mitigation is applied, device is protected
     if mitigation_applied:
         return
