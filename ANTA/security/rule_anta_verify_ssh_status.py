@@ -50,14 +50,17 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifySSHStatus: SSHD agent is disabled in the default VRF. '
-         'https://anta.arista.com/stable/api/tests/security/#anta.tests.security.VerifySSHStatus',
+    name='rule_anta_verify_ssh_status',
     platform=['arista_eos'],
     commands=dict(
         show_management_ssh='show management ssh',
     ),
 )
 def rule_anta_verify_ssh_status(commands):
+    """ANTA VerifySSHStatus: SSHD agent is disabled in the default VRF.
+
+    https://anta.arista.com/stable/api/tests/security/#anta.tests.security.VerifySSHStatus
+    """
     command_output = eos_output(commands, 'show_management_ssh', as_json=False)
 
     try:

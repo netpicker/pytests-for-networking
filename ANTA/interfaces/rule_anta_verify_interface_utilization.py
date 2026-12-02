@@ -50,8 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyInterfaceUtilization: Interface utilization is below a threshold (full-duplex only). '
-         'https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfaceUtilization',
+    name='rule_anta_verify_interface_utilization',
     platform=['arista_eos'],
     commands=dict(
         show_interfaces_counters_rates='show interfaces counters rates | json',
@@ -59,6 +58,10 @@ def eos_output(commands, key, as_json=True):
     ),
 )
 def rule_anta_verify_interface_utilization(commands):
+    """ANTA VerifyInterfaceUtilization: Interface utilization is below a threshold (full-duplex only).
+
+    https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfaceUtilization
+    """
     THRESHOLD = 75.0  # %
     INTERFACES = []  # interfaces to test; empty: all interfaces
     IGNORED_INTERFACES = []  # interfaces or interface types (e.g. 'Management') to ignore

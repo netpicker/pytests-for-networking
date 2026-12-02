@@ -50,9 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyInterfacesOpticsReceivePower: Optic receive power is above the low-alarm threshold + margin. '
-         'https://anta.arista.com/stable/api/tests/interfaces/'
-         '#anta.tests.interfaces.VerifyInterfacesOpticsReceivePower',
+    name='rule_anta_verify_interfaces_optics_receive_power',
     platform=['arista_eos'],
     commands=dict(
         show_interfaces_transceiver_dom_thresholds='show interfaces transceiver dom thresholds | json',
@@ -61,6 +59,10 @@ def eos_output(commands, key, as_json=True):
     ),
 )
 def rule_anta_verify_interfaces_optics_receive_power(commands):
+    """ANTA VerifyInterfacesOpticsReceivePower: Optic receive power is above the low-alarm threshold + margin.
+
+    https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfacesOpticsReceivePower
+    """
     INTERFACES = []  # Ethernet interfaces to test; empty: all Ethernet interfaces with DOM support
     IGNORED_INTERFACES = []  # Ethernet interfaces to ignore
     FAILURE_MARGIN = 2  # dB: fail if receive power is weaker than the low-alarm threshold plus this margin

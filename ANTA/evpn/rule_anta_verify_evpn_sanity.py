@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @high(
-    name='ANTA VerifyEVPNSanity: there are no EVPN sanity-check inconsistencies. '
-         'https://anta.arista.com/stable/api/tests/evpn/#anta.tests.evpn.VerifyEVPNSanity',
+    name='rule_anta_verify_evpn_sanity',
     platform=['arista_eos'],
     commands=dict(show_bgp_evpn_sanity='show bgp evpn sanity detail | json'),
 )
 def rule_anta_verify_evpn_sanity(commands):
+    """ANTA VerifyEVPNSanity: there are no EVPN sanity-check inconsistencies.
+
+    https://anta.arista.com/stable/api/tests/evpn/#anta.tests.evpn.VerifyEVPNSanity
+    """
     WARNING_AS_FAILURE = False  # treat checks reporting `warn` as failures
 
     output = eos_output(commands, 'show_bgp_evpn_sanity')

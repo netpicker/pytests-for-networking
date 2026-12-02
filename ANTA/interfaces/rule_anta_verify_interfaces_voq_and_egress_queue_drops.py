@@ -50,9 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyInterfacesVoqAndEgressQueueDrops: Ingress VOQ and egress queue drop counters. '
-         'https://anta.arista.com/stable/api/tests/interfaces/'
-         '#anta.tests.interfaces.VerifyInterfacesVoqAndEgressQueueDrops',
+    name='rule_anta_verify_interfaces_voq_and_egress_queue_drops',
     platform=['arista_eos'],
     commands=dict(
         show_interfaces_counters_queue_drops='show interfaces counters queue drops | json',
@@ -60,6 +58,10 @@ def eos_output(commands, key, as_json=True):
     ),
 )
 def rule_anta_verify_interfaces_voq_and_egress_queue_drops(commands):
+    """ANTA VerifyInterfacesVoqAndEgressQueueDrops: Ingress VOQ and egress queue drop counters.
+
+    https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfacesVoqAndEgressQueueDrops
+    """
     INTERFACES = []  # interfaces to test; empty: all interfaces
     TRAFFIC_CLASSES = []  # traffic classes to test, e.g. ['TC0', 'TC3']; empty: all traffic classes
     PACKET_DROP_THRESHOLD = 0

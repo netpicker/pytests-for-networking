@@ -50,8 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifySnmpPDUCounters: The SNMP PDU counters are non-zero. '
-         'https://anta.arista.com/stable/api/tests/snmp/#anta.tests.snmp.VerifySnmpPDUCounters',
+    name='rule_anta_verify_snmp_pdu_counters',
     platform=['arista_eos'],
     commands=dict(
         show_snmp='show snmp | json',
@@ -59,6 +58,10 @@ def eos_output(commands, key, as_json=True):
 )
 def rule_anta_verify_snmp_pdu_counters(commands):
     # SNMP PDU counters to verify; None = all of them
+    """ANTA VerifySnmpPDUCounters: The SNMP PDU counters are non-zero.
+
+    https://anta.arista.com/stable/api/tests/snmp/#anta.tests.snmp.VerifySnmpPDUCounters
+    """
     PDUS = None  # e.g. ["outTrapPdus", "inGetNextPdus"]
     ALL_PDUS = ["inGetPdus", "inGetNextPdus", "inSetPdus", "outGetResponsePdus", "outTrapPdus"]
 

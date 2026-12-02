@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyL3MTU: L3 MTU of routed interfaces is correct. '
-         'https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyL3MTU',
+    name='rule_anta_verify_l3_mtu',
     platform=['arista_eos'],
     commands=dict(show_interfaces='show interfaces | json'),
 )
 def rule_anta_verify_l3_mtu(commands):
+    """ANTA VerifyL3MTU: L3 MTU of routed interfaces is correct.
+
+    https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyL3MTU
+    """
     MTU = 1500  # expected L3 MTU on all non-ignored routed interfaces
     # interfaces or interface types to ignore; takes precedence over SPECIFIC_MTU
     IGNORED_INTERFACES = ["Dps", "Fabric", "Loopback", "Management", "Recirc-Channel", "Tunnel", "Vxlan"]

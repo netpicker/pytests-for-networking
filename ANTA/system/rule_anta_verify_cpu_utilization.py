@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyCPUUtilization: Verifies that the CPU utilization of the device is within the configured '
-         'threshold. https://anta.arista.com/stable/api/tests/system/#anta.tests.system.VerifyCPUUtilization',
+    name='rule_anta_verify_cpu_utilization',
     platform=['arista_eos'],
     commands=dict(show_processes_top_once='show processes top once | json'),
 )
 def rule_anta_verify_cpu_utilization(commands):
+    """ANTA VerifyCPUUtilization: Verifies that the CPU utilization of the device is within the configured threshold.
+
+    https://anta.arista.com/stable/api/tests/system/#anta.tests.system.VerifyCPUUtilization
+    """
     THRESHOLD = 75.0  # CPU utilization threshold as a percentage
 
     output = eos_output(commands, 'show_processes_top_once')

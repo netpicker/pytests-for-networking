@@ -50,14 +50,17 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifySnmpStatus: The SNMP agent is enabled in the VRF. '
-         'https://anta.arista.com/stable/api/tests/snmp/#anta.tests.snmp.VerifySnmpStatus',
+    name='rule_anta_verify_snmp_status',
     platform=['arista_eos'],
     commands=dict(
         show_snmp='show snmp | json',
     ),
 )
 def rule_anta_verify_snmp_status(commands):
+    """ANTA VerifySnmpStatus: The SNMP agent is enabled in the VRF.
+
+    https://anta.arista.com/stable/api/tests/snmp/#anta.tests.snmp.VerifySnmpStatus
+    """
     VRF = "default"  # the VRF in which to check for the SNMP agent
 
     command_output = eos_output(commands, 'show_snmp')

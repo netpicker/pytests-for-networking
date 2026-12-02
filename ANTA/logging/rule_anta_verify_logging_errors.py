@@ -51,12 +51,15 @@ def eos_output(commands, key, as_json=True):
 
 # To look back only a limited time, change the command to e.g. 'show logging threshold errors last 10 hours'
 @low(
-    name='ANTA VerifyLoggingErrors: Verifies there are no syslog messages with a severity of ERRORS or higher. '
-         'https://anta.arista.com/stable/api/tests/logging/#anta.tests.logging.VerifyLoggingErrors',
+    name='rule_anta_verify_logging_errors',
     platform=['arista_eos'],
     commands=dict(show_logging_errors='show logging threshold errors'),
 )
 def rule_anta_verify_logging_errors(commands):
+    """ANTA VerifyLoggingErrors: Verifies there are no syslog messages with a severity of ERRORS or higher.
+
+    https://anta.arista.com/stable/api/tests/logging/#anta.tests.logging.VerifyLoggingErrors
+    """
     output = eos_output(commands, 'show_logging_errors', as_json=False)
     if output:
         raise AssertionError(f"Device has reported syslog messages with a severity of ERRORS or higher:\n{output}")

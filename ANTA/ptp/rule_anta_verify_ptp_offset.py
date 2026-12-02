@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyPtpOffset: the PTP timing offset is within +/- 1000ns from the master clock. '
-         'https://anta.arista.com/stable/api/tests/ptp/#anta.tests.ptp.VerifyPtpOffset',
+    name='rule_anta_verify_ptp_offset',
     platform=['arista_eos'],
     commands=dict(show_version='show version | json', show_ptp_monitor='show ptp monitor | json'),
 )
 def rule_anta_verify_ptp_offset(commands):
+    """ANTA VerifyPtpOffset: the PTP timing offset is within +/- 1000ns from the master clock.
+
+    https://anta.arista.com/stable/api/tests/ptp/#anta.tests.ptp.VerifyPtpOffset
+    """
     model = eos_output(commands, 'show_version').get('modelName')
     if model in ('cEOSLab', 'vEOS-lab', 'cEOSCloudLab', 'vEOS'):
         pytest.skip(f'VerifyPtpOffset test is not supported on {model}')

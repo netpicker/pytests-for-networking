@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyBFDPeersHealth: the health of BFD peers across all VRFs. '
-         'https://anta.arista.com/stable/api/tests/bfd/#anta.tests.bfd.VerifyBFDPeersHealth',
+    name='rule_anta_verify_bfd_peers_health',
     platform=['arista_eos'],
     commands=dict(show_bfd_peers='show bfd peers | json', show_clock='show clock | json'),
 )
 def rule_anta_verify_bfd_peers_health(commands):
+    """ANTA VerifyBFDPeersHealth: the health of BFD peers across all VRFs.
+
+    https://anta.arista.com/stable/api/tests/bfd/#anta.tests.bfd.VerifyBFDPeersHealth
+    """
     DOWN_THRESHOLD = None  # hours: fail when a peer went down less than this many hours ago; None = don't check
 
     bfd_output = eos_output(commands, 'show_bfd_peers')

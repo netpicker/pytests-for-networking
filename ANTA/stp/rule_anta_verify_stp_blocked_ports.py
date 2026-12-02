@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifySTPBlockedPorts: there are no STP blocked ports. '
-         'https://anta.arista.com/stable/api/tests/stp/#anta.tests.stp.VerifySTPBlockedPorts',
+    name='rule_anta_verify_stp_blocked_ports',
     platform=['arista_eos'],
     commands=dict(show_stp_blockedports='show spanning-tree blockedports | json'),
 )
 def rule_anta_verify_stp_blocked_ports(commands):
+    """ANTA VerifySTPBlockedPorts: there are no STP blocked ports.
+
+    https://anta.arista.com/stable/api/tests/stp/#anta.tests.stp.VerifySTPBlockedPorts
+    """
     stp_instances = eos_output(commands, 'show_stp_blockedports').get('spanningTreeInstances') or {}
     failures = [f"STP Instance: {key} - Blocked ports - {', '.join(value.get('spanningTreeBlockedPorts') or [])}"
                 for key, value in stp_instances.items()]

@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @high(
-    name='ANTA VerifyMlagConfigSanity: there are no MLAG config-sanity inconsistencies. '
-         'https://anta.arista.com/stable/api/tests/mlag/#anta.tests.mlag.VerifyMlagConfigSanity',
+    name='rule_anta_verify_mlag_config_sanity',
     platform=['arista_eos'],
     commands=dict(show_mlag_config_sanity='show mlag config-sanity | json'),
 )
 def rule_anta_verify_mlag_config_sanity(commands):
+    """ANTA VerifyMlagConfigSanity: there are no MLAG config-sanity inconsistencies.
+
+    https://anta.arista.com/stable/api/tests/mlag/#anta.tests.mlag.VerifyMlagConfigSanity
+    """
     sanity = eos_output(commands, 'show_mlag_config_sanity')
     if 'mlagActive' not in sanity:
         raise RuntimeError("ANTA error: 'mlagActive' not found in 'show mlag config-sanity' output")

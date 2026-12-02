@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyPtpLockStatus: the device was locked to the upstream PTP GM in the last minute. '
-         'https://anta.arista.com/stable/api/tests/ptp/#anta.tests.ptp.VerifyPtpLockStatus',
+    name='rule_anta_verify_ptp_lock_status',
     platform=['arista_eos'],
     commands=dict(show_version='show version | json', show_ptp='show ptp | json'),
 )
 def rule_anta_verify_ptp_lock_status(commands):
+    """ANTA VerifyPtpLockStatus: the device was locked to the upstream PTP GM in the last minute.
+
+    https://anta.arista.com/stable/api/tests/ptp/#anta.tests.ptp.VerifyPtpLockStatus
+    """
     model = eos_output(commands, 'show_version').get('modelName')
     if model in ('cEOSLab', 'vEOS-lab', 'cEOSCloudLab', 'vEOS'):
         pytest.skip(f'VerifyPtpLockStatus test is not supported on {model}')

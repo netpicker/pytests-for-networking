@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @low(
-    name='ANTA VerifySyslogLogging: Verifies if syslog logging is enabled. '
-         'https://anta.arista.com/stable/api/tests/logging/#anta.tests.logging.VerifySyslogLogging',
+    name='rule_anta_verify_syslog_logging',
     platform=['arista_eos'],
     commands=dict(show_logging='show logging'),
 )
 def rule_anta_verify_syslog_logging(commands):
+    """ANTA VerifySyslogLogging: Verifies if syslog logging is enabled.
+
+    https://anta.arista.com/stable/api/tests/logging/#anta.tests.logging.VerifySyslogLogging
+    """
     log_states = eos_output(commands, 'show_logging', as_json=False).partition('\n\nExternal configuration:')[0]
     if 'Syslog logging: enabled' not in log_states:
         raise AssertionError('Syslog logging is disabled')

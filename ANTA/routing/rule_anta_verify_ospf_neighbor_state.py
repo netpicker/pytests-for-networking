@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyOSPFNeighborState: all OSPF neighbors are in FULL state. '
-         'https://anta.arista.com/stable/api/tests/routing.ospf/#anta.tests.routing.ospf.VerifyOSPFNeighborState',
+    name='rule_anta_verify_ospf_neighbor_state',
     platform=['arista_eos'],
     commands=dict(show_ip_ospf_neighbor='show ip ospf neighbor | json'),
 )
 def rule_anta_verify_ospf_neighbor_state(commands):
+    """ANTA VerifyOSPFNeighborState: all OSPF neighbors are in FULL state.
+
+    https://anta.arista.com/stable/api/tests/routing.ospf/#anta.tests.routing.ospf.VerifyOSPFNeighborState
+    """
     if not (vrfs := eos_output(commands, 'show_ip_ospf_neighbor').get('vrfs')):
         pytest.skip('OSPF not configured')
 

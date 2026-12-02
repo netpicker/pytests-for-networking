@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyNTP: Verifies if NTP is synchronised. '
-         'https://anta.arista.com/stable/api/tests/system/#anta.tests.system.VerifyNTP',
+    name='rule_anta_verify_ntp',
     platform=['arista_eos'],
     commands=dict(show_ntp_status='show ntp status'),
 )
 def rule_anta_verify_ntp(commands):
+    """ANTA VerifyNTP: Verifies if NTP is synchronised.
+
+    https://anta.arista.com/stable/api/tests/system/#anta.tests.system.VerifyNTP
+    """
     status = eos_output(commands, 'show_ntp_status', as_json=False).split('\n')[0]
     if status.split(' ')[0] != 'synchronised':
         raise AssertionError(f"NTP status mismatch - Expected: synchronised Actual: {status}")

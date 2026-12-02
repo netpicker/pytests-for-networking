@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifySTPCounters: there are no errors in STP BPDU packets. '
-         'https://anta.arista.com/stable/api/tests/stp/#anta.tests.stp.VerifySTPCounters',
+    name='rule_anta_verify_stp_counters',
     platform=['arista_eos'],
     commands=dict(show_stp_counters='show spanning-tree counters | json'),
 )
 def rule_anta_verify_stp_counters(commands):
+    """ANTA VerifySTPCounters: there are no errors in STP BPDU packets.
+
+    https://anta.arista.com/stable/api/tests/stp/#anta.tests.stp.VerifySTPCounters
+    """
     INTERFACES = None  # e.g. ['Ethernet10', 'Ethernet12']; None = all interfaces
     IGNORED_INTERFACES = None  # interfaces or interface types, e.g. ['Vxlan1', 'Loopback']
 

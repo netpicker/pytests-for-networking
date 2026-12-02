@@ -50,8 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyStormControlDrops: No interface storm-control drop counters. '
-         'https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyStormControlDrops',
+    name='rule_anta_verify_storm_control_drops',
     platform=['arista_eos'],
     commands=dict(
         show_storm_control='show storm-control | json',
@@ -59,6 +58,10 @@ def eos_output(commands, key, as_json=True):
     ),
 )
 def rule_anta_verify_storm_control_drops(commands):
+    """ANTA VerifyStormControlDrops: No interface storm-control drop counters.
+
+    https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyStormControlDrops
+    """
     INTERFACES = []  # interfaces to test; empty: all interfaces
     IGNORED_INTERFACES = []  # interfaces or interface types (e.g. 'Management') to ignore
 

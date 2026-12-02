@@ -50,13 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyRoutingProtocolModel: the configured routing protocol model. '
-         'https://anta.arista.com/stable/api/tests/routing.generic/'
-         '#anta.tests.routing.generic.VerifyRoutingProtocolModel',
+    name='rule_anta_verify_routing_protocol_model',
     platform=['arista_eos'],
     commands=dict(show_ip_route_summary='show ip route summary | json'),
 )
 def rule_anta_verify_routing_protocol_model(commands):
+    """ANTA VerifyRoutingProtocolModel: the configured routing protocol model.
+
+    https://anta.arista.com/stable/api/tests/routing.generic/#anta.tests.routing.generic.VerifyRoutingProtocolModel
+    """
     MODEL = 'multi-agent'  # 'multi-agent' or 'ribd'
 
     status = eos_output(commands, 'show_ip_route_summary').get('protoModelStatus', {})

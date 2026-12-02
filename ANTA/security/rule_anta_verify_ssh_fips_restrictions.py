@@ -50,14 +50,17 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifySSHFIPSRestrictions: FIPS restrictions are enabled in management SSH. '
-         'https://anta.arista.com/stable/api/tests/security/#anta.tests.security.VerifySSHFIPSRestrictions',
+    name='rule_anta_verify_ssh_fips_restrictions',
     platform=['arista_eos'],
     commands=dict(
         show_management_ssh='show management ssh',
     ),
 )
 def rule_anta_verify_ssh_fips_restrictions(commands):
+    """ANTA VerifySSHFIPSRestrictions: FIPS restrictions are enabled in management SSH.
+
+    https://anta.arista.com/stable/api/tests/security/#anta.tests.security.VerifySSHFIPSRestrictions
+    """
     ssh_output = eos_output(commands, 'show_management_ssh', as_json=False)
     fips_line = next((line for line in ssh_output.splitlines() if "FIPS status" in line), None)
     if fips_line is None:

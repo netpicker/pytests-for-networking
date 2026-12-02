@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyPtpModeStatus: the device is configured as a PTP Boundary Clock. '
-         'https://anta.arista.com/stable/api/tests/ptp/#anta.tests.ptp.VerifyPtpModeStatus',
+    name='rule_anta_verify_ptp_mode_status',
     platform=['arista_eos'],
     commands=dict(show_version='show version | json', show_ptp='show ptp | json'),
 )
 def rule_anta_verify_ptp_mode_status(commands):
+    """ANTA VerifyPtpModeStatus: the device is configured as a PTP Boundary Clock.
+
+    https://anta.arista.com/stable/api/tests/ptp/#anta.tests.ptp.VerifyPtpModeStatus
+    """
     model = eos_output(commands, 'show_version').get('modelName')
     if model in ('cEOSLab', 'vEOS-lab', 'cEOSCloudLab', 'vEOS'):
         pytest.skip(f'VerifyPtpModeStatus test is not supported on {model}')

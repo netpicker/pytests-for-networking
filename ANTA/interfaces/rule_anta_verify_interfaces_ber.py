@@ -50,8 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyInterfacesBER: Pre-FEC bit error rate (BER) and no uncorrected FEC codewords. '
-         'https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfacesBER',
+    name='rule_anta_verify_interfaces_ber',
     platform=['arista_eos'],
     commands=dict(
         show_interfaces_phy_detail='show interfaces phy detail | json',
@@ -60,6 +59,10 @@ def eos_output(commands, key, as_json=True):
     ),
 )
 def rule_anta_verify_interfaces_ber(commands):
+    """ANTA VerifyInterfacesBER: Pre-FEC bit error rate (BER) and no uncorrected FEC codewords.
+
+    https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfacesBER
+    """
     INTERFACES = []  # Ethernet interfaces to test; empty: all Ethernet interfaces with PHY details
     IGNORED_INTERFACES = []  # Ethernet interfaces to ignore
     MAX_BER_THRESHOLD = 1e-7  # maximum acceptable pre-FEC BER

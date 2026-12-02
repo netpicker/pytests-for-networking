@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyInterfaceErrors: Interface error counters are equal to zero. '
-         'https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfaceErrors',
+    name='rule_anta_verify_interface_errors',
     platform=['arista_eos'],
     commands=dict(show_interfaces_counters_errors='show interfaces counters errors | json'),
 )
 def rule_anta_verify_interface_errors(commands):
+    """ANTA VerifyInterfaceErrors: Interface error counters are equal to zero.
+
+    https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfaceErrors
+    """
     INTERFACES = []  # interfaces to test; empty: all interfaces
     IGNORED_INTERFACES = []  # interfaces or interface types (e.g. 'Management') to ignore
 

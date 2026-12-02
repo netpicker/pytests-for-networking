@@ -50,14 +50,17 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyAPIHttpStatus: EAPI HTTP server is disabled globally. '
-         'https://anta.arista.com/stable/api/tests/security/#anta.tests.security.VerifyAPIHttpStatus',
+    name='rule_anta_verify_api_http_status',
     platform=['arista_eos'],
     commands=dict(
         show_management_api_http_commands='show management api http-commands | json',
     ),
 )
 def rule_anta_verify_api_http_status(commands):
+    """ANTA VerifyAPIHttpStatus: EAPI HTTP server is disabled globally.
+
+    https://anta.arista.com/stable/api/tests/security/#anta.tests.security.VerifyAPIHttpStatus
+    """
     command_output = eos_output(commands, 'show_management_api_http_commands')
     if not (command_output.get("enabled") and not command_output.get("httpServer", {}).get("running")):
         raise AssertionError("eAPI HTTP server is enabled globally")

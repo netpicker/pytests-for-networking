@@ -50,8 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyHardwareCapacityUtilization: hardware table utilization is below the alert threshold. '
-         'https://anta.arista.com/stable/api/tests/hardware/#anta.tests.hardware.VerifyHardwareCapacityUtilization',
+    name='rule_anta_verify_hardware_capacity_utilization',
     platform=['arista_eos'],
     commands=dict(
         show_version='show version | json',
@@ -61,6 +60,10 @@ def eos_output(commands, key, as_json=True):
     ),
 )
 def rule_anta_verify_hardware_capacity_utilization(commands):
+    """ANTA VerifyHardwareCapacityUtilization: hardware table utilization is below the alert threshold.
+
+    https://anta.arista.com/stable/api/tests/hardware/#anta.tests.hardware.VerifyHardwareCapacityUtilization
+    """
     CAPACITY_UTILIZATION_THRESHOLD = 90  # percent, must match 'exceed 90' in the command above
     STRICT_MODE = False  # True: check all tables, False: only tables with a configured threshold alert
 

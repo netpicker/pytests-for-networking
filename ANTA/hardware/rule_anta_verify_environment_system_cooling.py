@@ -50,8 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @high(
-    name="ANTA VerifyEnvironmentSystemCooling: the device's system cooling status is OK. "
-         'https://anta.arista.com/stable/api/tests/hardware/#anta.tests.hardware.VerifyEnvironmentSystemCooling',
+    name='rule_anta_verify_environment_system_cooling',
     platform=['arista_eos'],
     commands=dict(
         show_version='show version | json',
@@ -59,6 +58,10 @@ def eos_output(commands, key, as_json=True):
     ),
 )
 def rule_anta_verify_environment_system_cooling(commands):
+    """ANTA VerifyEnvironmentSystemCooling: the device's system cooling status is OK.
+
+    https://anta.arista.com/stable/api/tests/hardware/#anta.tests.hardware.VerifyEnvironmentSystemCooling
+    """
     if (model := eos_output(commands, 'show_version').get('modelName')) in (
             'cEOSLab', 'vEOS-lab', 'cEOSCloudLab', 'vEOS'):
         pytest.skip(f'VerifyEnvironmentSystemCooling test is not supported on {model}')

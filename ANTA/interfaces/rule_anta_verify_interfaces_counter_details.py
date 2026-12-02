@@ -51,12 +51,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyInterfacesCounterDetails: Physical interface counters and link status changes. '
-         'https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfacesCounterDetails',
+    name='rule_anta_verify_interfaces_counter_details',
     platform=['arista_eos'],
     commands=dict(show_interfaces='show interfaces | json'),
 )
 def rule_anta_verify_interfaces_counter_details(commands):
+    """ANTA VerifyInterfacesCounterDetails: Physical interface counters and link status changes.
+
+    https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfacesCounterDetails
+    """
     INTERFACES = []  # Ethernet/Management interfaces to test; empty: all Ethernet/Management interfaces
     IGNORED_INTERFACES = []  # Ethernet/Management interfaces to ignore
     COUNTERS_THRESHOLD = 0  # maximum acceptable value for each counter

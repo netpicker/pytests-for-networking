@@ -50,8 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @low(
-    name='ANTA VerifyLANZ: LANZ (Latency Analyzer) is enabled. '
-         'https://anta.arista.com/stable/api/tests/lanz/#anta.tests.lanz.VerifyLANZ',
+    name='rule_anta_verify_lanz',
     platform=['arista_eos'],
     commands=dict(
         show_queue_monitor_length_status='show queue-monitor length status | json',
@@ -59,6 +58,10 @@ def eos_output(commands, key, as_json=True):
     ),
 )
 def rule_anta_verify_lanz(commands):
+    """ANTA VerifyLANZ: LANZ (Latency Analyzer) is enabled.
+
+    https://anta.arista.com/stable/api/tests/lanz/#anta.tests.lanz.VerifyLANZ
+    """
     if (model := eos_output(commands, 'show_version').get('modelName')) in (
             "cEOSLab", "vEOS-lab", "cEOSCloudLab", "vEOS"):
         pytest.skip(f'VerifyLANZ test is not supported on {model}')

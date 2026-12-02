@@ -50,8 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @high(
-    name='ANTA VerifyModuleStatus: operational status and power stability of all modules in a modular chassis. '
-         'https://anta.arista.com/stable/api/tests/hardware/#anta.tests.hardware.VerifyModuleStatus',
+    name='rule_anta_verify_module_status',
     platform=['arista_eos'],
     commands=dict(
         show_version='show version | json',
@@ -60,6 +59,10 @@ def eos_output(commands, key, as_json=True):
     ),
 )
 def rule_anta_verify_module_status(commands):
+    """ANTA VerifyModuleStatus: operational status and power stability of all modules in a modular chassis.
+
+    https://anta.arista.com/stable/api/tests/hardware/#anta.tests.hardware.VerifyModuleStatus
+    """
     MODULE_STATUSES = ['ok']  # accepted statuses for non-supervisor modules (linecards, switch cards, ...)
     SUPERVISOR_MODE = 'dual'  # 'single' or 'dual': must match the chassis
 

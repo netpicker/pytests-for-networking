@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @high(
-    name='ANTA VerifyMlagInterfaces: there are no inactive or active-partial MLAG ports. '
-         'https://anta.arista.com/stable/api/tests/mlag/#anta.tests.mlag.VerifyMlagInterfaces',
+    name='rule_anta_verify_mlag_interfaces',
     platform=['arista_eos'],
     commands=dict(show_mlag='show mlag | json'),
 )
 def rule_anta_verify_mlag_interfaces(commands):
+    """ANTA VerifyMlagInterfaces: there are no inactive or active-partial MLAG ports.
+
+    https://anta.arista.com/stable/api/tests/mlag/#anta.tests.mlag.VerifyMlagInterfaces
+    """
     mlag = eos_output(commands, 'show_mlag')
     if mlag.get('state') == 'disabled':
         pytest.skip('MLAG is disabled')

@@ -50,14 +50,17 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyReloadCause: Verifies the last reload cause of the device. '
-         'https://anta.arista.com/stable/api/tests/system/#anta.tests.system.VerifyReloadCause',
+    name='rule_anta_verify_reload_cause',
     platform=['arista_eos'],
     commands=dict(show_reload_cause='show reload cause | json'),
 )
 def rule_anta_verify_reload_cause(commands):
     # Possible causes: 'Reload requested by the user.', 'Reload requested after FPGA upgrade',
     # 'System reloaded due to Zero Touch Provisioning', 'Hitless reload requested by the user.'
+    """ANTA VerifyReloadCause: Verifies the last reload cause of the device.
+
+    https://anta.arista.com/stable/api/tests/system/#anta.tests.system.VerifyReloadCause
+    """
     ALLOWED_CAUSES = ['Reload requested by the user.', 'Reload requested after FPGA upgrade']
 
     output = eos_output(commands, 'show_reload_cause')

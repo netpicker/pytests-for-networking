@@ -50,14 +50,17 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyStunServer: The STUN server status is enabled and running. '
-         'https://anta.arista.com/stable/api/tests/stun/#anta.tests.stun.VerifyStunServer',
+    name='rule_anta_verify_stun_server',
     platform=['arista_eos'],
     commands=dict(
         show_stun_server_status='show stun server status | json',
     ),
 )
 def rule_anta_verify_stun_server(commands):
+    """ANTA VerifyStunServer: The STUN server status is enabled and running.
+
+    https://anta.arista.com/stable/api/tests/stun/#anta.tests.stun.VerifyStunServer
+    """
     command_output = eos_output(commands, 'show_stun_server_status')
     status_disabled = not command_output.get("enabled")
     not_running = command_output.get("pid") == 0

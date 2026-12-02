@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyPortChannels: No inactive ports in port channels. '
-         'https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyPortChannels',
+    name='rule_anta_verify_port_channels',
     platform=['arista_eos'],
     commands=dict(show_port_channel='show port-channel | json'),
 )
 def rule_anta_verify_port_channels(commands):
+    """ANTA VerifyPortChannels: No inactive ports in port channels.
+
+    https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyPortChannels
+    """
     INTERFACES = []  # port-channels to test; empty: all port-channels
     IGNORED_INTERFACES = []  # port-channels to ignore
 

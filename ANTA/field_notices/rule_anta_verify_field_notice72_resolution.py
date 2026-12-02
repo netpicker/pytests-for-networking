@@ -50,9 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyFieldNotice72Resolution: device is not exposed to Field Notice 72, or it is mitigated. '
-         'https://anta.arista.com/stable/api/tests/field_notices/'
-         '#anta.tests.field_notices.VerifyFieldNotice72Resolution',
+    name='rule_anta_verify_field_notice72_resolution',
     platform=['arista_eos'],
     commands=dict(
         show_version='show version | json',
@@ -60,6 +58,10 @@ def eos_output(commands, key, as_json=True):
     ),
 )
 def rule_anta_verify_field_notice72_resolution(commands):
+    """ANTA VerifyFieldNotice72Resolution: device is not exposed to Field Notice 72, or it is mitigated.
+
+    https://anta.arista.com/stable/api/tests/field_notices/#anta.tests.field_notices.VerifyFieldNotice72Resolution
+    """
     if (model := eos_output(commands, 'show_version').get('modelName')) in (
             'cEOSLab', 'vEOS-lab', 'cEOSCloudLab', 'vEOS'):
         pytest.skip(f'VerifyFieldNotice72Resolution test is not supported on {model}')

@@ -50,14 +50,17 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyMcsClientMounts: All MCS client mounts are in mountStateMountComplete. '
-         'https://anta.arista.com/stable/api/tests/cvx/#anta.tests.cvx.VerifyMcsClientMounts',
+    name='rule_anta_verify_mcs_client_mounts',
     platform=['arista_eos'],
     commands=dict(
         show_management_cvx_mounts='show management cvx mounts | json',
     ),
 )
 def rule_anta_verify_mcs_client_mounts(commands):
+    """ANTA VerifyMcsClientMounts: All MCS client mounts are in mountStateMountComplete.
+
+    https://anta.arista.com/stable/api/tests/cvx/#anta.tests.cvx.VerifyMcsClientMounts
+    """
     command_output = eos_output(commands, 'show_management_cvx_mounts')
     failures = []
     mount_states = command_output.get("mountStates", [])

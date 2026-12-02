@@ -50,8 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @high(
-    name='ANTA VerifyPCIeErrors: PCIe device error counters are below their thresholds. '
-         'https://anta.arista.com/stable/api/tests/hardware/#anta.tests.hardware.VerifyPCIeErrors',
+    name='rule_anta_verify_pcie_errors',
     platform=['arista_eos'],
     commands=dict(
         show_version='show version | json',
@@ -60,6 +59,10 @@ def eos_output(commands, key, as_json=True):
 )
 def rule_anta_verify_pcie_errors(commands):
     # Maximum allowed PCIe error counts
+    """ANTA VerifyPCIeErrors: PCIe device error counters are below their thresholds.
+
+    https://anta.arista.com/stable/api/tests/hardware/#anta.tests.hardware.VerifyPCIeErrors
+    """
     THRESHOLDS = {'correctable_errors': 0, 'non_fatal_errors': 0, 'fatal_errors': 0}
 
     if (model := eos_output(commands, 'show_version').get('modelName')) in (

@@ -50,8 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @high(
-    name='ANTA VerifyTemperature: device temperature is within acceptable limits. '
-         'https://anta.arista.com/stable/api/tests/hardware/#anta.tests.hardware.VerifyTemperature',
+    name='rule_anta_verify_temperature',
     platform=['arista_eos'],
     commands=dict(
         show_version='show version | json',
@@ -59,6 +58,10 @@ def eos_output(commands, key, as_json=True):
     ),
 )
 def rule_anta_verify_temperature(commands):
+    """ANTA VerifyTemperature: device temperature is within acceptable limits.
+
+    https://anta.arista.com/stable/api/tests/hardware/#anta.tests.hardware.VerifyTemperature
+    """
     CHECK_TEMP_SENSORS = False  # also verify hardware status and temperature of each sensor
     FAILURE_MARGIN = 5  # °C below the overheat threshold at which a sensor fails
 

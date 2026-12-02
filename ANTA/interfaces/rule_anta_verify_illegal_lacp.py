@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyIllegalLACP: No illegal LACP packets received in port channels. '
-         'https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyIllegalLACP',
+    name='rule_anta_verify_illegal_lacp',
     platform=['arista_eos'],
     commands=dict(show_lacp_counters_all_ports='show lacp counters all-ports | json'),
 )
 def rule_anta_verify_illegal_lacp(commands):
+    """ANTA VerifyIllegalLACP: No illegal LACP packets received in port channels.
+
+    https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyIllegalLACP
+    """
     INTERFACES = []  # port-channels to test; empty: all port-channels
     IGNORED_INTERFACES = []  # port-channels to ignore
 

@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @low(
-    name='ANTA VerifyZeroTouch: Verifies ZeroTouch is disabled. '
-         'https://anta.arista.com/stable/api/tests/configuration/#anta.tests.configuration.VerifyZeroTouch',
+    name='rule_anta_verify_zero_touch',
     platform=['arista_eos'],
     commands=dict(show_zerotouch='show zerotouch | json'),
 )
 def rule_anta_verify_zero_touch(commands):
+    """ANTA VerifyZeroTouch: Verifies ZeroTouch is disabled.
+
+    https://anta.arista.com/stable/api/tests/configuration/#anta.tests.configuration.VerifyZeroTouch
+    """
     mode = eos_output(commands, 'show_zerotouch').get('mode')
     if mode is None:
         raise RuntimeError("ANTA error: 'show zerotouch | json' has no ZTP mode")

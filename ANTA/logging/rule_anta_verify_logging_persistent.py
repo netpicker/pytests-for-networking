@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @low(
-    name='ANTA VerifyLoggingPersistent: Verifies if logging persistent is enabled and logs are saved in flash. '
-         'https://anta.arista.com/stable/api/tests/logging/#anta.tests.logging.VerifyLoggingPersistent',
+    name='rule_anta_verify_logging_persistent',
     platform=['arista_eos'],
     commands=dict(show_logging='show logging', dir_persist_messages='dir flash:/persist/messages'),
 )
 def rule_anta_verify_logging_persistent(commands):
+    """ANTA VerifyLoggingPersistent: Verifies if logging persistent is enabled and logs are saved in flash.
+
+    https://anta.arista.com/stable/api/tests/logging/#anta.tests.logging.VerifyLoggingPersistent
+    """
     log_states = eos_output(commands, 'show_logging', as_json=False).partition('\n\nExternal configuration:')[0]
     if 'Persistent logging: disabled' in log_states:
         raise AssertionError('Persistent logging is disabled')

@@ -50,12 +50,16 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyEOSExtensions: Verifies that all EOS extensions installed on the device are enabled for boot '
-         'persistence. https://anta.arista.com/stable/api/tests/software/#anta.tests.software.VerifyEOSExtensions',
+    name='rule_anta_verify_eos_extensions',
     platform=['arista_eos'],
     commands=dict(show_extensions='show extensions | json', show_boot_extensions='show boot-extensions | json'),
 )
 def rule_anta_verify_eos_extensions(commands):
+    """ANTA VerifyEOSExtensions: Verifies that all EOS extensions installed on the device are enabled for boot
+    persistence.
+
+    https://anta.arista.com/stable/api/tests/software/#anta.tests.software.VerifyEOSExtensions
+    """
     extensions = eos_output(commands, 'show_extensions').get('extensions', {})
     installed_extensions = sorted(name for name, data in extensions.items() if data.get('status') == 'installed')
     boot_extensions = sorted(

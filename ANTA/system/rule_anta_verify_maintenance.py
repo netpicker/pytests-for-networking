@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyMaintenance: Verifies that the device is not currently under or entering maintenance. '
-         'https://anta.arista.com/stable/api/tests/system/#anta.tests.system.VerifyMaintenance',
+    name='rule_anta_verify_maintenance',
     platform=['arista_eos'],
     commands=dict(show_maintenance='show maintenance | json'),
 )
 def rule_anta_verify_maintenance(commands):
+    """ANTA VerifyMaintenance: Verifies that the device is not currently under or entering maintenance.
+
+    https://anta.arista.com/stable/api/tests/system/#anta.tests.system.VerifyMaintenance
+    """
     units = eos_output(commands, 'show_maintenance').get('units')
     if not units:
         return

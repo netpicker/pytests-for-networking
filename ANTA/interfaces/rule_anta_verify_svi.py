@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifySVI: All SVIs are up. '
-         'https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifySVI',
+    name='rule_anta_verify_svi',
     platform=['arista_eos'],
     commands=dict(show_ip_interface_brief='show ip interface brief | json'),
 )
 def rule_anta_verify_svi(commands):
+    """ANTA VerifySVI: All SVIs are up.
+
+    https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifySVI
+    """
     interfaces = eos_output(commands, 'show_ip_interface_brief').get('interfaces', {})
 
     failures = []

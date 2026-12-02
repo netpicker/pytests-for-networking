@@ -50,8 +50,7 @@ def eos_output(commands, key, as_json=True):
 
 
 @high(
-    name='ANTA VerifyTransceiversTemperature: all transceivers operate at an acceptable temperature. '
-         'https://anta.arista.com/stable/api/tests/hardware/#anta.tests.hardware.VerifyTransceiversTemperature',
+    name='rule_anta_verify_transceivers_temperature',
     platform=['arista_eos'],
     commands=dict(
         show_version='show version | json',
@@ -59,6 +58,10 @@ def eos_output(commands, key, as_json=True):
     ),
 )
 def rule_anta_verify_transceivers_temperature(commands):
+    """ANTA VerifyTransceiversTemperature: all transceivers operate at an acceptable temperature.
+
+    https://anta.arista.com/stable/api/tests/hardware/#anta.tests.hardware.VerifyTransceiversTemperature
+    """
     if (model := eos_output(commands, 'show_version').get('modelName')) in (
             'cEOSLab', 'vEOS-lab', 'cEOSCloudLab', 'vEOS'):
         pytest.skip(f'VerifyTransceiversTemperature test is not supported on {model}')

@@ -50,12 +50,15 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyInterfaceErrDisabled: No interfaces are in the errdisabled state. '
-         'https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfaceErrDisabled',
+    name='rule_anta_verify_interface_err_disabled',
     platform=['arista_eos'],
     commands=dict(show_interfaces_status_errdisabled='show interfaces status errdisabled | json'),
 )
 def rule_anta_verify_interface_err_disabled(commands):
+    """ANTA VerifyInterfaceErrDisabled: No interfaces are in the errdisabled state.
+
+    https://anta.arista.com/stable/api/tests/interfaces/#anta.tests.interfaces.VerifyInterfaceErrDisabled
+    """
     INTERFACES = []  # interfaces to test; empty: all interfaces
     IGNORED_INTERFACES = []  # interfaces or interface types (e.g. 'Management') to ignore
 

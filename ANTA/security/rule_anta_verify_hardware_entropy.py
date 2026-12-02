@@ -50,14 +50,17 @@ def eos_output(commands, key, as_json=True):
 
 
 @medium(
-    name='ANTA VerifyHardwareEntropy: Hardware entropy generation is enabled on the device. '
-         'https://anta.arista.com/stable/api/tests/security/#anta.tests.security.VerifyHardwareEntropy',
+    name='rule_anta_verify_hardware_entropy',
     platform=['arista_eos'],
     commands=dict(
         show_management_security='show management security | json',
     ),
 )
 def rule_anta_verify_hardware_entropy(commands):
+    """ANTA VerifyHardwareEntropy: Hardware entropy generation is enabled on the device.
+
+    https://anta.arista.com/stable/api/tests/security/#anta.tests.security.VerifyHardwareEntropy
+    """
     command_output = eos_output(commands, 'show_management_security')
 
     # Check if hardware entropy generation is enabled.
