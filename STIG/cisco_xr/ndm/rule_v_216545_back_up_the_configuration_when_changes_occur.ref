@@ -1,0 +1,17 @@
+.rule_v_216545_back_up_the_configuration_when_changes_occur:
+
+    STIG:         Cisco IOS XR Router NDM STIG V3R6 (01 Apr 2026)
+                  V-216545 / CISC-ND-001410 / CAT II
+                  The Cisco router must be configured to back up the configuration when changes occur.
+
+    Check:        Review the Cisco router configuration to verify that it is compliant with this requirement. The example configuration below will send the configuration to an SCP server when a configuration change occurs.
+
+                  configuration commit auto-save filename scp://user1@server1://test-folder/test_123
+
+                  If the Cisco router is not configured to conduct backups of the configuration when changes occur, this is a finding.
+
+    Remediation:  Configure the Cisco router to send the configuration to an SCP server when a configuration change occurs as shown in the example below.
+
+                  RP/0/0/CPU0:R3(config)#configuration commit auto-save filename scp://user1@server1://test-folder/test_123
+
+.

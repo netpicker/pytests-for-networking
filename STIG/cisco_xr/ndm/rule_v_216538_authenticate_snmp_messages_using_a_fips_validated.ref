@@ -1,0 +1,25 @@
+.rule_v_216538_authenticate_snmp_messages_using_a_fips_validated:
+
+    STIG:         Cisco IOS XR Router NDM STIG V3R6 (01 Apr 2026)
+                  V-216538 / CISC-ND-001130 / CAT II
+                  The Cisco router must be configured to authenticate SNMP messages using a FIPS-validated Keyed-Hash Message Authentication Code (HMAC).
+
+    Check:        Review the Cisco router configuration to verify that it is compliant with this requirement as shown in the example below.
+
+                  snmp-server host x.x.x.x traps version 3 auth V3USER
+                  snmp-server user V3USER V3GROUP v3 auth sha
+                  snmp-server view V3READ iso included
+                  snmp-server view V3WRITE iso included
+                  snmp-server group V3GROUP v3 auth read V3READ write V3WRITE
+
+                  If the Cisco router is not configured to authenticate SNMP messages using a FIPS-validated HMAC, this is a finding.
+
+    Remediation:  Configure the Cisco router to authenticate SNMP messages as shown in the example below.
+
+                  RP/0/0/CPU0:R3(config)#snmp-server group V3GROUP v3 auth read V3READ write V3WRITE
+                  RP/0/0/CPU0:R3(config)#snmp-server user V3USER V3GROUP v3 auth sha xxxxxx
+                  RP/0/0/CPU0:R3(config)#snmp-server view V3READ iso included
+                  RP/0/0/CPU0:R3(config)#snmp-server view V3WRITE iso included
+                  RP/0/0/CPU0:R3(config)#snmp-server host x.x.x.x version 3 auth V3USER
+
+.

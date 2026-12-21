@@ -1,0 +1,19 @@
+.rule_v_216522_limit_the_number_of_concurrent_management_sessions:
+
+    STIG:         Cisco IOS XR Router NDM STIG V3R6 (01 Apr 2026)
+                  V-216522 / CISC-ND-000010 / CAT II
+                  The Cisco router must be configured to limit the number of concurrent management sessions to an organization-defined number.
+
+    Check:        Note: This requirement is not applicable to file transfer actions such as FTP, SCP and SFTP.
+
+                  Review the router configuration to determine if concurrent management sessions are limited as show in the example below:
+
+                  ssh server session-limit 2
+
+                  If the router is not configured to limit the number of concurrent management sessions, this is a finding.
+
+    Remediation:  Configure the router to limit the number of concurrent management sessions to an organization-defined number as shown in the example below.
+
+                  RP/0/0/CPU0:R3(config)#ssh server session-limit 2
+
+.

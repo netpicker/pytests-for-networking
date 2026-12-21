@@ -1,0 +1,21 @@
+.rule_v_216534_generate_an_alert_for_all_audit_failure_events:
+
+    STIG:         Cisco IOS XR Router NDM STIG V3R6 (01 Apr 2026)
+                  V-216534 / CISC-ND-001000 / CAT II
+                  The Cisco router must be configured to generate an alert for all audit failure events.
+
+    Check:        Review the Cisco router configuration to verify that it is compliant with this requirement as shown in the example below.
+
+                  logging 10.1.12.7 vrf default severity critical
+
+                  Note: The parameter "critical" can be replaced with a lesser severity level (i.e., error, warning, notice, informational).
+
+                  If the Cisco router is not configured to generate an alert for all audit failure events, this is a finding.
+
+    Remediation:  Configure the Cisco router to send critical to emergency log messages to the syslog server as shown in the example below.
+
+                  RP/0/0/CPU0:R3(config)#logging 10.1.12.7 severity critical
+
+                  Note: The parameter "critical" can replaced with a lesser severity level (i.e., error, warning, notice, informational).
+
+.

@@ -1,0 +1,20 @@
+.rule_v_216528_produce_audit_records_containing_information:
+
+    STIG:         Cisco IOS XR Router NDM STIG V3R6 (01 Apr 2026)
+                  V-216528 / CISC-ND-000290 / CAT II
+                  The Cisco router must produce audit records containing information to establish where the events occurred.
+
+    Check:        Review the deny statements in all interface ACLs to determine if the log-input parameter has been configured as shown in the example below.
+                  Note: log-input can only apply to interface bound ACLs.
+
+                  ipv4 access-list BLOCK_INBOUND
+                   10 deny icmp any any log-input
+
+                  If the router is not configured with the log-input parameter after any deny statements to note where packets have been dropped via an ACL, this is a finding.
+
+    Remediation:  Configure the log-input parameter after any deny statements to provide the location as to where packets have been dropped via an ACL.
+
+                  RP/0/0/CPU0:R3(config)#ipv4 access-list BLOCK_INBOUND
+                  RP/0/0/CPU0:R3(config-ipv4-acl)#deny icmp any any  log-input
+
+.

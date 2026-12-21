@@ -1,0 +1,18 @@
+.rule_v_216536_record_time_stamps_for_audit_records_that_meet:
+
+    STIG:         Cisco IOS XR Router NDM STIG V3R6 (01 Apr 2026)
+                  V-216536 / CISC-ND-001040 / CAT II
+                  The Cisco router must record time stamps for audit records that meet a granularity of one second for a minimum degree of precision.
+
+    Check:        Review the Cisco router configuration to verify that it is compliant with this requirement as shown in the example below.
+
+                  hostname R3
+                  service timestamps log datetime localtime
+
+                  If the router is not configured to record time stamps that meet a granularity of one second, this is a finding.
+
+    Remediation:  Configure the Cisco router to record time stamps that meet a granularity of one second as shown in the example below.
+
+                  RP/0/0/CPU0:R3(config)#service timestamps log datetime localtime
+
+.

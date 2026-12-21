@@ -1,0 +1,27 @@
+.rule_v_216529_be_configured_to_prohibit_the_use_of_all:
+
+    STIG:         Cisco IOS XR Router NDM STIG V3R6 (01 Apr 2026)
+                  V-216529 / CISC-ND-000470 / CAT I
+                  The Cisco router must be configured to be configured to prohibit the use of all unnecessary and nonsecure functions and services.
+
+    Check:        Verify that the router does not have any unnecessary or nonsecure ports, protocols, and services enabled. For example, the following commands should not be in the configuration:
+
+                  service ipv4 tcp-small-servers max-servers 10
+                  service ipv4 udp-small-servers max-servers 10
+                  http client vrf xxxxx
+                  telnet vrf default ipv4 server max-servers 1
+                  service call-home
+
+                  Note: Certain legacy devices may require 'service call-home' be enabled to support Smart Licensing as they do not support the newer smart transport configuration. Those devices do not incur a finding for having call-home enabled for Smart Licensing.
+
+                  If any unnecessary or nonsecure ports, protocols, or services are enabled, this is a finding.
+
+    Remediation:  Disable the following services if enabled as shown in the example below.
+
+                  RP/0/0/CPU0:R3(config)#no service ipv4 tcp-small-servers
+                  RP/0/0/CPU0:R3(config)#no service ipv4 udp-small-servers
+                  RP/0/0/CPU0:R3(config)#no http client vrf xxxxx
+                  RP/0/0/CPU0:R3(config)#no telnet ipv4 server
+                  RP/0/0/CPU0:R3(config)#no service call-home
+
+.

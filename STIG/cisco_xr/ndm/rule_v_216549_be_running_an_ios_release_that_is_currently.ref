@@ -1,0 +1,17 @@
+.rule_v_216549_be_running_an_ios_release_that_is_currently:
+
+    STIG:         Cisco IOS XR Router NDM STIG V3R6 (01 Apr 2026)
+                  V-216549 / CISC-ND-001470 / CAT I
+                  The Cisco router must be running an IOS release that is currently supported by Cisco Systems.
+
+    Check:        Verify that the router is in compliance with this requirement by having the router administrator enter the following command: show version
+
+                  Verify that the release is still supported by Cisco. All releases supported by Cisco can be found on the following URL:
+
+                  www.cisco.com/c/en/us/support/ios-nx-os-software
+
+                  If the router is not running a supported release, this is a finding.
+
+    Remediation:  Upgrade the router to a supported release.
+
+.

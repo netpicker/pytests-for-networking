@@ -1,0 +1,19 @@
+.rule_v_216541_use_fips_validated_keyed_hash_message:
+
+    STIG:         Cisco IOS XR Router NDM STIG V3R6 (01 Apr 2026)
+                  V-216541 / CISC-ND-001200 / CAT I
+                  The Cisco router must be configured to use FIPS-validated Keyed-Hash Message Authentication Code (HMAC) to protect the integrity of remote maintenance sessions.
+
+    Check:        Review the router configuration to verify that SSH version 2 is configured as shown in the example below.
+
+                  ssh server v2
+
+                  Note: IOS XR supports SSHv1 and SSHv2. SSHv1 uses Rivest, Shamir, and Adelman (RSA) keys while SSHv2 uses Digital Signature Algorithm (DSA) keys which is FIPS 186-4.
+
+                  If the Cisco router is not configured to use FIPS-validated HMAC to protect the integrity of remote maintenance sessions, this is a finding.
+
+    Remediation:  Configure the router to use SSH version 2 as shown in the example below.
+
+                  RP/0/0/CPU0:R3(config)#ssh server v2
+
+.

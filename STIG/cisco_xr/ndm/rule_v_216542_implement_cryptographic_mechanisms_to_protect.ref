@@ -1,0 +1,19 @@
+.rule_v_216542_implement_cryptographic_mechanisms_to_protect:
+
+    STIG:         Cisco IOS XR Router NDM STIG V3R6 (01 Apr 2026)
+                  V-216542 / CISC-ND-001210 / CAT I
+                  The Cisco router must be configured to implement cryptographic mechanisms to protect the confidentiality of remote maintenance sessions.
+
+    Check:        Review the router configuration to verify that SSH version 2 is configured as shown in the example below.
+
+                  ssh server v2
+
+                  Note: IOS XR supports SSHv1 and SSHv2. The AES encryption algorithm is supported on the SSHv2 server and client, but not on the SSHv1 server and client. Any requests for an AES cipher sent by an SSHv2 client to an SSHv1 server are ignored, with the server using 3DES instead. The cipher preference for the SSH server follows the order AES128, AES192, AES256, and, finally, 3DES. The server rejects any requests by the client for an unsupported cipher, and the SSH session does not proceed.
+
+                  If the router is configured to implement SSH version 1, this is a finding.
+
+    Remediation:  Configure the router to use SSH version 2 as shown in the example below.
+
+                  RP/0/0/CPU0:R3(config)#ssh server v2
+
+.

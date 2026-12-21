@@ -1,0 +1,19 @@
+.rule_v_216547_send_log_data_to_at_least_two_syslog_servers:
+
+    STIG:         Cisco IOS XR Router NDM STIG V3R6 (01 Apr 2026)
+                  V-216547 / CISC-ND-001450 / CAT I
+                  The Cisco router must be configured to send log data to at least two syslog servers for the purpose of forwarding alerts to the administrators and the information system security officer (ISSO).
+
+    Check:        Verify that the router is configured to send logs to at least two syslog servers. The configuration should look similar to the example below:
+
+                  logging 10.1.3.22 vrf default severity info
+                  logging 10.1.3.23 vrf default severity info
+
+                  If the router is not configured to send log data to the syslog server, this is a finding.
+
+    Remediation:  Configure the router to send log messages to the syslog servers as shown in the example below.
+
+                  RP/0/0/CPU0:R3(config)#logging 10.1.3.22 severity info
+                  RP/0/0/CPU0:R3(config)#logging 10.1.3.23 severity info
+
+.

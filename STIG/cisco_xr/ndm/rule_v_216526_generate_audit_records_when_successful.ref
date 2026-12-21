@@ -1,0 +1,19 @@
+.rule_v_216526_generate_audit_records_when_successful:
+
+    STIG:         Cisco IOS XR Router NDM STIG V3R6 (01 Apr 2026)
+                  V-216526 / CISC-ND-000250 / CAT II
+                  The Cisco router must be configured to generate audit records when successful/unsuccessful attempts to logon with access privileges occur.
+
+    Check:        Review the Cisco router configuration to verify that it is compliant with this requirement. The configuration example below will log all logon attempts.
+
+                  logging buffered informational
+                  logging 10.1.22.2 vrf default severity info
+
+                  If the Cisco router is not configured to generate audit records when successful/unsuccessful attempts to logon, this is a finding.
+
+    Remediation:  Configure the Cisco router to log all logon attempts as shown in the example below.
+
+                  RP/0/0/CPU0:R3(config)#logging buffered informational
+                  RP/0/0/CPU0:R3(config)#logging 10.1.22.2 severity info
+
+.

@@ -1,0 +1,550 @@
+defaults:
+  devices:
+    - platform: cisco_xr
+
+tests:
+  rule_v_216544_use_at_least_two_authentication_servers:
+    # login list starts with group TACACS_SERVERS (2 servers)
+    - outcome: OK
+      configuration: |
+        Mon Dec 21 10:05:00.000 UTC
+        Building configuration...
+        !! IOS XR Configuration 7.9.2
+        !! Last configuration change at Mon Dec 21 10:00:00 2026 by LAST_RESORT
+        !
+        hostname R3-STIG
+        banner login ^C
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+        -At any time, the USG may inspect and seize data stored on this IS.
+        ^C
+        service timestamps log datetime localtime msec show-timezone
+        service timestamps debug datetime localtime msec show-timezone
+        logging archive
+         device harddisk
+         severity notifications
+         file-size 10
+         archive-size 100
+        !
+        logging buffered 8888888
+        logging buffered informational
+        logging 10.1.48.10 vrf MGMT severity info
+        logging 10.1.48.11 vrf MGMT severity info
+        logging source-interface MgmtEth0/RP0/CPU0/0 vrf MGMT
+        username LAST_RESORT
+         group netadmin
+         secret 10 $6$EXAMPLE$LastResortHashOnly
+        !
+        aaa group server tacacs+ TACACS_SERVERS
+         vrf MGMT
+         server-private 10.1.48.20 port 49
+          key 7 0835495D1D
+         !
+         server-private 10.1.48.21 port 49
+          key 7 0835495D1D
+         !
+        !
+        aaa authorization exec default group TACACS_SERVERS local
+        aaa accounting exec default start-stop group TACACS_SERVERS
+        aaa accounting commands default start-stop group TACACS_SERVERS
+        aaa authentication login LOGIN_AUTHENTICATION group TACACS_SERVERS local
+        line console
+         exec-timeout 5 0
+         login authentication LOGIN_AUTHENTICATION
+        !
+        line default
+         access-class ingress MANAGEMENT_NET
+         exec-timeout 5 0
+         login authentication LOGIN_AUTHENTICATION
+         transport input ssh
+        !
+        vty-pool default 0 4
+        snmp-server user V3USER V3GROUP v3 auth sha encrypted 110B1607150B priv aes 256 encrypted 0835495D1D0A
+        snmp-server view V3READ iso included
+        snmp-server group V3GROUP v3 priv read V3READ
+        snmp-server host 10.1.48.30 traps version 3 priv V3USER
+        ntp
+         authentication-key 1 hmac-sha2 encrypted 0835495D1D
+         authenticate
+         trusted-key 1
+         server vrf MGMT 10.1.12.10 key 1
+         server vrf MGMT 10.1.22.13 key 1
+        !
+        ipv4 access-list MANAGEMENT_NET
+         10 remark management hosts only
+         20 permit ipv4 10.1.48.0 0.0.0.255 any
+         30 deny ipv4 any any log-input
+        !
+        ipv4 access-list BLOCK_INBOUND
+         10 deny icmp any any log-input
+         20 deny tcp any any eq telnet log-input
+         30 permit ipv4 any any
+        !
+        vrf MGMT
+         address-family ipv4 unicast
+         !
+        !
+        interface MgmtEth0/RP0/CPU0/0
+         vrf MGMT
+         ipv4 address 10.1.48.5 255.255.255.0
+        !
+        interface GigabitEthernet0/0/0/0
+         description UPLINK
+         ipv4 address 10.2.33.4 255.255.255.252
+         ipv4 access-group BLOCK_INBOUND ingress
+        !
+        interface GigabitEthernet0/0/0/1
+         shutdown
+        !
+        router static
+         vrf MGMT
+          address-family ipv4 unicast
+           0.0.0.0/0 10.1.48.1
+          !
+         !
+        !
+        ssh server v2
+        ssh server vrf MGMT
+        ssh server session-limit 2
+        ssh server algorithms cipher aes256-ctr aes192-ctr aes128-ctr
+        end
+    # default list with group radius and two radius-server hosts
+    - outcome: OK
+      configuration: |
+        Mon Dec 21 10:05:00.000 UTC
+        Building configuration...
+        !! IOS XR Configuration 7.9.2
+        !! Last configuration change at Mon Dec 21 10:00:00 2026 by LAST_RESORT
+        !
+        hostname R3-STIG
+        banner login ^C
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+        -At any time, the USG may inspect and seize data stored on this IS.
+        ^C
+        service timestamps log datetime localtime msec show-timezone
+        service timestamps debug datetime localtime msec show-timezone
+        logging archive
+         device harddisk
+         severity notifications
+         file-size 10
+         archive-size 100
+        !
+        logging buffered 8888888
+        logging buffered informational
+        logging 10.1.48.10 vrf MGMT severity info
+        logging 10.1.48.11 vrf MGMT severity info
+        logging source-interface MgmtEth0/RP0/CPU0/0 vrf MGMT
+        username LAST_RESORT
+         group netadmin
+         secret 10 $6$EXAMPLE$LastResortHashOnly
+        !
+        aaa group server tacacs+ TACACS_SERVERS
+         vrf MGMT
+         server-private 10.1.48.20 port 49
+          key 7 0835495D1D
+         !
+         server-private 10.1.48.21 port 49
+          key 7 0835495D1D
+         !
+        !
+        aaa authorization exec default group TACACS_SERVERS local
+        aaa accounting exec default start-stop group TACACS_SERVERS
+        aaa accounting commands default start-stop group TACACS_SERVERS
+        aaa authentication login default group radius local
+        radius-server host 10.1.3.16 auth-port 1645 acct-port 1646
+         key 7 0835495D1D
+        !
+        radius-server host 10.1.3.17 auth-port 1645 acct-port 1646
+         key 7 0835495D1D
+        !
+        line console
+         exec-timeout 5 0
+        !
+        line default
+         access-class ingress MANAGEMENT_NET
+         exec-timeout 5 0
+         transport input ssh
+        !
+        vty-pool default 0 4
+        snmp-server user V3USER V3GROUP v3 auth sha encrypted 110B1607150B priv aes 256 encrypted 0835495D1D0A
+        snmp-server view V3READ iso included
+        snmp-server group V3GROUP v3 priv read V3READ
+        snmp-server host 10.1.48.30 traps version 3 priv V3USER
+        ntp
+         authentication-key 1 hmac-sha2 encrypted 0835495D1D
+         authenticate
+         trusted-key 1
+         server vrf MGMT 10.1.12.10 key 1
+         server vrf MGMT 10.1.22.13 key 1
+        !
+        ipv4 access-list MANAGEMENT_NET
+         10 remark management hosts only
+         20 permit ipv4 10.1.48.0 0.0.0.255 any
+         30 deny ipv4 any any log-input
+        !
+        ipv4 access-list BLOCK_INBOUND
+         10 deny icmp any any log-input
+         20 deny tcp any any eq telnet log-input
+         30 permit ipv4 any any
+        !
+        vrf MGMT
+         address-family ipv4 unicast
+         !
+        !
+        interface MgmtEth0/RP0/CPU0/0
+         vrf MGMT
+         ipv4 address 10.1.48.5 255.255.255.0
+        !
+        interface GigabitEthernet0/0/0/0
+         description UPLINK
+         ipv4 address 10.2.33.4 255.255.255.252
+         ipv4 access-group BLOCK_INBOUND ingress
+        !
+        interface GigabitEthernet0/0/0/1
+         shutdown
+        !
+        router static
+         vrf MGMT
+          address-family ipv4 unicast
+           0.0.0.0/0 10.1.48.1
+          !
+         !
+        !
+        ssh server v2
+        ssh server vrf MGMT
+        ssh server session-limit 2
+        ssh server algorithms cipher aes256-ctr aes192-ctr aes128-ctr
+        end
+    # server group with one server
+    - outcome: TESTS_FAILED
+      configuration: |
+        Mon Dec 21 10:05:00.000 UTC
+        Building configuration...
+        !! IOS XR Configuration 7.9.2
+        !! Last configuration change at Mon Dec 21 10:00:00 2026 by LAST_RESORT
+        !
+        hostname R3-STIG
+        banner login ^C
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+        -At any time, the USG may inspect and seize data stored on this IS.
+        ^C
+        service timestamps log datetime localtime msec show-timezone
+        service timestamps debug datetime localtime msec show-timezone
+        logging archive
+         device harddisk
+         severity notifications
+         file-size 10
+         archive-size 100
+        !
+        logging buffered 8888888
+        logging buffered informational
+        logging 10.1.48.10 vrf MGMT severity info
+        logging 10.1.48.11 vrf MGMT severity info
+        logging source-interface MgmtEth0/RP0/CPU0/0 vrf MGMT
+        username LAST_RESORT
+         group netadmin
+         secret 10 $6$EXAMPLE$LastResortHashOnly
+        !
+        aaa group server tacacs+ TACACS_SERVERS
+         vrf MGMT
+         server-private 10.1.48.20 port 49
+          key 7 0835495D1D
+         !
+        !
+        aaa authorization exec default group TACACS_SERVERS local
+        aaa accounting exec default start-stop group TACACS_SERVERS
+        aaa accounting commands default start-stop group TACACS_SERVERS
+        aaa authentication login LOGIN_AUTHENTICATION group TACACS_SERVERS local
+        line console
+         exec-timeout 5 0
+         login authentication LOGIN_AUTHENTICATION
+        !
+        line default
+         access-class ingress MANAGEMENT_NET
+         exec-timeout 5 0
+         login authentication LOGIN_AUTHENTICATION
+         transport input ssh
+        !
+        vty-pool default 0 4
+        snmp-server user V3USER V3GROUP v3 auth sha encrypted 110B1607150B priv aes 256 encrypted 0835495D1D0A
+        snmp-server view V3READ iso included
+        snmp-server group V3GROUP v3 priv read V3READ
+        snmp-server host 10.1.48.30 traps version 3 priv V3USER
+        ntp
+         authentication-key 1 hmac-sha2 encrypted 0835495D1D
+         authenticate
+         trusted-key 1
+         server vrf MGMT 10.1.12.10 key 1
+         server vrf MGMT 10.1.22.13 key 1
+        !
+        ipv4 access-list MANAGEMENT_NET
+         10 remark management hosts only
+         20 permit ipv4 10.1.48.0 0.0.0.255 any
+         30 deny ipv4 any any log-input
+        !
+        ipv4 access-list BLOCK_INBOUND
+         10 deny icmp any any log-input
+         20 deny tcp any any eq telnet log-input
+         30 permit ipv4 any any
+        !
+        vrf MGMT
+         address-family ipv4 unicast
+         !
+        !
+        interface MgmtEth0/RP0/CPU0/0
+         vrf MGMT
+         ipv4 address 10.1.48.5 255.255.255.0
+        !
+        interface GigabitEthernet0/0/0/0
+         description UPLINK
+         ipv4 address 10.2.33.4 255.255.255.252
+         ipv4 access-group BLOCK_INBOUND ingress
+        !
+        interface GigabitEthernet0/0/0/1
+         shutdown
+        !
+        router static
+         vrf MGMT
+          address-family ipv4 unicast
+           0.0.0.0/0 10.1.48.1
+          !
+         !
+        !
+        ssh server v2
+        ssh server vrf MGMT
+        ssh server session-limit 2
+        ssh server algorithms cipher aes256-ctr aes192-ctr aes128-ctr
+        end
+    # login list starts with local
+    - outcome: TESTS_FAILED
+      configuration: |
+        Mon Dec 21 10:05:00.000 UTC
+        Building configuration...
+        !! IOS XR Configuration 7.9.2
+        !! Last configuration change at Mon Dec 21 10:00:00 2026 by LAST_RESORT
+        !
+        hostname R3-STIG
+        banner login ^C
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+        -At any time, the USG may inspect and seize data stored on this IS.
+        ^C
+        service timestamps log datetime localtime msec show-timezone
+        service timestamps debug datetime localtime msec show-timezone
+        logging archive
+         device harddisk
+         severity notifications
+         file-size 10
+         archive-size 100
+        !
+        logging buffered 8888888
+        logging buffered informational
+        logging 10.1.48.10 vrf MGMT severity info
+        logging 10.1.48.11 vrf MGMT severity info
+        logging source-interface MgmtEth0/RP0/CPU0/0 vrf MGMT
+        username LAST_RESORT
+         group netadmin
+         secret 10 $6$EXAMPLE$LastResortHashOnly
+        !
+        aaa group server tacacs+ TACACS_SERVERS
+         vrf MGMT
+         server-private 10.1.48.20 port 49
+          key 7 0835495D1D
+         !
+         server-private 10.1.48.21 port 49
+          key 7 0835495D1D
+         !
+        !
+        aaa authorization exec default group TACACS_SERVERS local
+        aaa accounting exec default start-stop group TACACS_SERVERS
+        aaa accounting commands default start-stop group TACACS_SERVERS
+        aaa authentication login LOGIN_AUTHENTICATION local group TACACS_SERVERS
+        line console
+         exec-timeout 5 0
+         login authentication LOGIN_AUTHENTICATION
+        !
+        line default
+         access-class ingress MANAGEMENT_NET
+         exec-timeout 5 0
+         login authentication LOGIN_AUTHENTICATION
+         transport input ssh
+        !
+        vty-pool default 0 4
+        snmp-server user V3USER V3GROUP v3 auth sha encrypted 110B1607150B priv aes 256 encrypted 0835495D1D0A
+        snmp-server view V3READ iso included
+        snmp-server group V3GROUP v3 priv read V3READ
+        snmp-server host 10.1.48.30 traps version 3 priv V3USER
+        ntp
+         authentication-key 1 hmac-sha2 encrypted 0835495D1D
+         authenticate
+         trusted-key 1
+         server vrf MGMT 10.1.12.10 key 1
+         server vrf MGMT 10.1.22.13 key 1
+        !
+        ipv4 access-list MANAGEMENT_NET
+         10 remark management hosts only
+         20 permit ipv4 10.1.48.0 0.0.0.255 any
+         30 deny ipv4 any any log-input
+        !
+        ipv4 access-list BLOCK_INBOUND
+         10 deny icmp any any log-input
+         20 deny tcp any any eq telnet log-input
+         30 permit ipv4 any any
+        !
+        vrf MGMT
+         address-family ipv4 unicast
+         !
+        !
+        interface MgmtEth0/RP0/CPU0/0
+         vrf MGMT
+         ipv4 address 10.1.48.5 255.255.255.0
+        !
+        interface GigabitEthernet0/0/0/0
+         description UPLINK
+         ipv4 address 10.2.33.4 255.255.255.252
+         ipv4 access-group BLOCK_INBOUND ingress
+        !
+        interface GigabitEthernet0/0/0/1
+         shutdown
+        !
+        router static
+         vrf MGMT
+          address-family ipv4 unicast
+           0.0.0.0/0 10.1.48.1
+          !
+         !
+        !
+        ssh server v2
+        ssh server vrf MGMT
+        ssh server session-limit 2
+        ssh server algorithms cipher aes256-ctr aes192-ctr aes128-ctr
+        end
+    # no aaa authentication login list
+    - outcome: TESTS_FAILED
+      configuration: |
+        Mon Dec 21 10:05:00.000 UTC
+        Building configuration...
+        !! IOS XR Configuration 7.9.2
+        !! Last configuration change at Mon Dec 21 10:00:00 2026 by LAST_RESORT
+        !
+        hostname R3-STIG
+        banner login ^C
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+        -At any time, the USG may inspect and seize data stored on this IS.
+        ^C
+        service timestamps log datetime localtime msec show-timezone
+        service timestamps debug datetime localtime msec show-timezone
+        logging archive
+         device harddisk
+         severity notifications
+         file-size 10
+         archive-size 100
+        !
+        logging buffered 8888888
+        logging buffered informational
+        logging 10.1.48.10 vrf MGMT severity info
+        logging 10.1.48.11 vrf MGMT severity info
+        logging source-interface MgmtEth0/RP0/CPU0/0 vrf MGMT
+        username LAST_RESORT
+         group netadmin
+         secret 10 $6$EXAMPLE$LastResortHashOnly
+        !
+        aaa group server tacacs+ TACACS_SERVERS
+         vrf MGMT
+         server-private 10.1.48.20 port 49
+          key 7 0835495D1D
+         !
+         server-private 10.1.48.21 port 49
+          key 7 0835495D1D
+         !
+        !
+        aaa authorization exec default group TACACS_SERVERS local
+        aaa accounting exec default start-stop group TACACS_SERVERS
+        aaa accounting commands default start-stop group TACACS_SERVERS
+        line console
+         exec-timeout 5 0
+         login authentication LOGIN_AUTHENTICATION
+        !
+        line default
+         access-class ingress MANAGEMENT_NET
+         exec-timeout 5 0
+         login authentication LOGIN_AUTHENTICATION
+         transport input ssh
+        !
+        vty-pool default 0 4
+        snmp-server user V3USER V3GROUP v3 auth sha encrypted 110B1607150B priv aes 256 encrypted 0835495D1D0A
+        snmp-server view V3READ iso included
+        snmp-server group V3GROUP v3 priv read V3READ
+        snmp-server host 10.1.48.30 traps version 3 priv V3USER
+        ntp
+         authentication-key 1 hmac-sha2 encrypted 0835495D1D
+         authenticate
+         trusted-key 1
+         server vrf MGMT 10.1.12.10 key 1
+         server vrf MGMT 10.1.22.13 key 1
+        !
+        ipv4 access-list MANAGEMENT_NET
+         10 remark management hosts only
+         20 permit ipv4 10.1.48.0 0.0.0.255 any
+         30 deny ipv4 any any log-input
+        !
+        ipv4 access-list BLOCK_INBOUND
+         10 deny icmp any any log-input
+         20 deny tcp any any eq telnet log-input
+         30 permit ipv4 any any
+        !
+        vrf MGMT
+         address-family ipv4 unicast
+         !
+        !
+        interface MgmtEth0/RP0/CPU0/0
+         vrf MGMT
+         ipv4 address 10.1.48.5 255.255.255.0
+        !
+        interface GigabitEthernet0/0/0/0
+         description UPLINK
+         ipv4 address 10.2.33.4 255.255.255.252
+         ipv4 access-group BLOCK_INBOUND ingress
+        !
+        interface GigabitEthernet0/0/0/1
+         shutdown
+        !
+        router static
+         vrf MGMT
+          address-family ipv4 unicast
+           0.0.0.0/0 10.1.48.1
+          !
+         !
+        !
+        ssh server v2
+        ssh server vrf MGMT
+        ssh server session-limit 2
+        ssh server algorithms cipher aes256-ctr aes192-ctr aes128-ctr
+        end
+    # no IOS XR configuration in the backup
+    - outcome: OK
+      configuration: |
+        % Invalid input detected at '^' marker.

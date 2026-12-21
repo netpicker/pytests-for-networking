@@ -1,0 +1,31 @@
+.rule_v_216532_terminate_all_network_connections_associated:
+
+    STIG:         Cisco IOS XR Router NDM STIG V3R6 (01 Apr 2026)
+                  V-216532 / CISC-ND-000720 / CAT I
+                  The Cisco router must be configured to terminate all network connections associated with device management after five minutes of inactivity.
+
+    Check:        Review the Cisco router configuration to verify that all network connections associated with a device management have an idle timeout value set to five minutes or less as shown in the following example:
+
+                  line console
+                    …
+                    …
+                    …
+                   exec-timeout 5 0
+                  !
+                  line default
+                    …
+                    …
+                    …
+                   exec-timeout 5 0
+                   transport input ssh
+
+                  If the Cisco router is not configured to terminate all network connections associated with a device management after five minutes of inactivity, this is a finding.
+
+    Remediation:  Set the idle timeout value to five minutes or less on all configured login classes as shown in the example below.
+
+                  RP/0/0/CPU0:R3(config)#line con
+                  RP/0/0/CPU0:R3(config-line)#exec-timeout
+                  RP/0/0/CPU0:R3(config)#line default
+                  RP/0/0/CPU0:R3(config-line)#exec-timeout 5 0
+
+.
