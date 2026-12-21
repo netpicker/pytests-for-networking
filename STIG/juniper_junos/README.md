@@ -13,7 +13,7 @@ SSH MAC and cipher lists). The rules parse the configuration the way Junos appli
 - `inactive:` statements are left out
 - `## SECRET-DATA` comments and `/* annotations */` are ignored
 
-49 rules: 45 checked from the configuration, 4 manual (skipped with "manual check: …"). 7 rules are CAT I (`high`).
+49 rules: 44 checked from the configuration, 5 manual (skipped with "manual check: …"). 7 rules are CAT I (`high`).
 
 The Juniper SRX Services Gateway NDM STIG and the Juniper EX Switches NDM STIG are separate STIGs, not covered
 here.
@@ -55,12 +55,10 @@ here.
 - V-217339: each NTP server needs a `key` that is a defined `authentication-key` and a `trusted-key`.
 - V-217350: passes when `authentication-order` starts with `radius` or `tacplus` and two or more servers of those
   methods are configured.
-- V-217351: checks `system archival configuration` (`transfer-on-commit` or `transfer-interval`, and
-  `archive-sites`). Backups taken by Netpicker don't show in the configuration: disable the rule when they meet
-  the requirement.
 - V-220142: checks that `system master-password` is in the configuration.
 
 ## Manual checks
 
-V-217332 (log storage capacity), V-217349 (locally developed list of auditable events), V-217352 (DoD-approved
-certificate authority), V-220143 (Junos release supported by Juniper).
+V-217332 (log storage capacity), V-217349 (locally developed list of auditable events), V-217351 (configuration
+backups: Netpicker backups don't show in the configuration), V-217352 (DoD-approved certificate authority),
+V-220143 (Junos release supported by Juniper).
