@@ -1,0 +1,22 @@
+.rule_v_255949_enforce_the_limit_of_three_consecutive_invalid:
+
+    STIG:         Arista MLS EOS 4.X NDM STIG V2R2 (02 Apr 2025)
+                  V-255949 / ARST-ND-000120 / CAT II
+                  The Arista network device must be configured to enforce the limit of three consecutive invalid logon attempts, after which time it must block any login attempt for 15 minutes.
+
+    Check:        Verify the Arista device is configured to enforce the limit of three consecutive invalid logon attempts with the following command:
+
+                  switch#show running-config | section aaa
+
+                  aaa authentication policy lockout failure 3
+                  duration 900
+
+                  If the Arista device is not configured to enforce the limit of three consecutive invalid logon attempts, this is a finding.
+
+    Remediation:  Configure the account lockout policy using the following commands:
+
+                  switch(config)#aaa authentication policy lockout failure 3
+                  switch(config)#duration 900
+                  switch(config)#exit
+
+.

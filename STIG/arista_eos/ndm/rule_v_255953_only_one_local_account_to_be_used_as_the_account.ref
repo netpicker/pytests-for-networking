@@ -1,0 +1,38 @@
+.rule_v_255953_only_one_local_account_to_be_used_as_the_account:
+
+    STIG:         Arista MLS EOS 4.X NDM STIG V2R2 (02 Apr 2025)
+                  V-255953 / ARST-ND-000350 / CAT II
+                  The Arista network device must be configured with only one local account to be used as the account of last resort in the event the authentication server is unavailable.
+
+    Check:        Step 1: Verify on the Arista network device that an account of last resort is configured using the following command:
+
+                  switch#sh running-config | section username
+                  username Emergency-Admin privilege 15 role network-admin secret sha512 $6$ObuWg.Eu7DwGD8k/$EgT0uI.hLrStrmxUvJijecxDXr.Zy.imi1UrDzDP38q8Erqgkfe0IhHzIhYmR3ekW74XdAFf7I6SgzAoUFd0
+
+                  Step 2: Verify the Arista network device default account has been overwritten with the local account of last resort.
+
+                  switch#sh running-config | section username
+                  username Emergency-Admin privilege 15 role network-admin secret sha512 $6$ObuWg.Eu7DwGD8k/$EgT0uI.hLrStrmxUvJijecxDXr.Zy.imi1UrDzDP38q8Erqgkfe0IhHzIhYmR3ekW74XdAFf7I6SgzAoUFd0
+
+                  If one local account on the Arista network device does not exist for use as the account of last resort in the event the authentication server is unavailable, this is a finding.
+
+                  If the default admin account exists on the device, this is a finding.
+
+    Remediation:  Step 1: Configure the Arista network device for a username "Emergency-Admin" account of last resort using the following command:
+
+                  switch#configure
+                  switch(config)#username Emergency-Admin privilege 15 role network-admin secret 0  <plain-text password>
+
+                  Step 2: Ensure the Arista network device default account has been overwritten with the local account of last resort.
+
+                  switch#sh running-config | section username
+                  username Emergency-Admin privilege 15 role network-admin secret sha512 $6$ObuWg.Eu7DwGD8k/$EgT0uI.hLrStrmxUvJijecxDXr.Zy.imi1UrDzDP38q8Erqgkfe0IhHzIhYmR3ekW74XdAFf7I6SgzAoUFd0
+                  !
+
+                  Use the following command to remove the default admin account if necessary:
+
+                  switch(config)#no username admin
+
+                  Step 3: As a final step in the case all administrative accounts are locked out of the device, ensure the username and password created for the account of last resort is contained within a sealed envelope and kept in a safe or secure network location.
+
+.

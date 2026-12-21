@@ -1,0 +1,31 @@
+.rule_v_255951_audit_all_administrator_activity:
+
+    STIG:         Arista MLS EOS 4.X NDM STIG V2R2 (02 Apr 2025)
+                  V-255951 / ARST-ND-000150 / CAT II
+                  The Arista network device must be configured to audit all administrator activity.
+
+    Check:        Verify the Arista network device is configured to audit all administrator activity.
+
+                  Verify the AAA logging settings in the configuration file with the following example:
+
+                  switch#show running-config | section aaa
+
+                  aaa authentication policy on-success log
+                  aaa authentication policy on-failure log
+                  aaa accounting exec default start-stop group radius logging
+                  aaa accounting system default start-stop group radius logging
+                  aaa accounting commands all default start-stop logging group radius
+
+                  If the Arista network device is not configured to audit all administrator activity, this is a finding.
+
+    Remediation:  Configure the Arista network device to audit all administrator activity.
+
+                  Configure the AAA settings to capture administrator activity events.
+
+                  switch(config)#aaa authentication policy on-success log
+                  switch(config)#aaa authentication policy on-failure log
+                  switch(config)#aaa accounting exec default start-stop group radius logging
+                  switch(config)#aaa accounting system default start-stop group radius logging
+                  switch(config)#aaa accounting commands all default start-stop logging group radius
+
+.

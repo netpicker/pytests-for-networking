@@ -1,0 +1,27 @@
+.rule_v_255962_capture_all_dod_auditable_events:
+
+    STIG:         Arista MLS EOS 4.X NDM STIG V2R2 (02 Apr 2025)
+                  V-255962 / ARST-ND-000790 / CAT II
+                  The Arista network device must be configured to capture all DOD auditable events.
+
+    Check:        Verify the Arista network device is configured to audit all DOD auditable events.
+
+                  Verify the logging settings in the configuration file with the following example:
+
+                  switch#sh running-config | section logging
+
+                  logging buffered informational
+                  logging trap informational
+
+                  NOTE: Acceptable settings include debugging, informational, and notifications to adjust syslog server traffic impact. Setting to higher severity levels can cause necessary lower-level events to be missed.
+
+                  If the Arista network device is not configured to audit all DOD auditable events, this is a finding.
+
+    Remediation:  Configure a logging level sufficient to capture all DOD auditable events.
+
+                  switch(config)#logging buffered informational
+                  switch(config)#logging trap informational
+
+                  NOTE: Acceptable settings include debugging, informational, and notifications to adjust syslog server traffic impact. Setting to higher severity levels can cause necessary lower-level events to be missed.
+
+.

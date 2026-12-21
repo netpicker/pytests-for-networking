@@ -1,0 +1,25 @@
+.rule_v_255947_limit_the_number_of_concurrent_sessions:
+
+    STIG:         Arista MLS EOS 4.X NDM STIG V2R2 (02 Apr 2025)
+                  V-255947 / ARST-ND-000010 / CAT II
+                  The Arista network device must limit the number of concurrent sessions to an organization-defined number for each administrator account and/or administrator account type.
+
+    Check:        Verify the device is configured to limit the number of concurrent management sessions with the following commands:
+
+                  switch#sh run | section management ssh
+                  management ssh
+                     connection limit 5
+                  !
+
+                  If the Arista network device is not configured to limit the number of SSH concurrent sessions, this is a finding.
+
+    Remediation:  Configure the switch to limit SSH concurrent connections to the device with the following commands:
+
+                  switch#configure
+                  switch(config)#management ssh
+                  switch(config-mgmt-ssh)#connection limit 5
+                  switch(config-mgmt-ssh)#exit
+                  switch#wr
+                  !
+
+.

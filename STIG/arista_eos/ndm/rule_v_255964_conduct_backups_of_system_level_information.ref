@@ -1,0 +1,27 @@
+.rule_v_255964_conduct_backups_of_system_level_information:
+
+    STIG:         Arista MLS EOS 4.X NDM STIG V2R2 (02 Apr 2025)
+                  V-255964 / ARST-ND-000820 / CAT II
+                  The network device must be configured to conduct backups of system level information contained in the information system when changes occur.
+
+    Check:        Verify the Arista network device is configured with an “event-handler” to complete an incremental backup of the running configuration, which can be maintained in the switch flash memory stored in /mnt/flash/startup-config_directory (filetime):
+
+                  switch#show run | section event-handler
+                  event-handler CFG_BACKUP
+                     trigger on-startup-config
+                     action bash buf () { filetime=$(date +%Y%m%d); cp /mnt/flash/startup-config /mnt/flash/startup-config_${filetime}; }; buf
+                  !
+
+                  If the Arista network device is not configured to conduct backups of system-level data when changes occur, this is a finding.
+
+    Remediation:  Configure the Arista network device with an “event-handler” to complete an incremental backup of the running configuration, which can be maintained in the switch flash memory stored in /mnt/flash/startup-config_directory (filetime):
+
+                  switch#config
+                  switch(config)#event-handler CFG_BACKUP
+                  switch(config-handler-CFG_BACKUP)#trigger on-startup-config
+                  switch(config-handler-CFG_BACKUP)#action bash buf () { filetime=$(date +%Y%m%d); cp /mnt/flash/startup-config /mnt/flash/startup-config_${filetime}; }; buf
+                  switch(config-handler-CFG_BACKUP)#exit
+                  switch(config)#exit
+                  !
+
+.

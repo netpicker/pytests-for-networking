@@ -1,0 +1,25 @@
+.rule_v_255960_use_fips_validated_keyed_hash_message:
+
+    STIG:         Arista MLS EOS 4.X NDM STIG V2R2 (02 Apr 2025)
+                  V-255960 / ARST-ND-000690 / CAT I
+                  The Arista network devices must use FIPS-validated Keyed-Hash Message Authentication Code (HMAC) to protect the integrity of remote maintenance sessions.
+
+    Check:        Determine if the Arista network device is configured to use FIPS-validated HMAC to protect the integrity of remote maintenance sessions.
+
+                  NOTE: Although allowed by SP800-131Ar2 for some applications, SHA-1 is considered a compromised hashing standard and is being phased out of use by industry and government standards. Unless required for legacy use, DOD systems should not be configured to use SHA-1 for integrity of remote access sessions.
+
+                  Verify the HMAC settings for SSH using the following command:
+
+                  switch#sh run | section management ssh
+
+                  mac hmac-sha2-256 hmac-sha2-512
+
+                  If the Arista network device does not implement replay-resistant authentication mechanisms for network access to privileged accounts, this is a finding.
+
+    Remediation:  Configure the Arista network device to use FIPS-validated HMAC to protect the integrity of remote maintenance sessions.
+
+                  switch(config)#management ssh
+                  switch(config-mgmt-ssh)#mac hmac-sha2-256 hmac-sha2-512
+                  switch(config-mgmt-ssh)#exit
+
+.

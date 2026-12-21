@@ -1,0 +1,598 @@
+defaults:
+  devices:
+    - platform: arista_eos
+
+tests:
+  rule_v_255951_audit_all_administrator_activity:
+    # login logging and accounting
+    - outcome: OK
+      configuration: |
+        ! Command: show running-config
+        ! device: SW1-STIG (DCS-7050SX3-48YC8, EOS-4.30.5M)
+        !
+        ! boot system flash:/EOS-4.30.5M.swi
+        !
+        no aaa root
+        !
+        username Emergency-Admin privilege 15 role network-admin secret sha512 $6$EXAMPLE$EmergencyAdminHashExample
+        !
+        transceiver qsfp default-mode 4x10G
+        !
+        logging buffered 32000 informational
+        logging trap informational
+        logging host 10.1.48.10 514
+        logging vrf MGMT host 10.1.48.11
+        logging format timestamp high-resolution
+        !
+        hostname SW1-STIG
+        ip name-server vrf MGMT 10.1.48.53
+        !
+        ntp authentication-key 12 sha1 7 06131C2058470A58
+        ntp trusted-key 12
+        ntp authenticate servers
+        ntp local-interface vrf MGMT Management1
+        ntp server vrf MGMT 10.1.12.10 prefer key 12
+        ntp server vrf MGMT 10.1.22.13 key 12
+        !
+        snmp-server engineID local f5717f444ca880dbb200
+        snmp-server contact NOC
+        snmp-server location DC1
+        snmp-server view snmpview system included
+        snmp-server group NETOPS v3 priv read snmpview
+        snmp-server user netops NETOPS v3 localized f5717f444ca880dbb200 auth sha256 7b65225a6abf5111cd951e6cb7e105aef5bcd734 priv aes a1aedb1986642e766d4c8032d58e73b72bc3528b
+        snmp-server host 10.1.48.20 vrf MGMT version 3 priv netops
+        snmp-server enable traps snmp authentication
+        !
+        spanning-tree mode mstp
+        !
+        tacacs-server host 10.1.48.30 vrf MGMT key 7 070C285F4D06
+        tacacs-server host 10.1.48.31 vrf MGMT key 7 070C285F4D07
+        !
+        aaa group server tacacs+ TACACS_SERVERS
+           server 10.1.48.30 vrf MGMT
+           server 10.1.48.31 vrf MGMT
+        !
+        aaa authentication login default group TACACS_SERVERS local
+        aaa authentication login console group TACACS_SERVERS local
+        aaa authentication policy on-success log
+        aaa authentication policy on-failure log
+        aaa authentication policy lockout failure 3 duration 900
+        aaa authorization exec default group TACACS_SERVERS local
+        aaa authorization commands all default group TACACS_SERVERS local
+        aaa accounting exec default start-stop group TACACS_SERVERS logging
+        aaa accounting system default start-stop group TACACS_SERVERS logging
+        aaa accounting commands all default start-stop logging group TACACS_SERVERS
+        !
+        role network-operator-ro
+           10 permit command show running-config [all|detail] sanitized
+           20 deny command bash|python-shell|copy|delete
+           30 permit command show .*
+        !
+        vrf instance MGMT
+        !
+        interface Ethernet1
+           description UPLINK
+           no switchport
+           ip address 10.2.33.4/30
+        !
+        interface Ethernet2
+           switchport access vlan 10
+        !
+        interface Management1
+           vrf MGMT
+           ip address 10.1.48.5/24
+        !
+        event-handler CFG_BACKUP
+           trigger on-startup-config
+           action bash buf () { filetime=$(date +%Y%m%d); cp /mnt/flash/startup-config /mnt/flash/startup-config_${filetime}; }; buf
+        !
+        ip access-list MGMT_NETWORK
+           10 remark management hosts only
+           20 permit ip 10.1.48.0/24 any
+           30 deny ip any any log
+        !
+        ip route vrf MGMT 0.0.0.0/0 10.1.48.1
+        !
+        ip routing
+        no ip routing vrf MGMT
+        !
+        banner login
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+        -At any time, the USG may inspect and seize data stored on this IS.
+        EOF
+        !
+        management console
+           idle-timeout 10
+        !
+        management security
+           entropy source hardware
+           password minimum length 15
+        !
+        management ssh
+           ip access-group MGMT_NETWORK vrf MGMT in
+           idle-timeout 10
+           connection limit 5
+           cipher aes256-ctr aes128-ctr
+           mac hmac-sha2-256 hmac-sha2-512
+           fips restrictions
+           !
+           vrf MGMT
+              no shutdown
+        !
+        end
+    # accounting to the local log only
+    - outcome: OK
+      configuration: |
+        ! Command: show running-config
+        ! device: SW1-STIG (DCS-7050SX3-48YC8, EOS-4.30.5M)
+        !
+        ! boot system flash:/EOS-4.30.5M.swi
+        !
+        no aaa root
+        !
+        username Emergency-Admin privilege 15 role network-admin secret sha512 $6$EXAMPLE$EmergencyAdminHashExample
+        !
+        transceiver qsfp default-mode 4x10G
+        !
+        logging buffered 32000 informational
+        logging trap informational
+        logging host 10.1.48.10 514
+        logging vrf MGMT host 10.1.48.11
+        logging format timestamp high-resolution
+        !
+        hostname SW1-STIG
+        ip name-server vrf MGMT 10.1.48.53
+        !
+        ntp authentication-key 12 sha1 7 06131C2058470A58
+        ntp trusted-key 12
+        ntp authenticate servers
+        ntp local-interface vrf MGMT Management1
+        ntp server vrf MGMT 10.1.12.10 prefer key 12
+        ntp server vrf MGMT 10.1.22.13 key 12
+        !
+        snmp-server engineID local f5717f444ca880dbb200
+        snmp-server contact NOC
+        snmp-server location DC1
+        snmp-server view snmpview system included
+        snmp-server group NETOPS v3 priv read snmpview
+        snmp-server user netops NETOPS v3 localized f5717f444ca880dbb200 auth sha256 7b65225a6abf5111cd951e6cb7e105aef5bcd734 priv aes a1aedb1986642e766d4c8032d58e73b72bc3528b
+        snmp-server host 10.1.48.20 vrf MGMT version 3 priv netops
+        snmp-server enable traps snmp authentication
+        !
+        spanning-tree mode mstp
+        !
+        tacacs-server host 10.1.48.30 vrf MGMT key 7 070C285F4D06
+        tacacs-server host 10.1.48.31 vrf MGMT key 7 070C285F4D07
+        !
+        aaa group server tacacs+ TACACS_SERVERS
+           server 10.1.48.30 vrf MGMT
+           server 10.1.48.31 vrf MGMT
+        !
+        aaa authentication login default group TACACS_SERVERS local
+        aaa authentication login console group TACACS_SERVERS local
+        aaa authentication policy on-success log
+        aaa authentication policy on-failure log
+        aaa authentication policy lockout failure 3 duration 900
+        aaa authorization exec default group TACACS_SERVERS local
+        aaa authorization commands all default group TACACS_SERVERS local
+        aaa accounting exec default start-stop logging
+        aaa accounting system default start-stop logging
+        aaa accounting commands all default start-stop logging
+        !
+        role network-operator-ro
+           10 permit command show running-config [all|detail] sanitized
+           20 deny command bash|python-shell|copy|delete
+           30 permit command show .*
+        !
+        vrf instance MGMT
+        !
+        interface Ethernet1
+           description UPLINK
+           no switchport
+           ip address 10.2.33.4/30
+        !
+        interface Ethernet2
+           switchport access vlan 10
+        !
+        interface Management1
+           vrf MGMT
+           ip address 10.1.48.5/24
+        !
+        event-handler CFG_BACKUP
+           trigger on-startup-config
+           action bash buf () { filetime=$(date +%Y%m%d); cp /mnt/flash/startup-config /mnt/flash/startup-config_${filetime}; }; buf
+        !
+        ip access-list MGMT_NETWORK
+           10 remark management hosts only
+           20 permit ip 10.1.48.0/24 any
+           30 deny ip any any log
+        !
+        ip route vrf MGMT 0.0.0.0/0 10.1.48.1
+        !
+        ip routing
+        no ip routing vrf MGMT
+        !
+        banner login
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+        -At any time, the USG may inspect and seize data stored on this IS.
+        EOF
+        !
+        management console
+           idle-timeout 10
+        !
+        management security
+           entropy source hardware
+           password minimum length 15
+        !
+        management ssh
+           ip access-group MGMT_NETWORK vrf MGMT in
+           idle-timeout 10
+           connection limit 5
+           cipher aes256-ctr aes128-ctr
+           mac hmac-sha2-256 hmac-sha2-512
+           fips restrictions
+           !
+           vrf MGMT
+              no shutdown
+        !
+        end
+    # failed logins not logged
+    - outcome: TESTS_FAILED
+      configuration: |
+        ! Command: show running-config
+        ! device: SW1-STIG (DCS-7050SX3-48YC8, EOS-4.30.5M)
+        !
+        ! boot system flash:/EOS-4.30.5M.swi
+        !
+        no aaa root
+        !
+        username Emergency-Admin privilege 15 role network-admin secret sha512 $6$EXAMPLE$EmergencyAdminHashExample
+        !
+        transceiver qsfp default-mode 4x10G
+        !
+        logging buffered 32000 informational
+        logging trap informational
+        logging host 10.1.48.10 514
+        logging vrf MGMT host 10.1.48.11
+        logging format timestamp high-resolution
+        !
+        hostname SW1-STIG
+        ip name-server vrf MGMT 10.1.48.53
+        !
+        ntp authentication-key 12 sha1 7 06131C2058470A58
+        ntp trusted-key 12
+        ntp authenticate servers
+        ntp local-interface vrf MGMT Management1
+        ntp server vrf MGMT 10.1.12.10 prefer key 12
+        ntp server vrf MGMT 10.1.22.13 key 12
+        !
+        snmp-server engineID local f5717f444ca880dbb200
+        snmp-server contact NOC
+        snmp-server location DC1
+        snmp-server view snmpview system included
+        snmp-server group NETOPS v3 priv read snmpview
+        snmp-server user netops NETOPS v3 localized f5717f444ca880dbb200 auth sha256 7b65225a6abf5111cd951e6cb7e105aef5bcd734 priv aes a1aedb1986642e766d4c8032d58e73b72bc3528b
+        snmp-server host 10.1.48.20 vrf MGMT version 3 priv netops
+        snmp-server enable traps snmp authentication
+        !
+        spanning-tree mode mstp
+        !
+        tacacs-server host 10.1.48.30 vrf MGMT key 7 070C285F4D06
+        tacacs-server host 10.1.48.31 vrf MGMT key 7 070C285F4D07
+        !
+        aaa group server tacacs+ TACACS_SERVERS
+           server 10.1.48.30 vrf MGMT
+           server 10.1.48.31 vrf MGMT
+        !
+        aaa authentication login default group TACACS_SERVERS local
+        aaa authentication login console group TACACS_SERVERS local
+        aaa authentication policy on-success log
+        aaa authentication policy lockout failure 3 duration 900
+        aaa authorization exec default group TACACS_SERVERS local
+        aaa authorization commands all default group TACACS_SERVERS local
+        aaa accounting exec default start-stop group TACACS_SERVERS logging
+        aaa accounting system default start-stop group TACACS_SERVERS logging
+        aaa accounting commands all default start-stop logging group TACACS_SERVERS
+        !
+        role network-operator-ro
+           10 permit command show running-config [all|detail] sanitized
+           20 deny command bash|python-shell|copy|delete
+           30 permit command show .*
+        !
+        vrf instance MGMT
+        !
+        interface Ethernet1
+           description UPLINK
+           no switchport
+           ip address 10.2.33.4/30
+        !
+        interface Ethernet2
+           switchport access vlan 10
+        !
+        interface Management1
+           vrf MGMT
+           ip address 10.1.48.5/24
+        !
+        event-handler CFG_BACKUP
+           trigger on-startup-config
+           action bash buf () { filetime=$(date +%Y%m%d); cp /mnt/flash/startup-config /mnt/flash/startup-config_${filetime}; }; buf
+        !
+        ip access-list MGMT_NETWORK
+           10 remark management hosts only
+           20 permit ip 10.1.48.0/24 any
+           30 deny ip any any log
+        !
+        ip route vrf MGMT 0.0.0.0/0 10.1.48.1
+        !
+        ip routing
+        no ip routing vrf MGMT
+        !
+        banner login
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+        -At any time, the USG may inspect and seize data stored on this IS.
+        EOF
+        !
+        management console
+           idle-timeout 10
+        !
+        management security
+           entropy source hardware
+           password minimum length 15
+        !
+        management ssh
+           ip access-group MGMT_NETWORK vrf MGMT in
+           idle-timeout 10
+           connection limit 5
+           cipher aes256-ctr aes128-ctr
+           mac hmac-sha2-256 hmac-sha2-512
+           fips restrictions
+           !
+           vrf MGMT
+              no shutdown
+        !
+        end
+    # no command accounting
+    - outcome: TESTS_FAILED
+      configuration: |
+        ! Command: show running-config
+        ! device: SW1-STIG (DCS-7050SX3-48YC8, EOS-4.30.5M)
+        !
+        ! boot system flash:/EOS-4.30.5M.swi
+        !
+        no aaa root
+        !
+        username Emergency-Admin privilege 15 role network-admin secret sha512 $6$EXAMPLE$EmergencyAdminHashExample
+        !
+        transceiver qsfp default-mode 4x10G
+        !
+        logging buffered 32000 informational
+        logging trap informational
+        logging host 10.1.48.10 514
+        logging vrf MGMT host 10.1.48.11
+        logging format timestamp high-resolution
+        !
+        hostname SW1-STIG
+        ip name-server vrf MGMT 10.1.48.53
+        !
+        ntp authentication-key 12 sha1 7 06131C2058470A58
+        ntp trusted-key 12
+        ntp authenticate servers
+        ntp local-interface vrf MGMT Management1
+        ntp server vrf MGMT 10.1.12.10 prefer key 12
+        ntp server vrf MGMT 10.1.22.13 key 12
+        !
+        snmp-server engineID local f5717f444ca880dbb200
+        snmp-server contact NOC
+        snmp-server location DC1
+        snmp-server view snmpview system included
+        snmp-server group NETOPS v3 priv read snmpview
+        snmp-server user netops NETOPS v3 localized f5717f444ca880dbb200 auth sha256 7b65225a6abf5111cd951e6cb7e105aef5bcd734 priv aes a1aedb1986642e766d4c8032d58e73b72bc3528b
+        snmp-server host 10.1.48.20 vrf MGMT version 3 priv netops
+        snmp-server enable traps snmp authentication
+        !
+        spanning-tree mode mstp
+        !
+        tacacs-server host 10.1.48.30 vrf MGMT key 7 070C285F4D06
+        tacacs-server host 10.1.48.31 vrf MGMT key 7 070C285F4D07
+        !
+        aaa group server tacacs+ TACACS_SERVERS
+           server 10.1.48.30 vrf MGMT
+           server 10.1.48.31 vrf MGMT
+        !
+        aaa authentication login default group TACACS_SERVERS local
+        aaa authentication login console group TACACS_SERVERS local
+        aaa authentication policy on-success log
+        aaa authentication policy on-failure log
+        aaa authentication policy lockout failure 3 duration 900
+        aaa authorization exec default group TACACS_SERVERS local
+        aaa authorization commands all default group TACACS_SERVERS local
+        aaa accounting exec default start-stop group TACACS_SERVERS logging
+        aaa accounting system default start-stop group TACACS_SERVERS logging
+        !
+        role network-operator-ro
+           10 permit command show running-config [all|detail] sanitized
+           20 deny command bash|python-shell|copy|delete
+           30 permit command show .*
+        !
+        vrf instance MGMT
+        !
+        interface Ethernet1
+           description UPLINK
+           no switchport
+           ip address 10.2.33.4/30
+        !
+        interface Ethernet2
+           switchport access vlan 10
+        !
+        interface Management1
+           vrf MGMT
+           ip address 10.1.48.5/24
+        !
+        event-handler CFG_BACKUP
+           trigger on-startup-config
+           action bash buf () { filetime=$(date +%Y%m%d); cp /mnt/flash/startup-config /mnt/flash/startup-config_${filetime}; }; buf
+        !
+        ip access-list MGMT_NETWORK
+           10 remark management hosts only
+           20 permit ip 10.1.48.0/24 any
+           30 deny ip any any log
+        !
+        ip route vrf MGMT 0.0.0.0/0 10.1.48.1
+        !
+        ip routing
+        no ip routing vrf MGMT
+        !
+        banner login
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+        -At any time, the USG may inspect and seize data stored on this IS.
+        EOF
+        !
+        management console
+           idle-timeout 10
+        !
+        management security
+           entropy source hardware
+           password minimum length 15
+        !
+        management ssh
+           ip access-group MGMT_NETWORK vrf MGMT in
+           idle-timeout 10
+           connection limit 5
+           cipher aes256-ctr aes128-ctr
+           mac hmac-sha2-256 hmac-sha2-512
+           fips restrictions
+           !
+           vrf MGMT
+              no shutdown
+        !
+        end
+    # exec accounting without a method
+    - outcome: TESTS_FAILED
+      configuration: |
+        ! Command: show running-config
+        ! device: SW1-STIG (DCS-7050SX3-48YC8, EOS-4.30.5M)
+        !
+        ! boot system flash:/EOS-4.30.5M.swi
+        !
+        no aaa root
+        !
+        username Emergency-Admin privilege 15 role network-admin secret sha512 $6$EXAMPLE$EmergencyAdminHashExample
+        !
+        transceiver qsfp default-mode 4x10G
+        !
+        logging buffered 32000 informational
+        logging trap informational
+        logging host 10.1.48.10 514
+        logging vrf MGMT host 10.1.48.11
+        logging format timestamp high-resolution
+        !
+        hostname SW1-STIG
+        ip name-server vrf MGMT 10.1.48.53
+        !
+        ntp authentication-key 12 sha1 7 06131C2058470A58
+        ntp trusted-key 12
+        ntp authenticate servers
+        ntp local-interface vrf MGMT Management1
+        ntp server vrf MGMT 10.1.12.10 prefer key 12
+        ntp server vrf MGMT 10.1.22.13 key 12
+        !
+        snmp-server engineID local f5717f444ca880dbb200
+        snmp-server contact NOC
+        snmp-server location DC1
+        snmp-server view snmpview system included
+        snmp-server group NETOPS v3 priv read snmpview
+        snmp-server user netops NETOPS v3 localized f5717f444ca880dbb200 auth sha256 7b65225a6abf5111cd951e6cb7e105aef5bcd734 priv aes a1aedb1986642e766d4c8032d58e73b72bc3528b
+        snmp-server host 10.1.48.20 vrf MGMT version 3 priv netops
+        snmp-server enable traps snmp authentication
+        !
+        spanning-tree mode mstp
+        !
+        tacacs-server host 10.1.48.30 vrf MGMT key 7 070C285F4D06
+        tacacs-server host 10.1.48.31 vrf MGMT key 7 070C285F4D07
+        !
+        aaa group server tacacs+ TACACS_SERVERS
+           server 10.1.48.30 vrf MGMT
+           server 10.1.48.31 vrf MGMT
+        !
+        aaa authentication login default group TACACS_SERVERS local
+        aaa authentication login console group TACACS_SERVERS local
+        aaa authentication policy on-success log
+        aaa authentication policy on-failure log
+        aaa authentication policy lockout failure 3 duration 900
+        aaa authorization exec default group TACACS_SERVERS local
+        aaa authorization commands all default group TACACS_SERVERS local
+        aaa accounting exec default none
+        aaa accounting system default start-stop group TACACS_SERVERS logging
+        aaa accounting commands all default start-stop logging group TACACS_SERVERS
+        !
+        role network-operator-ro
+           10 permit command show running-config [all|detail] sanitized
+           20 deny command bash|python-shell|copy|delete
+           30 permit command show .*
+        !
+        vrf instance MGMT
+        !
+        interface Ethernet1
+           description UPLINK
+           no switchport
+           ip address 10.2.33.4/30
+        !
+        interface Ethernet2
+           switchport access vlan 10
+        !
+        interface Management1
+           vrf MGMT
+           ip address 10.1.48.5/24
+        !
+        event-handler CFG_BACKUP
+           trigger on-startup-config
+           action bash buf () { filetime=$(date +%Y%m%d); cp /mnt/flash/startup-config /mnt/flash/startup-config_${filetime}; }; buf
+        !
+        ip access-list MGMT_NETWORK
+           10 remark management hosts only
+           20 permit ip 10.1.48.0/24 any
+           30 deny ip any any log
+        !
+        ip route vrf MGMT 0.0.0.0/0 10.1.48.1
+        !
+        ip routing
+        no ip routing vrf MGMT
+        !
+        banner login
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+        -At any time, the USG may inspect and seize data stored on this IS.
+        EOF
+        !
+        management console
+           idle-timeout 10
+        !
+        management security
+           entropy source hardware
+           password minimum length 15
+        !
+        management ssh
+           ip access-group MGMT_NETWORK vrf MGMT in
+           idle-timeout 10
+           connection limit 5
+           cipher aes256-ctr aes128-ctr
+           mac hmac-sha2-256 hmac-sha2-512
+           fips restrictions
+           !
+           vrf MGMT
+              no shutdown
+        !
+        end
+    # no EOS configuration in the backup
+    - outcome: OK
+      configuration: |
+        % Invalid input (privileged mode required)

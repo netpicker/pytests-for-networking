@@ -1,0 +1,41 @@
+.rule_v_255958_synchronize_internal_system_clocks_using_redundant:
+
+    STIG:         Arista MLS EOS 4.X NDM STIG V2R2 (02 Apr 2025)
+                  V-255958 / ARST-ND-000600 / CAT II
+                  The Arista network device must be configured to synchronize internal system clocks using redundant authenticated time sources.
+
+    Check:        Determine if the network device is configured to synchronize internal information system clocks with authenticated primary and secondary time sources.
+
+                  Verify the Arista network device configuration with the following example:
+
+                  switch# show running-config | section ntp
+
+                  ntp authentication-key 12 sha1 7 06131C2058470A58
+                  ntp trusted-key 12
+                  ntp authenticate servers
+                  ntp local-interface Management1
+                  ntp server 192.168.16.36 prefer key 12
+                  ntp server 192.168.16.37 key 12
+
+                  If the Arista network device is not configured to synchronize internal system clocks with the primary and secondary time sources, this is a finding.
+
+                  If the Arista network device does not authenticate Network Time Protocol sources using authentication that is cryptographically based, this is a finding.
+
+    Remediation:  Configure the Arista network device for at least two trusted time sources and to use cryptographic authentication with the following command example:
+
+                  switch#config
+                  switch(config)#ntp authentication-key 12 sha1 0 <key>
+                  switch(config)#ntp trusted-key 12
+                  switch(config)#ntp authenticate servers
+                  switch(config)#ntp local-interface Management1
+                  switch(config)#ntp server 192.168.16.36 prefer key 12
+                  switch(config)#ntp server 192.168.16.37 key 12
+                  switch(config)#exit
+
+                  Configure the local time zone for the device.
+
+                  switch#config
+                  switch(config)#clock timezone <timezone>
+                  switch(config)#exit
+
+.

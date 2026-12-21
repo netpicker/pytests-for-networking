@@ -1,0 +1,36 @@
+.rule_v_255948_enforce_approved_authorizations_for_controlling:
+
+    STIG:         Arista MLS EOS 4.X NDM STIG V2R2 (02 Apr 2025)
+                  V-255948 / ARST-ND-000110 / CAT II
+                  The Arista network device must enforce approved authorizations for controlling the flow of management information within the network device based on information flow control policies.
+
+    Check:        Verify the Arista network device is configured with access control lists to control the flow of management information.
+
+                  Step 1: Verify SSH has an inbound ACL applied as shown in the example below.
+
+                  sh run | sec management ssh
+                   ip access-group MGMT_NETWORK in
+
+                  Step 2: Verify the ACL permits only hosts from the management network to access the device.
+
+                  sh run | sec access-list MGMT_NETWORK
+                   ip access-list MGMT_NETWORK
+                     10 permit ip 10.1.12.0/24 any
+                     20 deny ip any any log
+
+                  If the Arista network device is not configured to enforce approved authorizations for controlling the flow of management information within the device based on control policies, this is a finding.
+
+    Remediation:  Step 1: Configure an ACL for SSH access using the following commands:
+
+                  switch(config)#ip access-list MGMT_NETWORK
+                  switch(config-acl-MGMT_NETWORK)#10 permit ip 10.1.12.0/24 any
+                  switch(config-acl-MGMT_NETWORK)#20 deny ip any any log
+                  switch(config-acl-MGMT_NETWORK)#exit
+
+                  Step 2: Apply the ACL to management ssh.
+
+                  switch(config)#management ssh
+                  switch(config-mgmt-ssh)#ip access-group MGMT_NETWORK in
+                  switch(config-mgmt-ssh)#exit
+
+.

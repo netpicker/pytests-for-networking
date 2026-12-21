@@ -1,0 +1,20 @@
+.rule_v_255966_send_log_data_to_a_central_log_server:
+
+    STIG:         Arista MLS EOS 4.X NDM STIG V2R2 (02 Apr 2025)
+                  V-255966 / ARST-ND-000850 / CAT I
+                  The Arista network Arista device must be configured to send log data to a central log server for the purpose of forwarding alerts to the administrators and the ISSO.
+
+    Check:        Verify the Arista network device has been configured Syslog server for auditing data by using the following command:
+
+                  switch#show running-config | section logging
+
+                  logging host 192.168.16.30 514
+                  !
+
+                  If logging host is not configured to send log data to a central log server, this is a finding.
+
+    Remediation:  The Arista network device must be configured for Syslog server for auditing data by using the following commands:
+
+                  switch(config)#logging host 192.168.16.30 514
+
+.
