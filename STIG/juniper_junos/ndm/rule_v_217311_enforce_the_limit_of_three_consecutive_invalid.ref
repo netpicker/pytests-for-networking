@@ -1,0 +1,23 @@
+.rule_v_217311_enforce_the_limit_of_three_consecutive_invalid:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-217311 / JUNI-ND-000150 / CAT II
+                  The Juniper router must be configured to enforce the limit of three consecutive invalid logon attempts after which time lock out the user account from accessing the device for 15 minutes.
+
+    Check:        Review the router configuration to verify that it enforces the limit of three consecutive invalid logon attempts after which time it will lockout the user account from accessing the router for 15 minutes as shown in the example below.
+
+                      login {
+                          retry-options {
+                              tries-before-disconnect 3;
+                              lockout-period 15;
+                          }
+
+                  If the router is not configured to enforce the limit of three consecutive invalid logon attempts after which time it will lockout the user account from accessing the router for 15 minutes, this is a finding.
+
+    Remediation:  Configure the router to enforce the limit of three consecutive invalid logon attempts and lock out the user account from accessing the device for 15 minutes as shown in the example below.
+
+                  [edit system login]
+                  set retry-options tries-before-disconnect 3
+                  set retry-options lockout-period 15
+
+.

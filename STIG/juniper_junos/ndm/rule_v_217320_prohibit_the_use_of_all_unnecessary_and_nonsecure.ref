@@ -1,0 +1,28 @@
+.rule_v_217320_prohibit_the_use_of_all_unnecessary_and_nonsecure:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-217320 / JUNI-ND-000470 / CAT I
+                  The Juniper router must be configured to prohibit the use of all unnecessary and nonsecure functions and services.
+
+    Check:        Review the services that have been enabled as shown in the following configuration example:
+                      services {
+                          finger;
+                          telnet;
+                          xnm-clear-text;
+                          netconf {
+                              ssh;
+                          }
+                      }
+
+                  Services such as finger, telnet, and clear text-based JUNOScript connections should never be enabled. Other services such as Netconf, FTP, DHCP, and SSL-based JUNOScript connections should only be enabled if operationally required.
+
+                  If the router is not configured to prohibit the use of all unnecessary and non-secure functions and services, this is a finding.
+
+    Remediation:  Disable the following services if enabled as shown in the example below.
+
+                  [edit system services]
+                  delete telnet
+                  delete finger
+                  delete xnm-clear-text
+
+.

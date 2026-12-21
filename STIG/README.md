@@ -6,6 +6,7 @@ Netpicker rules for the DISA [Security Technical Implementation Guides](https://
 | Platform    | STIG                                        | Rules | Automated |
 |-------------|---------------------------------------------|-------|-----------|
 | `fortinet`  | [Fortinet FortiGate Firewall NDM V1R6](fortinet/README.md) | 60 | 49 |
+| `juniper_junos` | [Juniper Router NDM V3R2](juniper_junos/README.md) | 49 | 45 |
 
 ## Layout
 

@@ -1,0 +1,35 @@
+.rule_v_217344_generate_log_records_when_administrator_privileges:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-217344 / JUNI-ND-001240 / CAT II
+                  The Juniper router must be configured to generate log records when administrator privileges are deleted.
+
+    Check:        Review the router configuration to verify that it is compliant with this requirement as shown in the example below.
+
+                     syslog {
+                          file LOG_FILE {
+                              change-log info;
+                          }
+                      }
+
+                  Note: The parameter "any" can be in place of "change-log" as this will log everything. Also, a syslog server can be configured in addition to or in lieu of logging to a file as shown in the example below.
+
+                  system {
+                     syslog {
+                          host x.x.x.x {
+                              any info;
+                          }
+                      }
+
+                  If the router is not configured to generate log records when administrator privileges are deleted, this is a finding.
+
+    Remediation:  Configure the router to generate log records when administrator privileges are deleted as shown in the example below.
+
+                  [edit system]
+                  set syslog file LOG_FILE change-log info
+
+                  Note: The parameter "any" can be in place of "change-log" as this will log everything. Also, a syslog server can be configured in addition to or in lieu of logging to a file as shown in the example below.
+
+                  set syslog host x.x.x.x any info
+
+.

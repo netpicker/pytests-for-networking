@@ -1,0 +1,37 @@
+.rule_v_217330_audit_the_execution_of_privileged_functions:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-217330 / JUNI-ND-000930 / CAT II
+                  The Juniper router must be configured to audit the execution of privileged functions.
+
+    Check:        Review the router configuration to verify that it is compliant with this requirement. The configuration example below will log all commands entered from the command line interface as well as log all configuration changes.
+
+                  syslog {
+                          file LOG_FILE {
+                              interactive-commands;
+                              change-log info
+                          }
+                      }
+
+                  Note: The parameter "any" can be in place of configuring specific events as this will log everything. Also, a syslog server can be configured in addition to or in lieu of logging to a file as shown in the example below.
+
+                  system {
+                     syslog {
+                          host 10.1.58.2 {
+                              any info;
+                          }
+                      }
+
+                  If the router is not configured to log all commands entered from the command line interface as well as log all configuration changes, this is a finding.
+
+    Remediation:  Configure the router to log all commands entered from the command line interface as well as log all configuration changes as shown in the following example:
+
+                  [edit system]
+                  set syslog file LOG_FILE interactive-commands
+                  set syslog file LOG_FILE change-log info
+
+                  Note: The parameter "any" can be in place of configuring specific events as this will log everything. Also, a syslog server can be configured in addition to or in lieu of logging to a file as shown in the example below.
+
+                  set syslog host 10.1.58.2 any info
+
+.

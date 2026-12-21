@@ -1,0 +1,27 @@
+.rule_v_217334_synchronize_its_clock_with_the_primary:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-217334 / JUNI-ND-001020 / CAT II
+                  The Juniper router must be configured to synchronize its clock with the primary and secondary time sources using redundant authoritative time sources.
+
+    Check:        Review the router configuration to verify that it is compliant with this requirement as shown in the configuration example below.
+
+                  system {
+                  …
+                  …
+                  …
+                      }
+                      ntp {
+                          server x.x.x.x prefer;
+                          server x.x.x.x;
+                       }
+
+                  If the router is not configured to synchronize its clock with redundant authoritative time sources, this is a finding.
+
+    Remediation:  Configure the router to synchronize its clock with redundant authoritative time sources as shown in the example below.
+
+                  [edit system ntp]
+                  set server x.x.x.x
+                  set server x.x.x.x prefer
+
+.

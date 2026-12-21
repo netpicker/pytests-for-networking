@@ -1,0 +1,319 @@
+defaults:
+  devices:
+    - platform: juniper_junos
+
+tests:
+  rule_v_217336_prohibit_installation_of_software_without_explicit:
+    # ENGINEER denies request system software
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name R1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            login {
+                message "You are accessing a U.S. Government (USG) Information System (IS) that is provided\nfor USG-authorized use only.\n\nBy using this IS (which includes any device attached to this IS), you consent to the\nfollowing conditions:";
+                class AUDITOR {
+                    idle-timeout 5;
+                    permissions [ configure view view-configuration ];
+                    allow-configuration "(system syslog)";
+                }
+                class ENGINEER {
+                    idle-timeout 5;
+                    permissions all;
+                    deny-commands "(file delete)|(request system software)";
+                    deny-configuration "(system syslog)";
+                }
+                user AUDIT {
+                    uid 2002;
+                    class AUDITOR;
+                }
+                user LAST_RESORT {
+                    uid 2000;
+                    class ENGINEER;
+                    authentication {
+                        encrypted-password "$6$EXAMPLE$LastResort"; ## SECRET-DATA
+                    }
+                }
+                user remote {
+                    uid 2001;
+                    class ENGINEER;
+                }
+                password {
+                    minimum-length 15;
+                    minimum-upper-cases 1;
+                    minimum-lower-cases 1;
+                    minimum-numerics 1;
+                    minimum-punctuations 1;
+                }
+                retry-options {
+                    tries-before-disconnect 3;
+                    lockout-period 15;
+                }
+            }
+        }
+    # ENGINEER without deny-commands
+    - outcome: TESTS_FAILED
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name R1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            login {
+                message "You are accessing a U.S. Government (USG) Information System (IS) that is provided\nfor USG-authorized use only.\n\nBy using this IS (which includes any device attached to this IS), you consent to the\nfollowing conditions:";
+                class AUDITOR {
+                    idle-timeout 5;
+                    permissions [ configure view view-configuration ];
+                    allow-configuration "(system syslog)";
+                }
+                class ENGINEER {
+                    idle-timeout 5;
+                    permissions all;
+                    deny-configuration "(system syslog)";
+                }
+                user AUDIT {
+                    uid 2002;
+                    class AUDITOR;
+                }
+                user LAST_RESORT {
+                    uid 2000;
+                    class ENGINEER;
+                    authentication {
+                        encrypted-password "$6$EXAMPLE$LastResort"; ## SECRET-DATA
+                    }
+                }
+                user remote {
+                    uid 2001;
+                    class ENGINEER;
+                }
+                password {
+                    minimum-length 15;
+                    minimum-upper-cases 1;
+                    minimum-lower-cases 1;
+                    minimum-numerics 1;
+                    minimum-punctuations 1;
+                }
+                retry-options {
+                    tries-before-disconnect 3;
+                    lockout-period 15;
+                }
+            }
+        }
+    # ENGINEER denies only file delete
+    - outcome: TESTS_FAILED
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name R1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            login {
+                message "You are accessing a U.S. Government (USG) Information System (IS) that is provided\nfor USG-authorized use only.\n\nBy using this IS (which includes any device attached to this IS), you consent to the\nfollowing conditions:";
+                class AUDITOR {
+                    idle-timeout 5;
+                    permissions [ configure view view-configuration ];
+                    allow-configuration "(system syslog)";
+                }
+                class ENGINEER {
+                    idle-timeout 5;
+                    permissions all;
+                    deny-commands "(file delete)";
+                    deny-configuration "(system syslog)";
+                }
+                user AUDIT {
+                    uid 2002;
+                    class AUDITOR;
+                }
+                user LAST_RESORT {
+                    uid 2000;
+                    class ENGINEER;
+                    authentication {
+                        encrypted-password "$6$EXAMPLE$LastResort"; ## SECRET-DATA
+                    }
+                }
+                user remote {
+                    uid 2001;
+                    class ENGINEER;
+                }
+                password {
+                    minimum-length 15;
+                    minimum-upper-cases 1;
+                    minimum-lower-cases 1;
+                    minimum-numerics 1;
+                    minimum-punctuations 1;
+                }
+                retry-options {
+                    tries-before-disconnect 3;
+                    lockout-period 15;
+                }
+            }
+        }
+    # AUDITOR given maintenance
+    - outcome: TESTS_FAILED
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name R1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            login {
+                message "You are accessing a U.S. Government (USG) Information System (IS) that is provided\nfor USG-authorized use only.\n\nBy using this IS (which includes any device attached to this IS), you consent to the\nfollowing conditions:";
+                class AUDITOR {
+                    idle-timeout 5;
+                    permissions [ configure maintenance view view-configuration ];
+                    allow-configuration "(system syslog)";
+                }
+                class ENGINEER {
+                    idle-timeout 5;
+                    permissions all;
+                    deny-commands "(file delete)|(request system software)";
+                    deny-configuration "(system syslog)";
+                }
+                user AUDIT {
+                    uid 2002;
+                    class AUDITOR;
+                }
+                user LAST_RESORT {
+                    uid 2000;
+                    class ENGINEER;
+                    authentication {
+                        encrypted-password "$6$EXAMPLE$LastResort"; ## SECRET-DATA
+                    }
+                }
+                user remote {
+                    uid 2001;
+                    class ENGINEER;
+                }
+                password {
+                    minimum-length 15;
+                    minimum-upper-cases 1;
+                    minimum-lower-cases 1;
+                    minimum-numerics 1;
+                    minimum-punctuations 1;
+                }
+                retry-options {
+                    tries-before-disconnect 3;
+                    lockout-period 15;
+                }
+            }
+        }
+    # user with the predefined super-user class (authorized)
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name R1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            login {
+                message "You are accessing a U.S. Government (USG) Information System (IS) that is provided\nfor USG-authorized use only.\n\nBy using this IS (which includes any device attached to this IS), you consent to the\nfollowing conditions:";
+                class AUDITOR {
+                    idle-timeout 5;
+                    permissions [ configure view view-configuration ];
+                    allow-configuration "(system syslog)";
+                }
+                class ENGINEER {
+                    idle-timeout 5;
+                    permissions all;
+                    deny-commands "(file delete)|(request system software)";
+                    deny-configuration "(system syslog)";
+                }
+                user AUDIT {
+                    uid 2002;
+                    class AUDITOR;
+                }
+                user LAST_RESORT {
+                    uid 2000;
+                    class super-user;
+                    authentication {
+                        encrypted-password "$6$EXAMPLE$LastResort"; ## SECRET-DATA
+                    }
+                }
+                user remote {
+                    uid 2001;
+                    class ENGINEER;
+                }
+                password {
+                    minimum-length 15;
+                    minimum-upper-cases 1;
+                    minimum-lower-cases 1;
+                    minimum-numerics 1;
+                    minimum-punctuations 1;
+                }
+                retry-options {
+                    tries-before-disconnect 3;
+                    lockout-period 15;
+                }
+            }
+        }
+    # no login users
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name R1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            services {
+                ssh {
+                    protocol-version v2;
+                    ciphers [ aes256-ctr aes128-ctr ];
+                    macs [ hmac-sha2-512 hmac-sha2-256 ];
+                    max-sessions-per-connection 3;
+                    connection-limit 3;
+                }
+                netconf {
+                    ssh;
+                }
+            }
+        }

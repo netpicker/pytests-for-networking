@@ -1,0 +1,46 @@
+.rule_v_217308_automatically_audit_account_disabling_actions:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-217308 / JUNI-ND-000110 / CAT II
+                  The Juniper router must be configured to automatically audit account disabling actions.
+
+    Check:        Review the router configuration to determine if it audits the disabling of accounts. This requirement can be met by ensuring that configuration changes are logged as shown in the following example:
+
+                  system {
+                      syslog {
+                          file LOG_FILE {
+                              change-log info;
+                          }
+                      }
+                  }
+
+                  Note: The parameter “any” can be in place of “change-log” as this will log everything. Also, a syslog server can be configured in addition to or in lieu of logging to a file as shown in the example below.
+
+                  system {
+                     syslog {
+                          host 10.1.58.2 {
+                              any info;
+                          }
+                          file LOG_FILE {
+                              change-log info;
+                          }
+                          console {
+                              any error;
+                          }
+                      }
+                  }
+
+                  If the disabling of accounts is not audited, this is a finding.
+
+                  Note: Accounts can be disabled by changing the assigned class to unauthorized (no permissions).
+
+    Remediation:  Configure the router to audit the disabling of accounts. This requirement can be met by ensuring that configuration changes are logged as shown in the following example:
+
+                  [edit system]
+                  set syslog file LOG_FILE change-log info
+
+                  Note: The parameter “any” can be in place of “change-log” as this will log everything. Also, a syslog server can be configured in addition to or in lieu of logging to a file as shown in the example below.
+
+                  set syslog host 10.1.58.2 any info
+
+.

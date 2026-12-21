@@ -1,0 +1,23 @@
+.rule_v_217348_off_load_log_records_onto_a_different_system_than:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-217348 / JUNI-ND-001300 / CAT II
+                  The Juniper router must be configured to off-load log records onto a different system than the system being audited.
+
+    Check:        Review the router configuration to verify that it is compliant with this requirement as shown in the example below.
+
+                  system {
+                     syslog {
+                          host x.x.x.x {
+                              any info;
+                          }
+                      }
+
+                  If the router is not configured to off-load log records onto a different system than the system being audited, this is a finding.
+
+    Remediation:  Configure the router to send log records to a syslog server as shown in the example below.
+
+                  [edit system]
+                  set syslog host x.x.x.x any info
+
+.

@@ -86,8 +86,13 @@ def read_xccdf(path: Path) -> Stig:
 
 
 def slug(title: str, limit: int = 50) -> str:
-    """'The FortiGate device must enforce a minimum 15-character password length.' -> 'enforce_a_minimum_15...'"""
+    """'The FortiGate device must enforce a minimum 15-character password length.' -> 'enforce_a_minimum_15...'
+
+    A leading 'be configured to/with' is dropped: 'The Juniper router must be configured to enforce ...' ->
+    'enforce_...'.
+    """
     text = title.split(' must ', 1)[-1].lower()
+    text = re.sub(r'^be configured (to|with) ', '', text)  # Juniper: 'must be configured to enforce ...'
     words = re.findall(r'[a-z0-9]+', text)
     out = ''
     for word in words:
@@ -106,8 +111,8 @@ def _block(label: str, text: str) -> str:
     return f'    {label:<14}{body}\n'
 
 
-def ref_text(stig: Stig, rule: StigRule) -> str:
-    return (f'.{rule.name}:\n\n'
+def ref_text(stig: Stig, rule: StigRule, name: str) -> str:
+    return (f'.{name}:\n\n'
             f'    STIG:         {stig.label}\n'
             f'                  {rule.vid} / {rule.stig_id} / {rule.cat}\n'
             f'                  {rule.title}\n\n'
@@ -165,8 +170,9 @@ def main():
 
     created = 0
     for rule in stig.rules:
-        (rule_dir / f'{rule.name}.ref').write_text(ref_text(stig, rule))
         existing = list(rule_dir.glob(f'rule_v_{rule.vid[2:]}_*.py'))
+        name = existing[0].stem if existing else rule.name  # keep the name of a rule written for an older title
+        (rule_dir / f'{name}.ref').write_text(ref_text(stig, rule, name))
         if not existing:
             (rule_dir / f'{rule.name}.py').write_text(stub_text(stig, rule, args.platform))
             created += 1

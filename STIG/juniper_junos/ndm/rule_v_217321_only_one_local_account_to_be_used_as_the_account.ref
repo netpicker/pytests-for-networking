@@ -1,0 +1,49 @@
+.rule_v_217321_only_one_local_account_to_be_used_as_the_account:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-217321 / JUNI-ND-000490 / CAT II
+                  The Juniper router must be configured with only one local account to be used as the account of last resort in the event the authentication server is unavailable.
+
+    Check:        Review the router configuration to verify that a local account for last resort has been configured as shown in the following example:
+
+                  system {
+                      authentication-order radius;
+                      }
+                      login {
+                          class ENGINEER {
+                              permissions all;
+                              deny-commands "(file delete)";
+                              deny-configuration "(system syslog)";
+                          }
+                           user Last_Resort {
+                              uid 2000;
+                              class ENGINEER;
+                              authentication {
+                                  encrypted-password "$1$CYrhql/I$v2ydLnac9EPdA1F/KvROT1"; ## SECRET-DATA
+                              }
+                          }
+
+                  Note: If there is no response from the authentication server, JUNOS will authenticate using a local account as last resort. It is recommended to not configure password at the end of the authentication order, as JUNOS will attempt to authenticate using a local account upon a rejection from the authentication server if password is in the authentication order. The last resort account is used when the authentication server is down.
+
+                  If the router is not configured with only one local account to be used as the account of last resort in the event the authentication server is unavailable, this is a finding.
+
+    Remediation:  Step 1: Configure a class with the necessary privileges to troubleshoot network outage and restore operations as shown in the following example:
+
+                  [edit system]
+                  set login class ENGINEER permissions all
+                  set login class ENGINEER deny-configuration "(system syslog)"
+                  set login class ENGINEER deny-commands “(file delete)”
+
+                  Step 2: Assign the account of last resort to the ENGINEER class.
+
+                  set user LAST_RESORT class ENGINEER authentication plain-text-password
+                  New password: xxxxxxxxxxxxx
+
+                  Step 3: Configure the authentication order to use the local account if the authentication server is not reachable as shown in the example below.
+
+                  [edit system]
+                  set authentication-order radius
+
+                  Note: If there is no response from the authentication server, JUNOS will authenticate using a local account as last resort. It is recommended to not configure password at the end of the authentication order, as JUNOS will attempt to authenticate using a local account upon a rejection from the authentication server if password is in the authentication order. The last resort account is used when the authentication server is down.
+
+.

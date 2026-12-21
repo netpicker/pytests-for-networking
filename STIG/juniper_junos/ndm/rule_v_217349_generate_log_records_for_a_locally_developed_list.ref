@@ -1,0 +1,43 @@
+.rule_v_217349_generate_log_records_for_a_locally_developed_list:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-217349 / JUNI-ND-001340 / CAT II
+                  The Juniper router must be configured to generate log records for a locally developed list of auditable events.
+
+    Check:        Review the router configuration to verify that it is compliant with this requirement. The example below illustrates how selected events can be logged.
+
+                     syslog {
+                          file LOG_FILE {
+                              authorization info;
+                              any info;
+                              change-log info;
+                          }
+                      }
+
+                  Note: A syslog server can be configured in lieu of logging to a file as shown in the example below.
+
+                  system {
+                     syslog {
+                          host x.x.x.x {
+                              authorization info;
+                              any info;
+                             change-log info;
+                          }
+                      }
+
+                  If the router is not configured to generate log records for a locally developed list of auditable events, this is a finding.
+
+    Remediation:  Configure the router to generate log records for a locally developed list of auditable events as shown in the example below.
+
+                  [edit system]
+                  set syslog file LOG_FILE authorization info
+                  set syslog file LOG_FILE any info
+                  set syslog file LOG_FILE change-log info
+
+                  Note: A syslog server can be configured in lieu of logging to a file as shown in the example below.
+
+                  set syslog host x.x.x.x authorization info
+                  set syslog host x.x.x.x any info
+                  set syslog host x.x.x.x change-log info
+
+.

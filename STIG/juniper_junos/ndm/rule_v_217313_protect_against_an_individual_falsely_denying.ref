@@ -1,0 +1,43 @@
+.rule_v_217313_protect_against_an_individual_falsely_denying:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-217313 / JUNI-ND-000210 / CAT II
+                  The Juniper router must be configured to protect against an individual falsely denying having performed organization-defined actions to be covered by non-repudiation.
+
+    Check:        Review the router configuration to determine if it logs configuration changes as shown in the following example:
+
+                  system {
+                      syslog {
+                          file LOG_FILE {
+                              change-log info;
+                          }
+                      }
+                  }
+
+                  Note: The parameter “any” can be in place of “change-log” as this will log everything. Also, a syslog server can be configured in addition to or in lieu of logging to a file as shown in the example below.
+
+                  system {
+                     syslog {
+                          host 10.1.58.2 {
+                              any info;
+                          }
+                          file LOG_FILE {
+                              change-log info;
+                          }
+                          console {
+                              any error;
+                          }
+                      }
+                  }
+
+                  If configuration change activity is not logged, this is a finding.
+
+    Remediation:  Configure the router to log configuration changes as shown in the following example:
+
+                  set syslog file LOG_FILE change-log info
+
+                  Note: The parameter “any” can be in place of “change-log” as this will log everything. Also, a syslog server can be configured in addition to or in lieu of logging to a file as shown in the example below.
+
+                  set syslog host 10.1.58.2 any info
+
+.
