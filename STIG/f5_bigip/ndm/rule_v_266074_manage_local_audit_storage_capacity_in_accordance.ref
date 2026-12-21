@@ -1,0 +1,21 @@
+.rule_v_266074_manage_local_audit_storage_capacity_in_accordance:
+
+    STIG:         F5 BIG-IP TMOS NDM STIG V1R3 (30 Sep 2026)
+                  V-266074 / F5BI-DM-300033 / CAT III
+                  The F5 BIG-IP appliance must manage local audit storage capacity in accordance with organization-defined audit record storage requirements.
+
+    Check:        Verify the site configures the local audit record storage capacity using any of the following log-related elements in accordance with the site's System Security Plan:
+                  - Log rotation frequency.
+                  - Age at which log files become eligible for removal.
+                  - The number of archive copies that the system retains.
+                  - The message count for alertd log check.
+
+                  If the site does not manage log storage capacity in compliance with the SSP or if the process is not documented, this is a finding.
+
+    Remediation:  To manage audit record storage capacity, configure the following log-related elements on the BIG-IP system in accordance with the site's System Security Plan:
+                  - Change the log rotation frequency.
+                  - Change the age at which log files become eligible for removal.
+                  - Change the number of archive copies that the system retains.
+                  - Change the message count for alertd log check.
+
+.

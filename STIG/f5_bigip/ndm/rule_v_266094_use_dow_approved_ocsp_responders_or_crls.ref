@@ -1,0 +1,25 @@
+.rule_v_266094_use_dow_approved_ocsp_responders_or_crls:
+
+    STIG:         F5 BIG-IP TMOS NDM STIG V1R3 (30 Sep 2026)
+                  V-266094 / F5BI-DM-300056 / CAT I
+                  The F5 BIG-IP appliance must be configured to use DoW approved OCSP responders or CRLs to validate certificates used for PKI-based authentication.
+
+    Check:        From the BIG-IP GUI:
+                  1. System.
+                  2. Users.
+                  3. Authentication.
+                  4. If "User Directory" is configured for "Remote - ClientCert LDAP", verify the "OCSP Responder" configured is DoW approved.
+                  Note: The OCSP Override option must be set to "on" to view the OCSP Responder value.
+
+                  If the BIG-IP appliance is not configured to use DoW-approved OCSP responders or CRLs to validate certificates used for PKI-based authentication, this is a finding.
+
+    Remediation:  From the BIG-IP GUI:
+                  1. System.
+                  2. Users.
+                  3. Authentication.
+                  4. If ClientCert LDAP is used as the remote authentication type, click "Change".
+                  6. Set "OCSP Responder" IP address to one that is DoW approved.
+                  Note: The OCSP Override option must be set to "on" to view the OCSP Responder value.
+                  7. Click "Finish".
+
+.

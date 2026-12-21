@@ -1,0 +1,20 @@
+.rule_v_266135_restrict_a_consistent_inbound_ip_for_the_entire:
+
+    STIG:         F5 BIG-IP TMOS NDM STIG V1R3 (30 Sep 2026)
+                  V-266135 / F5BI-DM-300099 / CAT II
+                  The F5 BIG-IP appliance must be configured to restrict a consistent inbound IP for the entire management session.
+
+    Check:        From the BIG-IP GUI:
+                  1. System.
+                  2. Preferences.
+                  3. Under "Security Settings", verify "Require A Consistent Inbound IP For The Entire Web Session" box is checked.
+
+                  If the BIG-IP appliance is not configured to require a consistent inbound IP for the entire session for management sessions, this is a finding.
+
+    Remediation:  From the BIG-IP GUI:
+                  1. System.
+                  2. Preferences.
+                  3. Under "Security Settings", check "Require A Consistent Inbound IP For The Entire Web Session".
+                  4. Update.
+
+.

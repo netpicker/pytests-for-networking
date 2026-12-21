@@ -1,0 +1,30 @@
+.rule_v_266066_only_one_local_account_to_be_used_as_the_account:
+
+    STIG:         F5 BIG-IP TMOS NDM STIG V1R3 (30 Sep 2026)
+                  V-266066 / F5BI-DM-300009 / CAT II
+                  The F5 BIG-IP appliance must be configured with only one local account to be used as the account of last resort in the event the authentication server is unavailable.
+
+    Check:        From the BIG-IP GUI:
+                  1. System.
+                  2. Users.
+                  3. User List.
+                  4. Verify there is only one account of last resort listed.
+
+                  From the BIG-IP console, type the following command:
+
+                  tmsh list auth user
+
+                  If there is more than one account of last resort listed, this is a finding.
+
+    Remediation:  From the BIG-IP GUI:
+                  1. System.
+                  2. Users.
+                  3. User List.
+                  4. Delete any local users that are not the account of last resort.
+
+                  From the BIG-IP console, type the following commands:
+
+                  tmsh delete auth user <username>
+                  tmsh save sys config
+
+.

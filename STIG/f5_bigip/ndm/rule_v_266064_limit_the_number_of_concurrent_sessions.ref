@@ -1,0 +1,31 @@
+.rule_v_266064_limit_the_number_of_concurrent_sessions:
+
+    STIG:         F5 BIG-IP TMOS NDM STIG V1R3 (30 Sep 2026)
+                  V-266064 / F5BI-DM-300001 / CAT II
+                  The F5 BIG-IP appliance must be configured to limit the number of concurrent sessions to the Configuration Utility to 10 or an organization-defined number.
+
+    Check:        From the BIG-IP GUI:
+                  1. System.
+                  2. Preferences.
+                  3. Verify that System Settings view is set to Advanced.
+                  4. Verify Maximum HTTP connections to Configuration Utility is set to 10 or an organization-defined number.
+
+                  From the BIG-IP console, type the following command:
+
+                  tmsh list sys httpd max-clients
+
+                  If the device is not configured to limit the number of concurrent sessions to the Configuration Utility to 10 or an organization-defined number, this is a finding.
+
+    Remediation:  From the BIG-IP GUI:
+                  1. System.
+                  2. Preferences.
+                  3. Set System Settings view to Advanced.
+                  4. Maximum HTTP connections to Configuration Utility: enter 10 or an organization-defined number.
+                  5. Update.
+
+                  From the BIG-IP console, type the following commands:
+
+                  tmsh modify sys httpd max-clients <10 or an organization-defined number>
+                  tmsh save sys config
+
+.

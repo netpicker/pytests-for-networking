@@ -1,0 +1,29 @@
+.rule_v_266096_conduct_backups_of_the_configuration_at_a_weekly:
+
+    STIG:         F5 BIG-IP TMOS NDM STIG V1R3 (30 Sep 2026)
+                  V-266096 / F5BI-DM-300060 / CAT II
+                  The F5 BIG-IP appliance must conduct backups of the configuration at a weekly or organization-defined frequency and store on a separate device.
+
+    Check:        From the BIG-IP GUI:
+                  1. System.
+                  2. Archives.
+                  3. Review the list of archives to verify backups are conducted in accordance with the local backup policy.
+
+                  From the BIG-IP console, type the following command:
+
+                  tmsh list sys ucs
+
+                  If the BIG-IP appliance is not configured to back up at system-level information weekly or at an organization-defined frequency this is a finding.
+
+    Remediation:  Document this process in the system security plan (SSP) and perform periodic manual backups. This process backs up the current configuration. Backups must be weekly or a documented organization-defined frequency.
+
+                  From the BIG-IP GUI:
+                  1. System.
+                  2. Archives.
+                  3. Create.
+
+                  From the BIG-IP console, type the following command:
+
+                  tmsh save sys ucs <name>
+
+.

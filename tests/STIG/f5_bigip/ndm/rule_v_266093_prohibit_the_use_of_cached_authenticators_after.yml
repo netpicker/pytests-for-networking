@@ -1,0 +1,358 @@
+defaults:
+  devices:
+    - platform: f5_linux
+
+tests:
+  rule_v_266093_prohibit_the_use_of_cached_authenticators_after:
+    # TACACS+: not applicable, skipped
+    - outcome: OK
+      configuration: |
+        auth password-policy {
+            lockout-duration 900
+            max-login-failures 3
+            minimum-length 15
+            required-lowercase 1
+            required-numeric 1
+            required-special 1
+            required-uppercase 1
+        }
+        auth remote-role {
+            role-info {
+                f5-admins {
+                    attribute F5-LTM-User-Info-1=f5-admins
+                    console tmsh
+                    line-order 1
+                    role admin
+                    user-partition All
+                }
+                f5-auditors {
+                    attribute F5-LTM-User-Info-1=f5-auditors
+                    line-order 2
+                    role auditor
+                    user-partition All
+                }
+            }
+        }
+        auth remote-user { }
+        auth source {
+            type tacacs
+        }
+        auth tacacs Common/system-auth {
+            authentication use-all-servers
+            protocol ip
+            secret $M$Ab$EXAMPLEtacacsSecret==
+            servers { 10.1.48.10 10.1.48.11 }
+            service ppp
+        }
+        auth user admin {
+            description "Admin User"
+            encrypted-password $6$EXAMPLE$LastResortHashOnly
+            partition Common
+            partition-access {
+                all-partitions {
+                    role admin
+                }
+            }
+            shell tmsh
+        }
+        cli global-settings {
+            idle-timeout 5
+        }
+        cli preference {
+            alias-path { /Common }
+            display-threshold 0
+            pager disabled
+        }
+        cm device Common/bigip1.example.mil {
+            base-mac 00:50:56:01:16:00
+            build 0.0.6
+            chassis-id 67a11336-b3bb-4a44-2d643893b983
+            edition "Point Release 3"
+            failover-state active
+            hostname bigip1.example.mil
+            management-ip 10.1.48.5
+            marketing-name "BIG-IP Virtual Edition"
+            platform-id Z100
+            product BIG-IP
+            self-device true
+            time-zone UTC
+            version 17.1.1.3
+        }
+        ltm pool Common/pool_app_https {
+            members {
+                Common/10.1.20.21:https {
+                    address 10.1.20.21
+                }
+                Common/10.1.20.22:https {
+                    address 10.1.20.22
+                }
+            }
+            monitor Common/https
+        }
+        ltm virtual Common/vs_app_https {
+            creation-time 2026-11-02:09:14:22
+            destination Common/10.1.20.10:https
+            ip-protocol tcp
+            last-modified-time 2026-11-02:09:14:22
+            mask 255.255.255.255
+            pool Common/pool_app_https
+            profiles {
+                Common/clientssl {
+                    context clientside
+                }
+                Common/http { }
+                Common/tcp { }
+            }
+            serverssl-use-sni disabled
+            source 0.0.0.0/0
+            source-address-translation {
+                type automap
+            }
+            translate-address enabled
+            translate-port enabled
+            vs-index 2
+        }
+        net interface 1.1 {
+            media-fixed 10000T-FD
+        }
+        net self Common/self_internal {
+            address 10.1.20.5/24
+            traffic-group Common/traffic-group-local-only
+            vlan Common/internal
+        }
+        net vlan Common/internal {
+            interfaces {
+                1.1 { }
+            }
+            tag 4094
+        }
+        sys daemon-log-settings mcpd {
+            audit enabled
+        }
+        sys daemon-log-settings tmm { }
+        sys global-settings {
+            console-inactivity-timeout 300
+            gui-security-banner-text "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+        -At any time, the USG may inspect and seize data stored on this IS."
+            gui-setup disabled
+            hostname bigip1.example.mil
+            mgmt-dhcp disabled
+        }
+        sys httpd {
+            auth-pam-dashboard-timeout on
+            auth-pam-idle-timeout 300
+        }
+        sys management-ip 10.1.48.5/24 { }
+        sys ntp {
+            include "server 10.1.12.10 key 1 iburst trustedkey 1
+        server 10.1.22.13 key 1 iburst trustedkey 1"
+            timezone UTC
+        }
+        sys provision ltm {
+            level nominal
+        }
+        sys snmp {
+            agent-addresses { tcp6:161 udp6:161 }
+        }
+        sys sshd {
+            banner enabled
+            banner-text "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+        -At any time, the USG may inspect and seize data stored on this IS."
+            inactivity-timeout 300
+        }
+        sys syslog {
+            remote-servers {
+                syslog_1 {
+                    host 10.1.48.20
+                }
+                syslog_2 {
+                    host 10.1.48.21
+                }
+            }
+        }
+    # ClientCert LDAP: manual check, skipped
+    - outcome: OK
+      configuration: |
+        auth password-policy {
+            lockout-duration 900
+            max-login-failures 3
+            minimum-length 15
+            required-lowercase 1
+            required-numeric 1
+            required-special 1
+            required-uppercase 1
+        }
+        auth remote-role {
+            role-info {
+                f5-admins {
+                    attribute F5-LTM-User-Info-1=f5-admins
+                    console tmsh
+                    line-order 1
+                    role admin
+                    user-partition All
+                }
+                f5-auditors {
+                    attribute F5-LTM-User-Info-1=f5-auditors
+                    line-order 2
+                    role auditor
+                    user-partition All
+                }
+            }
+        }
+        auth remote-user { }
+        auth source {
+            type cert-ldap
+        }
+        auth cert-ldap Common/system-auth {
+            bind-dn "cn=bigip,ou=svc,dc=example,dc=mil"
+            bind-pw $M$Gh$EXAMPLEbindPassword==
+            search-base-dn "ou=people,dc=example,dc=mil"
+            servers { ldap1.example.mil ldap2.example.mil }
+            ssl enabled
+        }
+        auth user admin {
+            description "Admin User"
+            encrypted-password $6$EXAMPLE$LastResortHashOnly
+            partition Common
+            partition-access {
+                all-partitions {
+                    role admin
+                }
+            }
+            shell tmsh
+        }
+        cli global-settings {
+            idle-timeout 5
+        }
+        cli preference {
+            alias-path { /Common }
+            display-threshold 0
+            pager disabled
+        }
+        cm device Common/bigip1.example.mil {
+            base-mac 00:50:56:01:16:00
+            build 0.0.6
+            chassis-id 67a11336-b3bb-4a44-2d643893b983
+            edition "Point Release 3"
+            failover-state active
+            hostname bigip1.example.mil
+            management-ip 10.1.48.5
+            marketing-name "BIG-IP Virtual Edition"
+            platform-id Z100
+            product BIG-IP
+            self-device true
+            time-zone UTC
+            version 17.1.1.3
+        }
+        ltm pool Common/pool_app_https {
+            members {
+                Common/10.1.20.21:https {
+                    address 10.1.20.21
+                }
+                Common/10.1.20.22:https {
+                    address 10.1.20.22
+                }
+            }
+            monitor Common/https
+        }
+        ltm virtual Common/vs_app_https {
+            creation-time 2026-11-02:09:14:22
+            destination Common/10.1.20.10:https
+            ip-protocol tcp
+            last-modified-time 2026-11-02:09:14:22
+            mask 255.255.255.255
+            pool Common/pool_app_https
+            profiles {
+                Common/clientssl {
+                    context clientside
+                }
+                Common/http { }
+                Common/tcp { }
+            }
+            serverssl-use-sni disabled
+            source 0.0.0.0/0
+            source-address-translation {
+                type automap
+            }
+            translate-address enabled
+            translate-port enabled
+            vs-index 2
+        }
+        net interface 1.1 {
+            media-fixed 10000T-FD
+        }
+        net self Common/self_internal {
+            address 10.1.20.5/24
+            traffic-group Common/traffic-group-local-only
+            vlan Common/internal
+        }
+        net vlan Common/internal {
+            interfaces {
+                1.1 { }
+            }
+            tag 4094
+        }
+        sys daemon-log-settings mcpd {
+            audit enabled
+        }
+        sys daemon-log-settings tmm { }
+        sys global-settings {
+            console-inactivity-timeout 300
+            gui-security-banner-text "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+        -At any time, the USG may inspect and seize data stored on this IS."
+            gui-setup disabled
+            hostname bigip1.example.mil
+            mgmt-dhcp disabled
+        }
+        sys httpd {
+            auth-pam-dashboard-timeout on
+            auth-pam-idle-timeout 300
+        }
+        sys management-ip 10.1.48.5/24 { }
+        sys ntp {
+            include "server 10.1.12.10 key 1 iburst trustedkey 1
+        server 10.1.22.13 key 1 iburst trustedkey 1"
+            timezone UTC
+        }
+        sys provision ltm {
+            level nominal
+        }
+        sys snmp {
+            agent-addresses { tcp6:161 udp6:161 }
+        }
+        sys sshd {
+            banner enabled
+            banner-text "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+        -At any time, the USG may inspect and seize data stored on this IS."
+            inactivity-timeout 300
+        }
+        sys syslog {
+            remote-servers {
+                syslog_1 {
+                    host 10.1.48.20
+                }
+                syslog_2 {
+                    host 10.1.48.21
+                }
+            }
+        }

@@ -1,0 +1,51 @@
+.rule_v_266079_use_at_least_two_authentication_servers:
+
+    STIG:         F5 BIG-IP TMOS NDM STIG V1R3 (30 Sep 2026)
+                  V-266079 / F5BI-DM-300040 / CAT I
+                  The F5 BIG-IP appliance must be configured to use at least two authentication servers to authenticate administrative users.
+
+    Check:        From the BIG-IP GUI:
+                  RADIUS:
+                  1. System.
+                  2. Users.
+                  3. Authentication.
+                  4. If "User Directory" is configured for "Remote - RADIUS", verify different Primary and Secondary Hosts exist in the configuration.
+                  Note: To view Primary and Secondary Hosts, the "Server Configuration" must be set to "Primary & Secondary".
+
+                  TACACS+
+                  1. System.
+                  2. Users.
+                  3. Authentication.
+                  4. If "User Directory" is configured for "Remote - TACACS+", verify multiple servers exist in the configuration.
+                  5. Verify "Authentication" is set to "Authenticate to each server until success".
+
+                  If the BIG-IP appliance is not configured to use at least two authentication servers to authenticate administrative users, this is a finding.
+
+    Remediation:  From the BIG-IP GUI:
+                  RADIUS:
+                  1. System.
+                  2. Users.
+                  3. Authentication.
+                  4. If "User Directory" is configured for "Remote - RADIUS", click "Change" at the bottom.
+                  5. Configure values for Primary and Secondary servers.
+                  Note: To view Primary and Secondary Hosts, the "Server Configuration" must be set to "Primary & Secondary".
+                  6. Click "Finished".
+
+                  TACACS+:
+                  1. System.
+                  2. Users.
+                  3. Authentication.
+                  4. If "User Directory" is configured for "Remote - TACACS+", click "Change" at the bottom.
+                  5. Add multiple IP Addresses to the "Servers" field.
+                  6. Set "Authentication" to "Authenticate to each server until success".
+                  7. Click "Finished".
+
+                  ClientCert LDAP:
+                  1. System.
+                  2. Users.
+                  3. Authentication.
+                  4. If "User Directory" is configured for "Remote - ClientCert LDAP", login to BIG-IP console.
+                  5. Run the following command to add multiple servers: tmsh modify auth cert-ldap system-auth system-auth servers replace-all-with { SERVER1 SERVER2 }
+                  6. Run the following command to save the configuration: tmsh save sys config
+
+.

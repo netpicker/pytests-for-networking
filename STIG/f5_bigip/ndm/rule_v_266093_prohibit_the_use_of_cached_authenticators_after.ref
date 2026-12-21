@@ -1,0 +1,23 @@
+.rule_v_266093_prohibit_the_use_of_cached_authenticators_after:
+
+    STIG:         F5 BIG-IP TMOS NDM STIG V1R3 (30 Sep 2026)
+                  V-266093 / F5BI-DM-300055 / CAT II
+                  The F5 BIG-IP appliance must prohibit the use of cached authenticators after eight hours or less.
+
+    Check:        From the BIG-IP GUI:
+                  1. System.
+                  2. Users.
+                  3. Authentication.
+                  4. If "User Directory" is configured for "Remote - ClientCert LDAP", verify "OCSP Response Max Age" is configured for an organization-defined time period.
+                  Note: The OCSP Override option must be set to "on" to view the OCSP Response Max Age value.
+
+                  If the BIG-IP appliance is not configured to prohibit the use of cached authenticators after an organization-defined time period, this is a finding.
+
+    Remediation:  From the BIG-IP GUI:
+                  1. System.
+                  2. Users.
+                  3. Authentication.
+                  4. If ClientCert LDAP is used as the remote authentication type, configure "OCSP Response Max Age" for an organization-defined time period.
+                  Note: The OCSP Override option must be set to "on" to view the OCSP Response Max Age value.
+
+.

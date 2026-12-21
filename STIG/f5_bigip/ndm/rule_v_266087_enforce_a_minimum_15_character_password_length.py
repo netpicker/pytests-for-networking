@@ -1,0 +1,82 @@
+import re
+
+import pytest
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
+
+
+@medium(
+    name='rule_v_266087_enforce_a_minimum_15_character_password_length',
+    platform=['f5_linux', 'f5_ltm', 'f5_tmsh'],
+)
+def rule_v_266087_enforce_a_minimum_15_character_password_length(configuration):
+    """V-266087 (F5BI-DM-300049, CAT II): The F5 BIG-IP appliance must enforce a minimum 15-character password length.
+
+    F5 BIG-IP TMOS NDM STIG V1R3 (30 Sep 2026).
+    Check and fix text: rule_v_266087_enforce_a_minimum_15_character_password_length.ref
+
+    Passes when `auth password-policy` has `policy-enforcement enabled` (the default since BIG-IP 14.0) and
+    `minimum-length` of at least 15 (characters). A missing `minimum-length` is the default, 6.
+    """
+
+    def tmsh(text):
+        """The BIG-IP configuration (tmsh `show running-config` / `list`) as a tree: a list of [words, children].
+
+        `sys sshd { banner enabled }` -> [[['sys', 'sshd'], [[['banner', 'enabled'], None]]]]: children is the block
+        after the words, or None. A quoted string is one word without its quotes and may span lines (banner-text,
+        the ntp include). An inline list `servers { a b }` is one child with the words ['a', 'b'].
+        """
+        tokens = re.findall(r'"(?:[^"\\]|\\.)*"|[{}]|\n|[^\s{}"]+', text)
+        position = 0
+
+        def block():
+            nonlocal position
+            entries, words = [], []
+            while position < len(tokens):
+                token = tokens[position]
+                position += 1
+                if token == '}':
+                    break
+                if token == '{':
+                    entries.append([words, block()])
+                    words = []
+                elif token == '\n':
+                    if words:
+                        entries.append([words, None])
+                    words = []
+                else:
+                    words.append(re.sub(r'\\(.)', r'\1', token[1:-1]) if token.startswith('"') else token)
+            if words:
+                entries.append([words, None])
+            return entries
+
+        tree = []
+        while position < len(tokens):
+            tree += block()
+        return tree
+
+    tree = tmsh(str(configuration or ''))
+    if not any(words[:1] in (['sys'], ['auth'], ['cm'], ['ltm'], ['net']) and children is not None
+               for words, children in tree):
+        pytest.skip('no BIG-IP configuration (tmsh show running-config) in the backup: back up the device first')
+
+    def section(*path):
+        """The block of the stanza `path` ('sys', 'sshd'), or [] when the backup leaves it out (all defaults)."""
+        for words, children in tree:
+            if words == list(path) and children is not None:
+                return children
+        return []
+
+    def setting(block, key, default=None):
+        """The value of `key` in a block: a string, the block of `key { ... }`, or default when it is left out."""
+        for words, children in block or []:
+            if words[:1] == [key]:
+                return ' '.join(words[1:]) if children is None else children
+        return default
+
+    policy = section('auth', 'password-policy')
+    enforcement = setting(policy, 'policy-enforcement', 'enabled')  # BIG-IP 14.0+ default: enabled
+    assert enforcement == 'enabled', \
+        'auth password-policy policy-enforcement is disabled: the password policy is not enforced'
+    value = setting(policy, 'minimum-length', '6')  # BIG-IP default: 6
+    assert value.isdigit() and int(value) >= 15, \
+        f'auth password-policy minimum-length is {value}, must be at least 15'

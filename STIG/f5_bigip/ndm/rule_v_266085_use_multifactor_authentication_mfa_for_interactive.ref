@@ -1,0 +1,30 @@
+.rule_v_266085_use_multifactor_authentication_mfa_for_interactive:
+
+    STIG:         F5 BIG-IP TMOS NDM STIG V1R3 (30 Sep 2026)
+                  V-266085 / F5BI-DM-300046 / CAT I
+                  The F5 BIG-IP appliance must be configured to use multifactor authentication (MFA) for interactive logins.
+
+    Check:        From the BIG-IP GUI:
+                  1. System.
+                  2. Users.
+                  3. Authentication.
+                  4. Verify "User Directory" is configured to use one of the following options: Remote - ClientCert LDAP, Remote - RADIUS, or Remote - TACACS+.
+
+                  From the BIG-IP console, enter the following command (s):
+
+                  tmsh list auth source
+                  Note: verify "type" is set to one of the following options: cert-ldap, radius, or tacacs.
+
+                  If the BIG-IP appliance is not configured to use multifactor authentication (MFA) for interactive logins, this is a finding.
+
+    Remediation:  From the BIG-IP GUI:
+                  1. System.
+                  2. Users.
+                  3. Authentication.
+                  4. Click "Change".
+                  5. Select one of the "Remote" options and fill out the configuration depending on which option is chosen.
+                  Note: DoW sites must configure only the options for ClientCert LDAP, RADIUS, or TACACS+.
+                  6. Fill out all other fields as appropriate for the environment.
+                  7. Click "Finished".
+
+.

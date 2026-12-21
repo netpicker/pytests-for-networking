@@ -1,0 +1,20 @@
+.rule_v_266078_prevent_the_installation_of_patches_service_packs:
+
+    STIG:         F5 BIG-IP TMOS NDM STIG V1R3 (30 Sep 2026)
+                  V-266078 / F5BI-DM-300039 / CAT II
+                  The F5 BIG-IP appliance must be configured to prevent the installation of patches, service packs, or application components without verification the software component has been digitally signed using a certificate that is recognized and approved by the organization.
+
+    Check:        From the BIG-IP console, type the following command:
+
+                  tmsh list /sys db liveinstall.checksig value
+
+                  Note: This must return a value of "enable".
+
+                  If the db variable is not set to "enable", this is a finding.
+
+    Remediation:  From the BIG-IP console, type the following commands:
+
+                  tmsh modify /sys db liveinstall.checksig value "enable"
+                  tmsh save sys config
+
+.

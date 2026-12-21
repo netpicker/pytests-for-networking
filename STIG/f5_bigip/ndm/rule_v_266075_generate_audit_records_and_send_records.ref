@@ -1,0 +1,36 @@
+.rule_v_266075_generate_audit_records_and_send_records:
+
+    STIG:         F5 BIG-IP TMOS NDM STIG V1R3 (30 Sep 2026)
+                  V-266075 / F5BI-DM-300034 / CAT I
+                  The F5 BIG-IP appliance must generate audit records and send records to redundant central syslog servers that are separate from the appliance.
+
+    Check:        From the BIG-IP GUI:
+                  1. System.
+                  2. Logs.
+                  3. Configuration.
+                  4. Remote Logging.
+
+                  From the BIG-IP Console, issue the following command:
+
+                  tmsh list sys syslog remote-servers
+
+                  Note: This must return at least two remote IP addresses of syslog server.
+
+                  If the BIG-IP appliance does not send audit records to one or more central syslog servers that are separate from the appliance, this is a finding.
+
+    Remediation:  Configure two or more central syslog servers.
+
+                  From the BIG-IP GUI:
+                  1. System.
+                  2. Logs.
+                  3. Configuration.
+                  4. Remote Logging.
+                  5. Add the IP address of a syslog server in the "Remote IP" field, modify the port if necessary, and click "Add".
+                  6. Click "Update".
+
+                  From the BIG-IP Console, issue the following commands:
+
+                       tmsh modify sys syslog remote-servers add { <name> { host <ip address> remote-port <port> } }
+                       tmsh save sys config
+
+.

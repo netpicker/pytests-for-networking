@@ -1,0 +1,31 @@
+.rule_v_266077_record_time_stamps_for_audit_records_that_can:
+
+    STIG:         F5 BIG-IP TMOS NDM STIG V1R3 (30 Sep 2026)
+                  V-266077 / F5BI-DM-300037 / CAT II
+                  The F5 BIG-IP appliance must record time stamps for audit records that can be mapped to Coordinated Universal Time (UTC).
+
+    Check:        From the BIG-IP GUI:
+                  1. System.
+                  2. Platform.
+                  3. Verify that "UTC" is configured for "Time Zone".
+
+                  From the BIG-IP Console, issue the following commands:
+
+                  tmsh list sys ntp timezone
+
+                  Note: This must return a value of "UTC".
+
+                  If the BIG-IP appliance is not configured for the UTC time zone, this is a finding.
+
+    Remediation:  From the BIG-IP GUI:
+                  1. System.
+                  2. Platform.
+                  3. Set "UTC" for "Time Zone".
+                  4. Click "Update".
+
+                  From the BIG-IP Console, issue the following commands:
+
+                  tmsh modify sys ntp timezone UTC
+                  tmsh save sys config
+
+.

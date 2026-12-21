@@ -1,0 +1,38 @@
+.rule_v_266067_assign_appropriate_user_roles_or_access_levels:
+
+    STIG:         F5 BIG-IP TMOS NDM STIG V1R3 (30 Sep 2026)
+                  V-266067 / F5BI-DM-300010 / CAT I
+                  The F5 BIG-IP appliance must be configured to assign appropriate user roles or access levels to authenticated users.
+
+    Check:        From the BIG-IP GUI:
+                  1. System.
+                  2. Users.
+                  3. Remote Role Groups.
+                  4. Verify configured groups are assigned the appropriate role.
+
+                  From the BIG-IP console, type the following command:
+
+                  tmsh list auth remote-role
+
+                  Note: Verify configured groups are assigned the appropriate role.
+
+                  If the BIG-IP appliance is not configured to assign appropriate user roles or access levels to authenticated users, this is a finding.
+
+    Remediation:  Remote Roles (e.g., RADIUS, LDAP groups)
+                  From the BIG-IP GUI:
+                  1. System.
+                  2. Users.
+                  3. Remote Role Groups.
+                  4. Select the Group Name.
+                  5. Modify the Properties of the group to the appropriate access level.
+                  6. Update.
+
+                  Local Users
+                  1. System.
+                  2. Users.
+                  3. User List.
+                  4. Select the user.
+                  5. Modify "Partition Access" to the appropriate access level.
+                  6. Update.
+
+.

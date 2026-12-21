@@ -1,0 +1,32 @@
+.rule_v_266083_obtain_its_public_key_certificates:
+
+    STIG:         F5 BIG-IP TMOS NDM STIG V1R3 (30 Sep 2026)
+                  V-266083 / F5BI-DM-300044 / CAT II
+                  The F5 BIG-IP appliance must obtain its public key certificates from an appropriate certificate policy through an approved service provider.
+
+    Check:        From the BIG-IP GUI:
+                  1. System.
+                  2. Certificate Management.
+                  3. Device Certificate Management.
+                  4. Device Certificate.
+                  5. Verify the Issuer is an approved CA.
+
+                  From the BIG-IP console, type the following command:
+
+                  openssl x509 -in /config/httpd/conf/ssl.crt/server.crt -text
+
+                  Note: Verify the issuer is an approved CA.
+
+                  If the BIG-IP appliance does not obtain its public key certificates from an appropriate certificate policy through an approved service provider, this is a finding.
+
+    Remediation:  From the BIG-IP GUI:
+                  1. System.
+                  2. Certificate Management.
+                  3. Device Certificate Management.
+                  4. Device Certificate Signing Request.
+                  5. Click "Renew".
+                  6. Select "Certificate Authority" in "Issuer" and complete the form.
+                  7. Copy or download and submit CSR to an approved CA.
+                  8. Import the certificate via Device Certificate Management >> Device Certificate >> Import.
+
+.

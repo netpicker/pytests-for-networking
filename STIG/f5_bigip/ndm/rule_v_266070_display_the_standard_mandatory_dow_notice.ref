@@ -1,0 +1,83 @@
+.rule_v_266070_display_the_standard_mandatory_dow_notice:
+
+    STIG:         F5 BIG-IP TMOS NDM STIG V1R3 (30 Sep 2026)
+                  V-266070 / F5BI-DM-300014 / CAT II
+                  The F5 BIG-IP appliance must be configured to display the Standard Mandatory DoW Notice and Consent Banner upon access to the TMOS User Interface.
+
+    Check:        From the BIG-IP GUI:
+                  1. System.
+                  2. Preferences.
+                  3. Security Banner Text To Show On The Login Screen.
+                  4. Review the "Security Banner Text To Show On The Login Screen" under the "Security Settings" section for the following verbiage:
+
+                  "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+                  By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+                  -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+                  -At any time, the USG may inspect and seize data stored on this IS.
+
+                  -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose.
+
+                  -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.
+
+                  -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details."
+
+                  If the banner is not presented, this is a finding.
+
+    Remediation:  From the BIG-IP GUI:
+                  1. System.
+                  2. Preferences.
+                  3. Security Banner Text To Show On The Login Screen.
+                  4. Enter the text below in the "Security Banner Text To Show On The Login Screen" under the "Security Settings" section and then click "Update" to save.
+
+                  "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+                  By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+                  -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+                  -At any time, the USG may inspect and seize data stored on this IS.
+
+                  -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose.
+
+                  -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.
+
+                  -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details."
+
+                  SSH Banner:
+                  From the BIG-IP GUI:
+                  1. System.
+                  2. Configuration.
+                  3. Device.
+                  4. SSHD.
+                  5. Check the box for "Show The Security Banner On The Login Screen".
+                  6. Enter the following in the "Security Banner Text To Show On The Login Screen" under the "Security Settings" section:
+
+                  "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+                  By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+                  -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+                  -At any time, the USG may inspect and seize data stored on this IS.
+
+                  -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose.
+
+                  -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.
+
+                  -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details."
+
+                  Use the following verbiage for operating systems that have severe limitations on the number of characters that can be displayed in the banner:
+
+                  "I've read & consent to terms in IS user agreem't."
+
+                  7. Update.
+                  8. From the BIG-IP console, type the following commands:
+
+                  tmsh modify sys sshd banner enabled
+                  tmsh modify sys sshd banner-text "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only. By using this IS (which includes any device attached to this IS), you consent to the following conditions: The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations. At any time, the USG may inspect and seize data stored on this IS. Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG authorized purpose. This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy. Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details."
+                  tmsh save sys config
+
+.

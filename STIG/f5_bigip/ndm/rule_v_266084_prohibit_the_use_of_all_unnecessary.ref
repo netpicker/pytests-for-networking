@@ -1,0 +1,22 @@
+.rule_v_266084_prohibit_the_use_of_all_unnecessary:
+
+    STIG:         F5 BIG-IP TMOS NDM STIG V1R3 (30 Sep 2026)
+                  V-266084 / F5BI-DM-300045 / CAT I
+                  The F5 BIG-IP appliance must be configured to prohibit the use of all unnecessary and/or nonsecure functions, ports, protocols, and/or services.
+
+    Check:        From the BIG-IP GUI:
+                  1. Local Traffic.
+                  2. Virtual Servers.
+                  3. Verify the list of virtual servers are not configured to listen on unnecessary and/or nonsecure functions, ports, protocols, and/or services.
+
+                  If the BIG-IP appliance is configured to listen or run unnecessary and/or nonsecure functions, ports, protocols, and/or services, this is a finding.
+
+    Remediation:  Check the PPSM CAL and the site's System Security Plan/documentation for a list of prohibited ports, protocols, and services.
+
+                  From the BIG-IP GUI:
+                  1. Local Traffic.
+                  2. Virtual Servers.
+                  3. For any virtual server(s) listening on all unnecessary and/or nonsecure functions, ports, protocols, and/or services, check the box next to the virtual server and click "Delete".
+                  4. Click "Delete" again.
+
+.
