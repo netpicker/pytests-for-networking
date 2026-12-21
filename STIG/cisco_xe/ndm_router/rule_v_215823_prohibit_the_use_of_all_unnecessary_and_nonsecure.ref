@@ -1,0 +1,48 @@
+.rule_v_215823_prohibit_the_use_of_all_unnecessary_and_nonsecure:
+
+    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+                  V-215823 / CISC-ND-000470 / CAT I
+                  The Cisco router must be configured to prohibit the use of all unnecessary and nonsecure functions and services.
+
+    Check:        Verify that the router does not have any unnecessary or nonsecure ports, protocols, and services enabled. For example, the following commands should not be in the configuration:
+
+                  boot network
+                  ip boot server
+                  ip bootp server
+                  ip dns server
+                  ip identd
+                  ip finger
+                  ip http server
+                  ip rcmd rcp-enable
+                  ip rcmd rsh-enable
+                  service config
+                  service finger
+                  service tcp-small-servers
+                  service udp-small-servers
+                  service pad
+                  service call-home
+
+                  Note: Certain legacy devices may require 'service call-home' be enabled to support Smart Licensing as they do not support the newer smart transport configuration. Those devices do not incur a finding for having call-home enabled for Smart Licensing.
+
+                  If any unnecessary or nonsecure ports, protocols, or services are enabled, this is a finding.
+
+    Remediation:  Disable the following services if enabled as shown in the example below.
+
+                  R2(config)#no boot network
+                  R2(config)#no ip boot server
+                  R2(config)#no ip bootp server
+                  R2(config)#no ip dns server
+                  R2(config)#no ip identd
+                  R2(config)#no ip finger
+                  R2(config)#no ip http server
+                  R2(config)#no ip rcmd rcp-enable
+                  R2(config)#no ip rcmd rsh-enable
+                  R2(config)#no service config
+                  R2(config)#no service finger
+                  R2(config)#no service tcp-small-servers
+                  R2(config)#no service udp-small-servers
+                  R2(config)#no service pad
+                  R2(config)#no service call-home
+                  R2(config)#end
+
+.

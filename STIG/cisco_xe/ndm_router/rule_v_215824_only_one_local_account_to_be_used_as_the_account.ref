@@ -1,0 +1,27 @@
+.rule_v_215824_only_one_local_account_to_be_used_as_the_account:
+
+    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+                  V-215824 / CISC-ND-000490 / CAT II
+                  The Cisco router must be configured with only one local account to be used as the account of last resort in the event the authentication server is unavailable.
+
+    Check:        Step 1: Review the Cisco router configuration to verify that a local account for last resort has been configured.
+
+                  username xxxxxxxxxxx privilege nn common-criteria-policy PASSWORD_POLICY password xxxxxxxxxx
+
+                  Note: The configured Common Criteria policy must be used when creating or changing the local account password as shown in the example above.
+
+                  Step 2: Verify that local is defined after radius or tacas+ in the authentication order as shown in the example below.
+
+                  aaa authentication login default group tacacs+ local
+
+                  If the Cisco router is not configured with only one local account to be used as the account of last resort in the event the authentication server is unavailable, this is a finding.
+
+    Remediation:  Step 1: Configure a local account as shown in the example below.
+
+                  R2(config)#username xxxxxxxxx privilege nn secret xxxxxxx
+
+                  Step 2: Configure the authentication order to use the local account if the authentication server is not reachable as shown in the following example:
+
+                  R2(config)#aaa authentication login default group tacacs+ local
+
+.

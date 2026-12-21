@@ -1,0 +1,22 @@
+.rule_v_215850_generate_log_records_for_privileged_activities:
+
+    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+                  V-215850 / CISC-ND-001270 / CAT II
+                  The Cisco router must be configured to generate log records for privileged activities.
+
+    Check:        Review the Cisco router configuration to verify that it is compliant with this requirement as shown in the example configurations below.
+
+                  archive
+                   log config
+                   logging enable
+
+                  If the Cisco router is not configured to generate log records for privileged activities, this is a finding.
+
+    Remediation:  Configure the Cisco router to generate log records for privileged activities as shown in the example below.
+
+                  R4(config)#archive
+                  R4(config-archive)#log config
+                  R4(config-archive-log-cfg)#logging enable
+                  R4(config-archive-log-cfg)#end
+
+.

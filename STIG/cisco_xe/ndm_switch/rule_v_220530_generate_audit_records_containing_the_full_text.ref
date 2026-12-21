@@ -1,0 +1,24 @@
+.rule_v_220530_generate_audit_records_containing_the_full_text:
+
+    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+                  V-220530 / CISC-ND-000330 / CAT II
+                  The Cisco switch must be configured to generate audit records containing the full-text recording of privileged commands.
+
+    Check:        Review the Cisco switch configuration to verify that it is compliant with this requirement. The configuration example below will log all configuration changes.
+
+                  archive
+                   log config
+                   logging enable
+
+                  Note: Configuration changes can be viewed using the show archive log config all command.
+
+                  If the Cisco switch is not configured to generate audit records of configuration changes, this is a finding.
+
+    Remediation:  Configure the Cisco switch to log all configuration changes as shown in the example below:
+
+                  SW4(config)#archive
+                  SW4(config-archive)#log config
+                  SW4(config-archive-log-cfg)#logging enable
+                  SW4(config-archive-log-cfg)#end
+
+.

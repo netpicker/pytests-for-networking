@@ -1,0 +1,20 @@
+.rule_v_220529_produce_audit_records_containing_information:
+
+    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+                  V-220529 / CISC-ND-000290 / CAT II
+                  The Cisco switch must produce audit records containing information to establish where the events occurred.
+
+    Check:        Review the deny statements in all interface ACLs to determine if the log-input parameter has been configured as shown in the example below.
+                  Note: log-input can only apply to interface bound ACLs.
+
+                  ip access-list extended BLOCK_INBOUND
+                   deny icmp any any log-input
+
+                  If the switch is not configured with the log-input parameter after any deny statements to note where packets have been dropped via an ACL, this is a finding.
+
+    Remediation:  Configure the log-input parameter after any deny statements to provide the location as to where packets have been dropped via an ACL.
+
+                  SW1(config)#ip access-list extended BLOCK_INBOUND
+                  SW1(config-ext-nacl)#deny icmp any any log-input
+
+.

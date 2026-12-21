@@ -1,0 +1,605 @@
+defaults:
+  devices:
+    - platform: cisco_xe
+
+tests:
+  rule_v_220560_generate_audit_records_when_successful:
+    # compliant configuration
+    - outcome: OK
+      configuration: |
+        Building configuration...
+
+        Current configuration : 9876 bytes
+        !
+        ! Last configuration change at 10:02:11 UTC Mon Dec 7 2026 by LAST_RESORT
+        !
+        version 17.9
+        service timestamps debug datetime msec localtime
+        service timestamps log datetime msec localtime
+        service password-encryption
+        platform punt-keepalive disable-kernel-core
+        !
+        hostname SW1-STIG
+        !
+        !
+        vrf definition Mgmt-vrf
+         !
+         address-family ipv4
+         exit-address-family
+         !
+         address-family ipv6
+         exit-address-family
+        !
+        logging persistent url flash:/logfile size 134217728 filesize 16384
+        logging userinfo
+        logging buffered 1000000 informational
+        no logging console
+        enable secret 9 $9$EXAMPLEsalt0001$EXAMPLEhashEnableSecret0000000000000000000
+        aaa new-model
+        !
+        !
+        aaa group server radius RADIUS_SERVERS
+         server name RADIUS1
+         server name RADIUS2
+         ip vrf forwarding Mgmt-vrf
+        !
+        aaa authentication login LOGIN_AUTHENTICATION group RADIUS_SERVERS local
+        aaa authentication login CONSOLE local
+        aaa authorization exec LOGIN_AUTHENTICATION group RADIUS_SERVERS local
+        aaa accounting exec default start-stop group RADIUS_SERVERS
+        !
+        aaa common-criteria policy PASSWORD_POLICY
+         min-length 15
+         max-length 127
+         upper-case 1
+         lower-case 1
+         numeric-count 1
+         special-case 1
+         char-changes 8
+        !
+        aaa session-id common
+        switch 1 provision c9300-48p
+        !
+        ip domain name example.mil
+        !
+        login block-for 900 attempts 3 within 120
+        login on-failure log
+        login on-success log
+        !
+        crypto pki trustpoint SLA-TrustPoint
+         enrollment pkcs12
+         revocation-check crl
+        !
+        crypto pki trustpoint TP-self-signed-2233445566
+         enrollment selfsigned
+         subject-name cn=IOS-Self-Signed-Certificate-2233445566
+         revocation-check none
+         rsakeypair TP-self-signed-2233445566
+        !
+        license boot level network-advantage addon dna-advantage
+        memory free low-watermark processor 134344
+        !
+        diagnostic bootup level minimal
+        !
+        spanning-tree mode rapid-pvst
+        spanning-tree extend system-id
+        !
+        username LAST_RESORT privilege 10 common-criteria-policy PASSWORD_POLICY secret 9 $9$EXAMPLEsalt0002$EXAMPLEhashLastResort00000000000000000000
+        !
+        redundancy
+         mode sso
+        !
+        archive
+         log config
+          logging enable
+          notify syslog contenttype plaintext
+          hidekeys
+        !
+        ip ssh version 2
+        ip ssh server algorithm mac hmac-sha2-512 hmac-sha2-256
+        ip ssh server algorithm encryption aes256-ctr aes192-ctr aes128-ctr
+        !
+        interface GigabitEthernet0/0
+         vrf forwarding Mgmt-vrf
+         ip address 10.1.48.6 255.255.255.0
+         negotiation auto
+        !
+        interface GigabitEthernet1/0/1
+         switchport access vlan 10
+         switchport mode access
+         spanning-tree portfast
+        !
+        interface GigabitEthernet1/0/48
+         switchport mode trunk
+        !
+        interface Vlan1
+         no ip address
+         shutdown
+        !
+        interface Vlan10
+         ip address 10.2.10.1 255.255.255.0
+         ip access-group BLOCK_INBOUND in
+        !
+        ip forward-protocol nd
+        no ip http server
+        no ip http secure-server
+        ip route vrf Mgmt-vrf 0.0.0.0 0.0.0.0 10.1.48.1
+        !
+        ip access-list standard MANAGEMENT_NET
+         10 permit 10.1.48.0 0.0.0.255
+         20 deny   any log
+        !
+        ip access-list extended BLOCK_INBOUND
+         10 deny   icmp any any log-input
+         20 deny   tcp any any eq telnet log-input
+         30 permit ip any any
+        !
+        logging trap critical
+        logging host 10.1.48.10 vrf Mgmt-vrf
+        logging host 10.1.48.11 vrf Mgmt-vrf
+        !
+        snmp-server group V3GROUP v3 priv read V3READ write V3WRITE
+        snmp-server view V3READ iso included
+        snmp-server view V3WRITE iso included
+        snmp-server host 10.1.48.20 vrf Mgmt-vrf version 3 priv V3USER
+        !
+        radius server RADIUS1
+         address ipv4 10.1.48.2 auth-port 1812 acct-port 1813
+         key 7 104D000A0618
+        !
+        radius server RADIUS2
+         address ipv4 10.1.48.3 auth-port 1812 acct-port 1813
+         key 7 0822455D0A16
+        !
+        control-plane
+         service-policy input system-cpp-policy
+        !
+        banner login ^C
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+        -At any time, the USG may inspect and seize data stored on this IS.
+
+        -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose.
+
+        -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.
+
+        -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.
+        ^C
+        !
+        line con 0
+         exec-timeout 5 0
+         login authentication CONSOLE
+         stopbits 1
+        line vty 0 4
+         session-limit 2
+         access-class MANAGEMENT_NET in vrf-also
+         exec-timeout 5 0
+         login authentication LOGIN_AUTHENTICATION
+         transport input ssh
+        line vty 5 15
+         session-limit 2
+         access-class MANAGEMENT_NET in vrf-also
+         exec-timeout 5 0
+         login authentication LOGIN_AUTHENTICATION
+         transport input ssh
+        !
+        ntp authentication-key 1 hmac-sha2-256 104D000A0618 7
+        ntp authenticate
+        ntp trusted-key 1
+        ntp server vrf Mgmt-vrf 10.1.12.10 key 1
+        ntp server vrf Mgmt-vrf 10.1.22.13 key 1
+        !
+        event manager applet BACKUP_CONFIG
+         event syslog pattern "%SYS-5-CONFIG_I"
+         action 1 info type routername
+         action 2 cli command "enable"
+         action 3 cli command "copy run scp vrf Mgmt-vrf" pattern "remote host"
+         action 4 cli command "10.1.48.30" pattern "filename"
+         action 5 cli command "$_info_routername-config"
+         action 6 syslog priority informational msg "Configuration backup was executed"
+        !
+        end
+    # no login on-success log
+    - outcome: TESTS_FAILED
+      configuration: |
+        Building configuration...
+
+        Current configuration : 9876 bytes
+        !
+        ! Last configuration change at 10:02:11 UTC Mon Dec 7 2026 by LAST_RESORT
+        !
+        version 17.9
+        service timestamps debug datetime msec localtime
+        service timestamps log datetime msec localtime
+        service password-encryption
+        platform punt-keepalive disable-kernel-core
+        !
+        hostname SW1-STIG
+        !
+        !
+        vrf definition Mgmt-vrf
+         !
+         address-family ipv4
+         exit-address-family
+         !
+         address-family ipv6
+         exit-address-family
+        !
+        logging persistent url flash:/logfile size 134217728 filesize 16384
+        logging userinfo
+        logging buffered 1000000 informational
+        no logging console
+        enable secret 9 $9$EXAMPLEsalt0001$EXAMPLEhashEnableSecret0000000000000000000
+        aaa new-model
+        !
+        !
+        aaa group server radius RADIUS_SERVERS
+         server name RADIUS1
+         server name RADIUS2
+         ip vrf forwarding Mgmt-vrf
+        !
+        aaa authentication login LOGIN_AUTHENTICATION group RADIUS_SERVERS local
+        aaa authentication login CONSOLE local
+        aaa authorization exec LOGIN_AUTHENTICATION group RADIUS_SERVERS local
+        aaa accounting exec default start-stop group RADIUS_SERVERS
+        !
+        aaa common-criteria policy PASSWORD_POLICY
+         min-length 15
+         max-length 127
+         upper-case 1
+         lower-case 1
+         numeric-count 1
+         special-case 1
+         char-changes 8
+        !
+        aaa session-id common
+        switch 1 provision c9300-48p
+        !
+        ip domain name example.mil
+        !
+        login block-for 900 attempts 3 within 120
+        login on-failure log
+        !
+        crypto pki trustpoint SLA-TrustPoint
+         enrollment pkcs12
+         revocation-check crl
+        !
+        crypto pki trustpoint TP-self-signed-2233445566
+         enrollment selfsigned
+         subject-name cn=IOS-Self-Signed-Certificate-2233445566
+         revocation-check none
+         rsakeypair TP-self-signed-2233445566
+        !
+        license boot level network-advantage addon dna-advantage
+        memory free low-watermark processor 134344
+        !
+        diagnostic bootup level minimal
+        !
+        spanning-tree mode rapid-pvst
+        spanning-tree extend system-id
+        !
+        username LAST_RESORT privilege 10 common-criteria-policy PASSWORD_POLICY secret 9 $9$EXAMPLEsalt0002$EXAMPLEhashLastResort00000000000000000000
+        !
+        redundancy
+         mode sso
+        !
+        archive
+         log config
+          logging enable
+          notify syslog contenttype plaintext
+          hidekeys
+        !
+        ip ssh version 2
+        ip ssh server algorithm mac hmac-sha2-512 hmac-sha2-256
+        ip ssh server algorithm encryption aes256-ctr aes192-ctr aes128-ctr
+        !
+        interface GigabitEthernet0/0
+         vrf forwarding Mgmt-vrf
+         ip address 10.1.48.6 255.255.255.0
+         negotiation auto
+        !
+        interface GigabitEthernet1/0/1
+         switchport access vlan 10
+         switchport mode access
+         spanning-tree portfast
+        !
+        interface GigabitEthernet1/0/48
+         switchport mode trunk
+        !
+        interface Vlan1
+         no ip address
+         shutdown
+        !
+        interface Vlan10
+         ip address 10.2.10.1 255.255.255.0
+         ip access-group BLOCK_INBOUND in
+        !
+        ip forward-protocol nd
+        no ip http server
+        no ip http secure-server
+        ip route vrf Mgmt-vrf 0.0.0.0 0.0.0.0 10.1.48.1
+        !
+        ip access-list standard MANAGEMENT_NET
+         10 permit 10.1.48.0 0.0.0.255
+         20 deny   any log
+        !
+        ip access-list extended BLOCK_INBOUND
+         10 deny   icmp any any log-input
+         20 deny   tcp any any eq telnet log-input
+         30 permit ip any any
+        !
+        logging trap critical
+        logging host 10.1.48.10 vrf Mgmt-vrf
+        logging host 10.1.48.11 vrf Mgmt-vrf
+        !
+        snmp-server group V3GROUP v3 priv read V3READ write V3WRITE
+        snmp-server view V3READ iso included
+        snmp-server view V3WRITE iso included
+        snmp-server host 10.1.48.20 vrf Mgmt-vrf version 3 priv V3USER
+        !
+        radius server RADIUS1
+         address ipv4 10.1.48.2 auth-port 1812 acct-port 1813
+         key 7 104D000A0618
+        !
+        radius server RADIUS2
+         address ipv4 10.1.48.3 auth-port 1812 acct-port 1813
+         key 7 0822455D0A16
+        !
+        control-plane
+         service-policy input system-cpp-policy
+        !
+        banner login ^C
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+        -At any time, the USG may inspect and seize data stored on this IS.
+
+        -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose.
+
+        -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.
+
+        -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.
+        ^C
+        !
+        line con 0
+         exec-timeout 5 0
+         login authentication CONSOLE
+         stopbits 1
+        line vty 0 4
+         session-limit 2
+         access-class MANAGEMENT_NET in vrf-also
+         exec-timeout 5 0
+         login authentication LOGIN_AUTHENTICATION
+         transport input ssh
+        line vty 5 15
+         session-limit 2
+         access-class MANAGEMENT_NET in vrf-also
+         exec-timeout 5 0
+         login authentication LOGIN_AUTHENTICATION
+         transport input ssh
+        !
+        ntp authentication-key 1 hmac-sha2-256 104D000A0618 7
+        ntp authenticate
+        ntp trusted-key 1
+        ntp server vrf Mgmt-vrf 10.1.12.10 key 1
+        ntp server vrf Mgmt-vrf 10.1.22.13 key 1
+        !
+        event manager applet BACKUP_CONFIG
+         event syslog pattern "%SYS-5-CONFIG_I"
+         action 1 info type routername
+         action 2 cli command "enable"
+         action 3 cli command "copy run scp vrf Mgmt-vrf" pattern "remote host"
+         action 4 cli command "10.1.48.30" pattern "filename"
+         action 5 cli command "$_info_routername-config"
+         action 6 syslog priority informational msg "Configuration backup was executed"
+        !
+        end
+    # no login on-failure log
+    - outcome: TESTS_FAILED
+      configuration: |
+        Building configuration...
+
+        Current configuration : 9876 bytes
+        !
+        ! Last configuration change at 10:02:11 UTC Mon Dec 7 2026 by LAST_RESORT
+        !
+        version 17.9
+        service timestamps debug datetime msec localtime
+        service timestamps log datetime msec localtime
+        service password-encryption
+        platform punt-keepalive disable-kernel-core
+        !
+        hostname SW1-STIG
+        !
+        !
+        vrf definition Mgmt-vrf
+         !
+         address-family ipv4
+         exit-address-family
+         !
+         address-family ipv6
+         exit-address-family
+        !
+        logging persistent url flash:/logfile size 134217728 filesize 16384
+        logging userinfo
+        logging buffered 1000000 informational
+        no logging console
+        enable secret 9 $9$EXAMPLEsalt0001$EXAMPLEhashEnableSecret0000000000000000000
+        aaa new-model
+        !
+        !
+        aaa group server radius RADIUS_SERVERS
+         server name RADIUS1
+         server name RADIUS2
+         ip vrf forwarding Mgmt-vrf
+        !
+        aaa authentication login LOGIN_AUTHENTICATION group RADIUS_SERVERS local
+        aaa authentication login CONSOLE local
+        aaa authorization exec LOGIN_AUTHENTICATION group RADIUS_SERVERS local
+        aaa accounting exec default start-stop group RADIUS_SERVERS
+        !
+        aaa common-criteria policy PASSWORD_POLICY
+         min-length 15
+         max-length 127
+         upper-case 1
+         lower-case 1
+         numeric-count 1
+         special-case 1
+         char-changes 8
+        !
+        aaa session-id common
+        switch 1 provision c9300-48p
+        !
+        ip domain name example.mil
+        !
+        login block-for 900 attempts 3 within 120
+        login on-success log
+        !
+        crypto pki trustpoint SLA-TrustPoint
+         enrollment pkcs12
+         revocation-check crl
+        !
+        crypto pki trustpoint TP-self-signed-2233445566
+         enrollment selfsigned
+         subject-name cn=IOS-Self-Signed-Certificate-2233445566
+         revocation-check none
+         rsakeypair TP-self-signed-2233445566
+        !
+        license boot level network-advantage addon dna-advantage
+        memory free low-watermark processor 134344
+        !
+        diagnostic bootup level minimal
+        !
+        spanning-tree mode rapid-pvst
+        spanning-tree extend system-id
+        !
+        username LAST_RESORT privilege 10 common-criteria-policy PASSWORD_POLICY secret 9 $9$EXAMPLEsalt0002$EXAMPLEhashLastResort00000000000000000000
+        !
+        redundancy
+         mode sso
+        !
+        archive
+         log config
+          logging enable
+          notify syslog contenttype plaintext
+          hidekeys
+        !
+        ip ssh version 2
+        ip ssh server algorithm mac hmac-sha2-512 hmac-sha2-256
+        ip ssh server algorithm encryption aes256-ctr aes192-ctr aes128-ctr
+        !
+        interface GigabitEthernet0/0
+         vrf forwarding Mgmt-vrf
+         ip address 10.1.48.6 255.255.255.0
+         negotiation auto
+        !
+        interface GigabitEthernet1/0/1
+         switchport access vlan 10
+         switchport mode access
+         spanning-tree portfast
+        !
+        interface GigabitEthernet1/0/48
+         switchport mode trunk
+        !
+        interface Vlan1
+         no ip address
+         shutdown
+        !
+        interface Vlan10
+         ip address 10.2.10.1 255.255.255.0
+         ip access-group BLOCK_INBOUND in
+        !
+        ip forward-protocol nd
+        no ip http server
+        no ip http secure-server
+        ip route vrf Mgmt-vrf 0.0.0.0 0.0.0.0 10.1.48.1
+        !
+        ip access-list standard MANAGEMENT_NET
+         10 permit 10.1.48.0 0.0.0.255
+         20 deny   any log
+        !
+        ip access-list extended BLOCK_INBOUND
+         10 deny   icmp any any log-input
+         20 deny   tcp any any eq telnet log-input
+         30 permit ip any any
+        !
+        logging trap critical
+        logging host 10.1.48.10 vrf Mgmt-vrf
+        logging host 10.1.48.11 vrf Mgmt-vrf
+        !
+        snmp-server group V3GROUP v3 priv read V3READ write V3WRITE
+        snmp-server view V3READ iso included
+        snmp-server view V3WRITE iso included
+        snmp-server host 10.1.48.20 vrf Mgmt-vrf version 3 priv V3USER
+        !
+        radius server RADIUS1
+         address ipv4 10.1.48.2 auth-port 1812 acct-port 1813
+         key 7 104D000A0618
+        !
+        radius server RADIUS2
+         address ipv4 10.1.48.3 auth-port 1812 acct-port 1813
+         key 7 0822455D0A16
+        !
+        control-plane
+         service-policy input system-cpp-policy
+        !
+        banner login ^C
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+        -At any time, the USG may inspect and seize data stored on this IS.
+
+        -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose.
+
+        -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.
+
+        -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.
+        ^C
+        !
+        line con 0
+         exec-timeout 5 0
+         login authentication CONSOLE
+         stopbits 1
+        line vty 0 4
+         session-limit 2
+         access-class MANAGEMENT_NET in vrf-also
+         exec-timeout 5 0
+         login authentication LOGIN_AUTHENTICATION
+         transport input ssh
+        line vty 5 15
+         session-limit 2
+         access-class MANAGEMENT_NET in vrf-also
+         exec-timeout 5 0
+         login authentication LOGIN_AUTHENTICATION
+         transport input ssh
+        !
+        ntp authentication-key 1 hmac-sha2-256 104D000A0618 7
+        ntp authenticate
+        ntp trusted-key 1
+        ntp server vrf Mgmt-vrf 10.1.12.10 key 1
+        ntp server vrf Mgmt-vrf 10.1.22.13 key 1
+        !
+        event manager applet BACKUP_CONFIG
+         event syslog pattern "%SYS-5-CONFIG_I"
+         action 1 info type routername
+         action 2 cli command "enable"
+         action 3 cli command "copy run scp vrf Mgmt-vrf" pattern "remote host"
+         action 4 cli command "10.1.48.30" pattern "filename"
+         action 5 cli command "$_info_routername-config"
+         action 6 syslog priority informational msg "Configuration backup was executed"
+        !
+        end
+    # no IOS-XE configuration in the backup
+    - outcome: OK
+      configuration: |
+        % Invalid input detected at '^' marker.

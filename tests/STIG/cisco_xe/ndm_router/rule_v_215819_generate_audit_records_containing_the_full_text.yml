@@ -1,0 +1,577 @@
+defaults:
+  devices:
+    - platform: cisco_xe
+
+tests:
+  rule_v_215819_generate_audit_records_containing_the_full_text:
+    # compliant configuration
+    - outcome: OK
+      configuration: |
+        Building configuration...
+
+        Current configuration : 7342 bytes
+        !
+        ! Last configuration change at 10:02:11 UTC Mon Dec 7 2026 by LAST_RESORT
+        !
+        version 17.9
+        service timestamps debug datetime msec localtime
+        service timestamps log datetime msec localtime
+        service password-encryption
+        platform qfp utilization monitor load 80
+        platform punt-keepalive disable-kernel-core
+        !
+        hostname R1-STIG
+        !
+        boot-start-marker
+        boot-end-marker
+        !
+        !
+        vrf definition Mgmt-intf
+         !
+         address-family ipv4
+         exit-address-family
+        !
+        logging persistent url bootflash:/logfile size 134217728 filesize 16384
+        logging userinfo
+        logging buffered 1000000 informational
+        no logging console
+        enable secret 9 $9$EXAMPLEsalt0001$EXAMPLEhashEnableSecret0000000000000000000
+        aaa new-model
+        !
+        !
+        aaa group server tacacs+ TACACS_SERVERS
+         server name TACACS1
+         server name TACACS2
+        !
+        aaa authentication login default group TACACS_SERVERS local
+        aaa authentication login CONSOLE local
+        aaa authorization exec default group TACACS_SERVERS local
+        aaa accounting exec default start-stop group TACACS_SERVERS
+        aaa accounting commands 15 default start-stop group TACACS_SERVERS
+        !
+        aaa common-criteria policy PASSWORD_POLICY
+         min-length 15
+         max-length 127
+         upper-case 1
+         lower-case 1
+         numeric-count 1
+         special-case 1
+         char-changes 8
+        !
+        aaa session-id common
+        clock timezone UTC 0 0
+        !
+        no ip bootp server
+        ip domain name example.mil
+        !
+        login block-for 900 attempts 3 within 120
+        login on-failure log
+        login on-success log
+        !
+        subscriber templating
+        !
+        crypto pki trustpoint SLA-TrustPoint
+         enrollment pkcs12
+         revocation-check crl
+        !
+        crypto pki trustpoint TP-self-signed-1234567890
+         enrollment selfsigned
+         subject-name cn=IOS-Self-Signed-Certificate-1234567890
+         revocation-check none
+         rsakeypair TP-self-signed-1234567890
+        !
+        license udi pid ISR4331/K9 sn FDO12345678
+        memory free low-watermark processor 68484
+        !
+        diagnostic bootup level minimal
+        !
+        username LAST_RESORT privilege 15 common-criteria-policy PASSWORD_POLICY secret 9 $9$EXAMPLEsalt0002$EXAMPLEhashLastResort00000000000000000000
+        !
+        redundancy
+         mode none
+        !
+        archive
+         log config
+          logging enable
+          notify syslog contenttype plaintext
+          hidekeys
+        !
+        ip ssh version 2
+        ip ssh server algorithm mac hmac-sha2-512 hmac-sha2-256
+        ip ssh server algorithm encryption aes256-ctr aes192-ctr aes128-ctr
+        !
+        interface GigabitEthernet0/0/0
+         description UPLINK
+         ip address 10.2.33.4 255.255.255.252
+         ip access-group BLOCK_INBOUND in
+         negotiation auto
+        !
+        interface GigabitEthernet0/0/1
+         no ip address
+         shutdown
+         negotiation auto
+        !
+        interface GigabitEthernet0
+         vrf forwarding Mgmt-intf
+         ip address 10.1.48.5 255.255.255.0
+         negotiation auto
+        !
+        ip forward-protocol nd
+        no ip http server
+        ip http authentication aaa login-authentication default
+        ip http secure-server
+        ip http max-connections 2
+        ip http timeout-policy idle 300 life 600 requests 25
+        ip route 0.0.0.0 0.0.0.0 10.2.33.5
+        !
+        ip access-list standard MANAGEMENT_NET
+         10 permit 10.1.48.0 0.0.0.255
+         20 deny   any log
+        !
+        ip access-list extended BLOCK_INBOUND
+         10 deny   icmp any any log-input
+         20 deny   tcp any any eq telnet log-input
+         30 permit ip any any
+        !
+        logging trap critical
+        logging host 10.1.48.10
+        logging host 10.1.48.11
+        !
+        snmp-server group V3GROUP v3 priv read V3READ write V3WRITE
+        snmp-server view V3READ iso included
+        snmp-server view V3WRITE iso included
+        snmp-server host 10.1.48.20 version 3 priv V3USER
+        !
+        tacacs server TACACS1
+         address ipv4 10.1.48.2
+         key 7 104D000A0618
+        tacacs server TACACS2
+         address ipv4 10.1.48.3
+         key 7 0822455D0A16
+        !
+        control-plane
+        !
+        banner login ^C
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+        -At any time, the USG may inspect and seize data stored on this IS.
+
+        -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose.
+
+        -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.
+
+        -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.
+        ^C
+        !
+        line con 0
+         exec-timeout 5 0
+         login authentication CONSOLE
+         stopbits 1
+        line aux 0
+        line vty 0 1
+         access-class MANAGEMENT_NET in
+         exec-timeout 5 0
+         transport input ssh
+        line vty 2 4
+         transport input none
+        !
+        ntp authentication-key 1 hmac-sha2-256 104D000A0618 7
+        ntp authenticate
+        ntp trusted-key 1
+        ntp server 10.1.12.10 key 1
+        ntp server 10.1.22.13 key 1
+        !
+        event manager applet BACKUP_CONFIG
+         event syslog pattern "%SYS-5-CONFIG_I"
+         action 1 info type routername
+         action 2 cli command "enable"
+         action 3 cli command "copy run scp" pattern "remote host"
+         action 4 cli command "10.1.48.30" pattern "filename"
+         action 5 cli command "$_info_routername-config"
+         action 6 syslog priority informational msg "Configuration backup was executed"
+        !
+        end
+    # archive without logging enable
+    - outcome: TESTS_FAILED
+      configuration: |
+        Building configuration...
+
+        Current configuration : 7342 bytes
+        !
+        ! Last configuration change at 10:02:11 UTC Mon Dec 7 2026 by LAST_RESORT
+        !
+        version 17.9
+        service timestamps debug datetime msec localtime
+        service timestamps log datetime msec localtime
+        service password-encryption
+        platform qfp utilization monitor load 80
+        platform punt-keepalive disable-kernel-core
+        !
+        hostname R1-STIG
+        !
+        boot-start-marker
+        boot-end-marker
+        !
+        !
+        vrf definition Mgmt-intf
+         !
+         address-family ipv4
+         exit-address-family
+        !
+        logging persistent url bootflash:/logfile size 134217728 filesize 16384
+        logging userinfo
+        logging buffered 1000000 informational
+        no logging console
+        enable secret 9 $9$EXAMPLEsalt0001$EXAMPLEhashEnableSecret0000000000000000000
+        aaa new-model
+        !
+        !
+        aaa group server tacacs+ TACACS_SERVERS
+         server name TACACS1
+         server name TACACS2
+        !
+        aaa authentication login default group TACACS_SERVERS local
+        aaa authentication login CONSOLE local
+        aaa authorization exec default group TACACS_SERVERS local
+        aaa accounting exec default start-stop group TACACS_SERVERS
+        aaa accounting commands 15 default start-stop group TACACS_SERVERS
+        !
+        aaa common-criteria policy PASSWORD_POLICY
+         min-length 15
+         max-length 127
+         upper-case 1
+         lower-case 1
+         numeric-count 1
+         special-case 1
+         char-changes 8
+        !
+        aaa session-id common
+        clock timezone UTC 0 0
+        !
+        no ip bootp server
+        ip domain name example.mil
+        !
+        login block-for 900 attempts 3 within 120
+        login on-failure log
+        login on-success log
+        !
+        subscriber templating
+        !
+        crypto pki trustpoint SLA-TrustPoint
+         enrollment pkcs12
+         revocation-check crl
+        !
+        crypto pki trustpoint TP-self-signed-1234567890
+         enrollment selfsigned
+         subject-name cn=IOS-Self-Signed-Certificate-1234567890
+         revocation-check none
+         rsakeypair TP-self-signed-1234567890
+        !
+        license udi pid ISR4331/K9 sn FDO12345678
+        memory free low-watermark processor 68484
+        !
+        diagnostic bootup level minimal
+        !
+        username LAST_RESORT privilege 15 common-criteria-policy PASSWORD_POLICY secret 9 $9$EXAMPLEsalt0002$EXAMPLEhashLastResort00000000000000000000
+        !
+        redundancy
+         mode none
+        !
+        archive
+         log config
+          notify syslog contenttype plaintext
+          hidekeys
+        !
+        ip ssh version 2
+        ip ssh server algorithm mac hmac-sha2-512 hmac-sha2-256
+        ip ssh server algorithm encryption aes256-ctr aes192-ctr aes128-ctr
+        !
+        interface GigabitEthernet0/0/0
+         description UPLINK
+         ip address 10.2.33.4 255.255.255.252
+         ip access-group BLOCK_INBOUND in
+         negotiation auto
+        !
+        interface GigabitEthernet0/0/1
+         no ip address
+         shutdown
+         negotiation auto
+        !
+        interface GigabitEthernet0
+         vrf forwarding Mgmt-intf
+         ip address 10.1.48.5 255.255.255.0
+         negotiation auto
+        !
+        ip forward-protocol nd
+        no ip http server
+        ip http authentication aaa login-authentication default
+        ip http secure-server
+        ip http max-connections 2
+        ip http timeout-policy idle 300 life 600 requests 25
+        ip route 0.0.0.0 0.0.0.0 10.2.33.5
+        !
+        ip access-list standard MANAGEMENT_NET
+         10 permit 10.1.48.0 0.0.0.255
+         20 deny   any log
+        !
+        ip access-list extended BLOCK_INBOUND
+         10 deny   icmp any any log-input
+         20 deny   tcp any any eq telnet log-input
+         30 permit ip any any
+        !
+        logging trap critical
+        logging host 10.1.48.10
+        logging host 10.1.48.11
+        !
+        snmp-server group V3GROUP v3 priv read V3READ write V3WRITE
+        snmp-server view V3READ iso included
+        snmp-server view V3WRITE iso included
+        snmp-server host 10.1.48.20 version 3 priv V3USER
+        !
+        tacacs server TACACS1
+         address ipv4 10.1.48.2
+         key 7 104D000A0618
+        tacacs server TACACS2
+         address ipv4 10.1.48.3
+         key 7 0822455D0A16
+        !
+        control-plane
+        !
+        banner login ^C
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+        -At any time, the USG may inspect and seize data stored on this IS.
+
+        -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose.
+
+        -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.
+
+        -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.
+        ^C
+        !
+        line con 0
+         exec-timeout 5 0
+         login authentication CONSOLE
+         stopbits 1
+        line aux 0
+        line vty 0 1
+         access-class MANAGEMENT_NET in
+         exec-timeout 5 0
+         transport input ssh
+        line vty 2 4
+         transport input none
+        !
+        ntp authentication-key 1 hmac-sha2-256 104D000A0618 7
+        ntp authenticate
+        ntp trusted-key 1
+        ntp server 10.1.12.10 key 1
+        ntp server 10.1.22.13 key 1
+        !
+        event manager applet BACKUP_CONFIG
+         event syslog pattern "%SYS-5-CONFIG_I"
+         action 1 info type routername
+         action 2 cli command "enable"
+         action 3 cli command "copy run scp" pattern "remote host"
+         action 4 cli command "10.1.48.30" pattern "filename"
+         action 5 cli command "$_info_routername-config"
+         action 6 syslog priority informational msg "Configuration backup was executed"
+        !
+        end
+    # no archive
+    - outcome: TESTS_FAILED
+      configuration: |
+        Building configuration...
+
+        Current configuration : 7342 bytes
+        !
+        ! Last configuration change at 10:02:11 UTC Mon Dec 7 2026 by LAST_RESORT
+        !
+        version 17.9
+        service timestamps debug datetime msec localtime
+        service timestamps log datetime msec localtime
+        service password-encryption
+        platform qfp utilization monitor load 80
+        platform punt-keepalive disable-kernel-core
+        !
+        hostname R1-STIG
+        !
+        boot-start-marker
+        boot-end-marker
+        !
+        !
+        vrf definition Mgmt-intf
+         !
+         address-family ipv4
+         exit-address-family
+        !
+        logging persistent url bootflash:/logfile size 134217728 filesize 16384
+        logging userinfo
+        logging buffered 1000000 informational
+        no logging console
+        enable secret 9 $9$EXAMPLEsalt0001$EXAMPLEhashEnableSecret0000000000000000000
+        aaa new-model
+        !
+        !
+        aaa group server tacacs+ TACACS_SERVERS
+         server name TACACS1
+         server name TACACS2
+        !
+        aaa authentication login default group TACACS_SERVERS local
+        aaa authentication login CONSOLE local
+        aaa authorization exec default group TACACS_SERVERS local
+        aaa accounting exec default start-stop group TACACS_SERVERS
+        aaa accounting commands 15 default start-stop group TACACS_SERVERS
+        !
+        aaa common-criteria policy PASSWORD_POLICY
+         min-length 15
+         max-length 127
+         upper-case 1
+         lower-case 1
+         numeric-count 1
+         special-case 1
+         char-changes 8
+        !
+        aaa session-id common
+        clock timezone UTC 0 0
+        !
+        no ip bootp server
+        ip domain name example.mil
+        !
+        login block-for 900 attempts 3 within 120
+        login on-failure log
+        login on-success log
+        !
+        subscriber templating
+        !
+        crypto pki trustpoint SLA-TrustPoint
+         enrollment pkcs12
+         revocation-check crl
+        !
+        crypto pki trustpoint TP-self-signed-1234567890
+         enrollment selfsigned
+         subject-name cn=IOS-Self-Signed-Certificate-1234567890
+         revocation-check none
+         rsakeypair TP-self-signed-1234567890
+        !
+        license udi pid ISR4331/K9 sn FDO12345678
+        memory free low-watermark processor 68484
+        !
+        diagnostic bootup level minimal
+        !
+        username LAST_RESORT privilege 15 common-criteria-policy PASSWORD_POLICY secret 9 $9$EXAMPLEsalt0002$EXAMPLEhashLastResort00000000000000000000
+        !
+        redundancy
+         mode none
+        !
+        !
+        ip ssh version 2
+        ip ssh server algorithm mac hmac-sha2-512 hmac-sha2-256
+        ip ssh server algorithm encryption aes256-ctr aes192-ctr aes128-ctr
+        !
+        interface GigabitEthernet0/0/0
+         description UPLINK
+         ip address 10.2.33.4 255.255.255.252
+         ip access-group BLOCK_INBOUND in
+         negotiation auto
+        !
+        interface GigabitEthernet0/0/1
+         no ip address
+         shutdown
+         negotiation auto
+        !
+        interface GigabitEthernet0
+         vrf forwarding Mgmt-intf
+         ip address 10.1.48.5 255.255.255.0
+         negotiation auto
+        !
+        ip forward-protocol nd
+        no ip http server
+        ip http authentication aaa login-authentication default
+        ip http secure-server
+        ip http max-connections 2
+        ip http timeout-policy idle 300 life 600 requests 25
+        ip route 0.0.0.0 0.0.0.0 10.2.33.5
+        !
+        ip access-list standard MANAGEMENT_NET
+         10 permit 10.1.48.0 0.0.0.255
+         20 deny   any log
+        !
+        ip access-list extended BLOCK_INBOUND
+         10 deny   icmp any any log-input
+         20 deny   tcp any any eq telnet log-input
+         30 permit ip any any
+        !
+        logging trap critical
+        logging host 10.1.48.10
+        logging host 10.1.48.11
+        !
+        snmp-server group V3GROUP v3 priv read V3READ write V3WRITE
+        snmp-server view V3READ iso included
+        snmp-server view V3WRITE iso included
+        snmp-server host 10.1.48.20 version 3 priv V3USER
+        !
+        tacacs server TACACS1
+         address ipv4 10.1.48.2
+         key 7 104D000A0618
+        tacacs server TACACS2
+         address ipv4 10.1.48.3
+         key 7 0822455D0A16
+        !
+        control-plane
+        !
+        banner login ^C
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+        -At any time, the USG may inspect and seize data stored on this IS.
+
+        -Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose.
+
+        -This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.
+
+        -Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details.
+        ^C
+        !
+        line con 0
+         exec-timeout 5 0
+         login authentication CONSOLE
+         stopbits 1
+        line aux 0
+        line vty 0 1
+         access-class MANAGEMENT_NET in
+         exec-timeout 5 0
+         transport input ssh
+        line vty 2 4
+         transport input none
+        !
+        ntp authentication-key 1 hmac-sha2-256 104D000A0618 7
+        ntp authenticate
+        ntp trusted-key 1
+        ntp server 10.1.12.10 key 1
+        ntp server 10.1.22.13 key 1
+        !
+        event manager applet BACKUP_CONFIG
+         event syslog pattern "%SYS-5-CONFIG_I"
+         action 1 info type routername
+         action 2 cli command "enable"
+         action 3 cli command "copy run scp" pattern "remote host"
+         action 4 cli command "10.1.48.30" pattern "filename"
+         action 5 cli command "$_info_routername-config"
+         action 6 syslog priority informational msg "Configuration backup was executed"
+        !
+        end
+    # no IOS-XE configuration in the backup
+    - outcome: OK
+      configuration: |
+        % Invalid input detected at '^' marker.

@@ -1,0 +1,23 @@
+.rule_v_220543_only_store_cryptographic_representations:
+
+    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+                  V-220543 / CISC-ND-000620 / CAT I
+                  The Cisco switch must only store cryptographic representations of passwords.
+
+    Check:        Review the switch configuration to determine if passwords are encrypted as shown in the example below:
+
+                  service password-encryption
+                  …
+                  …
+                  …
+                  Enable secret 5 xxxxxxxxxxxxxxxxxxxxxxxxxx
+
+                  If the switch is not configured to encrypt passwords, this is a finding.
+
+    Remediation:  Configure the switch to encrypt all passwords:
+
+                  SW4(config)#service password-encryption
+                  SW4(config)#enable secret xxxxxxxxxxxx
+                  SW4(config)#end
+
+.

@@ -1,0 +1,19 @@
+.rule_v_220524_enforce_the_limit_of_three_consecutive_invalid:
+
+    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+                  V-220524 / CISC-ND-000150 / CAT II
+                  The Cisco switch must be configured to enforce the limit of three consecutive invalid logon attempts, after which time it must lock out the user account from accessing the device for 15 minutes.
+
+    Check:        Review the Cisco switch configuration to verify that it enforces the limit of three consecutive invalid logon attempts as shown in the example below:
+
+                  login block-for 900 attempts 3 within 120
+
+                  Note: The configuration example above will block any login attempt for 15 minutes after three consecutive invalid logon attempts within a two-minute period.
+
+                  If the Cisco switch is not configured to enforce the limit of three consecutive invalid logon attempts, this is a finding.
+
+    Remediation:  Configure the Cisco switch to enforce the limit of three consecutive invalid logon attempts as shown in the example below:
+
+                  SW2(config)#login block-for 900 attempts 3 within 120
+
+.

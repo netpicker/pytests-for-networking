@@ -1,0 +1,17 @@
+.rule_v_220528_produce_audit_records_containing_information:
+
+    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+                  V-220528 / CISC-ND-000280 / CAT II
+                  The Cisco switch must produce audit records containing information to establish when (date and time) the events occurred.
+
+    Check:        Verify that the switch is configured to include the date and time on all log records as shown in the configuration example below:
+
+                  service timestamps log datetime localtime
+
+                  If time stamps is not configured, this is a finding.
+
+    Remediation:  Configure the switch to include the date and time on all log records as shown in the example below:
+
+                  SW1(config)#service timestamps log datetime localtime
+
+.

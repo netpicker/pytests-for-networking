@@ -1,0 +1,22 @@
+.rule_v_215845_implement_cryptographic_mechanisms_to_protect:
+
+    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+                  V-215845 / CISC-ND-001210 / CAT I
+                  The Cisco router must be configured to implement cryptographic mechanisms to protect the confidentiality of remote maintenance sessions.
+
+    Check:        Review the Cisco router configuration to verify that it is compliant with this requirement.
+
+                  SSH Example
+
+                  ip ssh version 2
+                  ip ssh server algorithm encryption aes256-ctr aes192-ctr aes128-ctr
+
+                  If the router is not configured to implement cryptographic mechanisms to protect the confidentiality of remote maintenance sessions using a FIPS 140-2 approved algorithm, this is a finding.
+
+    Remediation:  Configure the Cisco router to implement cryptographic mechanisms to protect the confidentiality of remote maintenance sessions using a FIPS 140-2 approved algorithm as shown in the examples below.
+
+                  SSH Example
+
+                  R1(config)#ip ssh server algorithm encryption aes256-ctr aes192-ctr aes128-ctr
+
+.

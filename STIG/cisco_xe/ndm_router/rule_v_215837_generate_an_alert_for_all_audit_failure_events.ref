@@ -1,0 +1,21 @@
+.rule_v_215837_generate_an_alert_for_all_audit_failure_events:
+
+    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+                  V-215837 / CISC-ND-001000 / CAT II
+                  The Cisco router must be configured to generate an alert for all audit failure events.
+
+    Check:        Review the Cisco router configuration to verify that it is compliant with this requirement as shown in the example below.
+
+                  logging trap critical
+
+                  Note: The parameter "critical" can replaced with a lesser severity level (i.e. error, warning, notice, informational). Informational is the default severity level; hence, if the severity level is configured to informational, the logging trap command will not be shown in the configuration.
+
+                  If the Cisco router is not configured to generate an alert for all audit failure events, this is a finding.
+
+    Remediation:  Configure the Cisco router to send critical to emergency log messages to the syslog server as shown in the example below.
+
+                  R4(config)#logging trap critical
+
+                  Note: The parameter "critical" can replaced with a lesser severity level (i.e., error, warning, notice, informational).
+
+.

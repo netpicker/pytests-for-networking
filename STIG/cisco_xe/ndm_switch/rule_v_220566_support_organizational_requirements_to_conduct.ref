@@ -1,0 +1,32 @@
+.rule_v_220566_support_organizational_requirements_to_conduct:
+
+    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+                  V-220566 / CISC-ND-001410 / CAT II
+                  The Cisco switch must be configured to support organizational requirements to conduct backups of the configuration when changes occur.
+
+    Check:        Review the Cisco switch configuration to verify that it is compliant with this requirement. The example configuration below will send the configuration to a SCP server when a configuration change occurs.
+
+                  event manager applet BACKUP_CONFIG
+                   event syslog pattern "%SYS-5-CONFIG_I"
+                   action 1 info type switchname
+                   action 2 cli command "enable"
+                   action 3 cli command "copy run scp" pattern "remote host"
+                   action 4 cli command "x.x.x.x" pattern "filename"
+                   action 5 cli command "$_info_switchname-config"
+                   action 6 syslog priority informational msg "Configuration backup was executed"
+
+                  If the Cisco switch is not configured to conduct backups of the configuration when changes occur, this is a finding.
+
+    Remediation:  Configure the Cisco switch to send the configuration to a SCP server when a configuration change occurs as shown in the example below:
+
+                  SW4(config)#event manager applet BACKUP_CONFIG
+                  SW4(config-applet)#event syslog pattern "%SYS-5-CONFIG_I"
+                  SW4(config-applet)#action 1 cli command "enable"
+                  SW4(config-applet)#action 2 info type switchname
+                  SW4(config-applet)#action 3 cli command "copy run scp" pattern "remote host"
+                  SW4(config-applet)#action 4 cli command "x.x.x.x" pattern "filename"
+                  SW4(config-applet)#action 5 cli command "$_info_switchname-config"
+                  SW4(config-applet)#action 6 syslog priority informational msg "Configuration backup was executed"
+                  SW4(config-applet)#end
+
+.

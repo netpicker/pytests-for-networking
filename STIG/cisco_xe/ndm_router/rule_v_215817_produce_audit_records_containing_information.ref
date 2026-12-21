@@ -1,0 +1,17 @@
+.rule_v_215817_produce_audit_records_containing_information:
+
+    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+                  V-215817 / CISC-ND-000280 / CAT II
+                  The Cisco router must produce audit records containing information to establish when (date and time) the events occurred.
+
+    Check:        Verify that the router is configured to include the date and time on all log records as shown in the configuration example below.
+
+                  service timestamps log datetime localtime
+
+                  If time stamps are not configured, this is a finding.
+
+    Remediation:  Configure the router to include the date and time on all log records as shown in the example below.
+
+                  R1(config)#service timestamps log datetime localtime
+
+.

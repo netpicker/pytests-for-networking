@@ -1,0 +1,48 @@
+.rule_v_220534_prohibit_the_use_of_all_unnecessary_and_nonsecure:
+
+    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+                  V-220534 / CISC-ND-000470 / CAT I
+                  The Cisco switch must be configured to prohibit the use of all unnecessary and nonsecure functions and services.
+
+    Check:        Verify that the switch does not have any unnecessary or nonsecure ports, protocols, and services enabled. For example, the following commands should not be in the configuration:
+
+                  boot network
+                  ip boot server
+                  ip bootp server
+                  ip dns server
+                  ip identd
+                  ip finger
+                  ip http server
+                  ip rcmd rcp-enable
+                  ip rcmd rsh-enable
+                  service config
+                  service finger
+                  service tcp-small-servers
+                  service udp-small-servers
+                  service pad
+                  service call-home
+
+                  Note: Certain legacy devices may require 'service call-home' be enabled to support Smart Licensing as they do not support the newer smart transport configuration. Those devices do not incur a finding for having call-home enabled for Smart Licensing.
+
+                  If any unnecessary or nonsecure ports, protocols, or services are enabled, this is a finding.
+
+    Remediation:  Disable the following services if enabled as shown in the example below:
+
+                  SW2(config)#no boot network
+                  SW2(config)#no ip boot server
+                  SW2(config)#no ip bootp server
+                  SW2(config)#no ip dns server
+                  SW2(config)#no ip identd
+                  SW2(config)#no ip finger
+                  SW2(config)#no ip http server
+                  SW2(config)#no ip rcmd rcp-enable
+                  SW2(config)#no ip rcmd rsh-enable
+                  SW2(config)#no service config
+                  SW2(config)#no service finger
+                  SW2(config)#no service tcp-small-servers
+                  SW2(config)#no service udp-small-servers
+                  SW2(config)#no service pad
+                  SW2(config)#no service call-home
+                  SW2(config)#end
+
+.

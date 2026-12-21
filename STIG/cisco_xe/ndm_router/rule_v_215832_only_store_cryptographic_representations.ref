@@ -1,0 +1,18 @@
+.rule_v_215832_only_store_cryptographic_representations:
+
+    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+                  V-215832 / CISC-ND-000620 / CAT I
+                  The Cisco router must only store cryptographic representations of passwords.
+
+    Check:        Review the router configuration to determine if passwords are encrypted as shown in the example below.
+
+                  service password-encryption
+
+                  If the router is not configured to encrypt passwords, this is a finding.
+
+    Remediation:  Configure the router to encrypt all passwords.
+
+                  R4(config)#service password-encryption
+                  R4(config)#end
+
+.

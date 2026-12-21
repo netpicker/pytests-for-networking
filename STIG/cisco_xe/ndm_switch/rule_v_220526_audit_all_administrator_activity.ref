@@ -1,0 +1,33 @@
+.rule_v_220526_audit_all_administrator_activity:
+
+    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+                  V-220526 / CISC-ND-000210 / CAT II
+                  The Cisco device must be configured to audit all administrator activity.
+
+    Check:        Review the Cisco switch configuration to verify that it is compliant with this requirement as shown in the example below:
+
+                  hostname R1
+                  !
+                  logging userinfo
+                  !
+                  …
+                  …
+                  …
+                  archive
+                   log config
+                   logging enable
+                  !
+
+                  Note: The logging userinfo global configuration command will generate a log when a user increases his or her privilege level.
+
+                  If logging of administrator activity is not configured, this is a finding.
+
+    Remediation:  Configure the switch to log administrator activity as shown in the example below:
+
+                  SW1(config)#logging userinfo
+                  SW1(config)#archive
+                  SW1(config-archive)#log config
+                  SW1(config-archive-log-cfg)#logging enable
+                  SW1(config-archive-log-cfg)#end
+
+.

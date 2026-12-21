@@ -1,0 +1,40 @@
+.rule_v_220518_limit_the_number_of_concurrent_management_sessions:
+
+    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+                  V-220518 / CISC-ND-000010 / CAT II
+                  The Cisco switch must be configured to limit the number of concurrent management sessions to an organization-defined number.
+
+    Check:        Note: This requirement is not applicable to file transfer actions such as FTP, SCP, and SFTP.
+
+                  Review the switch configuration to determine if concurrent management sessions are limited as show in the example below:
+
+                  ip http secure-server
+                  ip http max-connections 2
+                  …
+                  …
+                  …
+
+                  For platforms that support the session-limit command:
+
+                  line vty 0 4
+                   session-limit 2
+                   transport input ssh
+
+                  For those platforms that do not support the session-limit command, the sessions can also be limited by reducing the number of active vty lines as shown in the example below.
+
+                  line vty 0 1
+                   transport input ssh
+                  line vty 2 4
+                   transport input none
+
+                  If the switch is not configured to limit the number of concurrent management sessions, this is a finding.
+
+    Remediation:  Configure the switch to limit the number of concurrent management sessions to an organization-defined number as shown in the example below:
+
+                  SW4(config)#ip http max-connections 2
+                  SW4(config)#line vty 0 1
+                  SW4(config)#transport input ssh
+                  SW4(config)#line vty 2 4
+                  SW4(config)#transport input none
+
+.

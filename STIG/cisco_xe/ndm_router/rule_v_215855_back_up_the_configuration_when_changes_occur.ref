@@ -1,0 +1,32 @@
+.rule_v_215855_back_up_the_configuration_when_changes_occur:
+
+    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+                  V-215855 / CISC-ND-001410 / CAT II
+                  The Cisco router must be configured to back up the configuration when changes occur.
+
+    Check:        Review the Cisco router configuration to verify that it is compliant with this requirement. The example configuration below will send the configuration to a SCP server when a configuration change occurs.
+
+                  event manager applet BACKUP_CONFIG
+                   event syslog pattern "%SYS-5-CONFIG_I"
+                   action 1 info type routername
+                   action 2 cli command "enable"
+                   action 3 cli command "copy run scp" pattern "remote host"
+                   action 4 cli command "x.x.x.x" pattern "filename"
+                   action 5 cli command "$_info_routername-config"
+                   action 6 syslog priority informational msg "Configuration backup was executed"
+
+                  If the Cisco router is not configured to conduct backups of the configuration when changes occur, this is a finding.
+
+    Remediation:  Configure the Cisco router to send the configuration to a SCP server when a configuration change occurs as shown in the example below.
+
+                  R4(config)#event manager applet BACKUP_CONFIG
+                  R4(config-applet)#event syslog pattern "%SYS-5-CONFIG_I"
+                  R4(config-applet)#action 1 cli command "enable"
+                  R4(config-applet)#action 2 info type routername
+                  R4(config-applet)#action 3 cli command "copy run scp" pattern "remote host"
+                  R4(config-applet)#action 4 cli command "x.x.x.x" pattern "filename"
+                  R4(config-applet)#action 5 cli command "$_info_routername-config"
+                  R4(config-applet)#action 6 syslog priority informational msg "Configuration backup was executed"
+                  R4(config-applet)#end
+
+.

@@ -1,0 +1,33 @@
+.rule_v_215815_audit_all_administrator_activity:
+
+    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+                  V-215815 / CISC-ND-000210 / CAT II
+                  The Cisco device must be configured to audit all administrator activity.
+
+    Check:        Review the Cisco router configuration to verify that it is compliant with this requirement as shown in the example below.
+
+                  hostname R1
+                  !
+                  logging userinfo
+                  !
+                  …
+                  …
+                  …
+                  archive
+                   log config
+                   logging enable
+                  !
+
+                  Note: The logging userinfo global configuration command will generate a log when a user increases his or her privilege level.
+
+                  If logging of administrator activity is not configured, this is a finding.
+
+    Remediation:  Configure the router to log administrator activity as shown in the example below.
+
+                  R1(config)#logging userinfo
+                  R1(config)#archive
+                  R1(config-archive)#log config
+                  R1(config-archive-log-cfg)#logging enable
+                  R1(config-archive-log-cfg)#end
+
+.

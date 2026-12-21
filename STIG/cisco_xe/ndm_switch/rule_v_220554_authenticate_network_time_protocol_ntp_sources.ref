@@ -1,0 +1,25 @@
+.rule_v_220554_authenticate_network_time_protocol_ntp_sources:
+
+    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+                  V-220554 / CISC-ND-001150 / CAT II
+                  The Cisco switch must be configured to authenticate Network Time Protocol (NTP) sources using authentication that is cryptographically based.
+
+    Check:        Review the Cisco switch configuration to verify that it is compliant with this requirement as shown in the configuration example below:
+
+                  ntp authentication-key 1 hmac-sha2-256 xxxxxx
+                  ntp authenticate
+                  ntp trusted-key 1
+                  ntp server x.x.x.x key 1
+                  ntp server y.y.y.y key 1
+
+                  If the Cisco switch is not configured to authenticate NTP sources using authentication that is cryptographically based, this is a finding.
+
+    Remediation:  Configure the Cisco switch to authenticate NTP sources using authentication that is cryptographically based as shown in the example below:
+
+                  SW2(config)#ntp authenticate
+                  SW2(config)#ntp authentication-key 1 hmac-sha2-256 xxxxxx
+                  SW2(config)#ntp trusted-key 1
+                  SW2(config)#ntp server x.x.x.x key 1
+                  SW2(config)#ntp server y.y.y.y key 1
+
+.

@@ -1,0 +1,27 @@
+.rule_v_220535_only_one_local_account_to_be_used_as_the_account:
+
+    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+                  V-220535 / CISC-ND-000490 / CAT II
+                  The Cisco switch must be configured with only one local account to be used as the account of last resort in the event the authentication server is unavailable.
+
+    Check:        Step 1: Review the Cisco switch configuration to verify that a local account for last resort has been configured with a privilege level that will enable the administrator to troubleshoot connectivity to the authentication server.
+
+                  username xxxxxxxxxxx privilege 10 common-criteria-policy PASSWORD_POLICY password xxxxxxxxxx
+
+                  Note: The configured Common Criteria policy must be used when creating or changing the local account password as shown in the example above.
+
+                  Step 2: Verify that local is defined after radius or tacacs+ in the authentication order as shown in the example below:
+
+                  aaa authentication login default group tacacs+ local
+
+                  If the Cisco switch is not configured with only one local account to be used as the account of last resort in the event the authentication server is unavailable, this is a finding.
+
+    Remediation:  Step 1: Configure a local account with the necessary privilege level to troubleshoot network outage and restore operations as shown in the following example:
+
+                  SW2(config)#username xxxxxxxxxxx privilege 10 common-criteria-policy PASSWORD_POLICY password xxxxxxxxxx
+
+                  Step 2: Configure the authentication order to use the local account if the authentication server is not reachable as shown in the following example:
+
+                  SW2(config)#aaa authentication login default group tacacs+ local
+
+.
