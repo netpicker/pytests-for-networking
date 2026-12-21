@@ -1,6 +1,6 @@
 .rule_v_215823_prohibit_the_use_of_all_unnecessary_and_nonsecure:
 
-    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+    STIG:         Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026)
                   V-215823 / CISC-ND-000470 / CAT I
                   The Cisco router must be configured to prohibit the use of all unnecessary and nonsecure functions and services.
 

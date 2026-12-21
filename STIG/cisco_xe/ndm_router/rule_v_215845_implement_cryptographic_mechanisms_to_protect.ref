@@ -1,6 +1,6 @@
 .rule_v_215845_implement_cryptographic_mechanisms_to_protect:
 
-    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+    STIG:         Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026)
                   V-215845 / CISC-ND-001210 / CAT I
                   The Cisco router must be configured to implement cryptographic mechanisms to protect the confidentiality of remote maintenance sessions.
 

@@ -12,7 +12,7 @@ def rule_v_220521_automatically_audit_account_disabling_actions(configuration):
     """V-220521 (CISC-ND-000110, CAT II): The Cisco switch must be configured to automatically audit account disabling
     actions.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220521_automatically_audit_account_disabling_actions.ref
 
     Passes when configuration changes are logged with the configuration change logger: `archive` > `log config` >

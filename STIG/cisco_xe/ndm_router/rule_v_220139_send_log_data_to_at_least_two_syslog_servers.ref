@@ -1,6 +1,6 @@
 .rule_v_220139_send_log_data_to_at_least_two_syslog_servers:
 
-    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+    STIG:         Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026)
                   V-220139 / CISC-ND-001450 / CAT I
                   The Cisco router must be configured to send log data to at least two syslog servers for the purpose of forwarding alerts to the administrators and the information system security officer (ISSO).
 

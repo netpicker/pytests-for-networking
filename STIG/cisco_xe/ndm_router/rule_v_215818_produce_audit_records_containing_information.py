@@ -12,7 +12,7 @@ def rule_v_215818_produce_audit_records_containing_information(configuration):
     """V-215818 (CISC-ND-000290, CAT II): The Cisco router must produce audit records containing information to
     establish where the events occurred.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215818_produce_audit_records_containing_information.ref
 
     Passes when every `deny` entry of the ACLs applied to interfaces (`ip access-group`, `ipv6 traffic-filter`) has

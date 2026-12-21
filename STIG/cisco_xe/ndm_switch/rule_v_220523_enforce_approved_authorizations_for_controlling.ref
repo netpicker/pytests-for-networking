@@ -1,6 +1,6 @@
 .rule_v_220523_enforce_approved_authorizations_for_controlling:
 
-    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+    STIG:         Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026)
                   V-220523 / CISC-ND-000140 / CAT II
                   The Cisco switch must be configured to enforce approved authorizations for controlling the flow of management information within the device based on control policies.
 

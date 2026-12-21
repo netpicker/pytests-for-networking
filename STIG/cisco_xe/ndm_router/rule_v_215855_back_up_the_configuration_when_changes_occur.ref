@@ -1,6 +1,6 @@
 .rule_v_215855_back_up_the_configuration_when_changes_occur:
 
-    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+    STIG:         Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026)
                   V-215855 / CISC-ND-001410 / CAT II
                   The Cisco router must be configured to back up the configuration when changes occur.
 

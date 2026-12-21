@@ -12,7 +12,7 @@ def rule_v_215826_enforce_a_minimum_15_character_password_length(configuration):
     """V-215826 (CISC-ND-000550, CAT II): The Cisco router must be configured to enforce a minimum 15-character password
     length.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215826_enforce_a_minimum_15_character_password_length.ref
 
     Passes when the password policy of the local accounts (`aaa common-criteria policy`, the one named by `username ...

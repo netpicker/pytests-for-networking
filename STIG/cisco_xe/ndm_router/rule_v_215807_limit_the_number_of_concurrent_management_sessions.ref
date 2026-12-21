@@ -1,6 +1,6 @@
 .rule_v_215807_limit_the_number_of_concurrent_management_sessions:
 
-    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+    STIG:         Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026)
                   V-215807 / CISC-ND-000010 / CAT II
                   The Cisco router must be configured to limit the number of concurrent management sessions to an organization-defined number.
 
@@ -13,6 +13,15 @@
                   …
                   …
                   …
+
+                  For platforms that support the session-limit command:
+
+                  line vty 0 4
+                  session-limit 2
+                  transport input ssh
+
+                  For those platforms that do not support the session-limit command, the sessions can also be limited by reducing the number of active vty lines as shown in the example below.
+
                   line vty 0 1
                   transport input ssh
                   line vty 2 4
@@ -29,5 +38,11 @@
                   R4(config)#line vty 2 4
                   R4(config-line)# transport input none
                   R4(config-line)#end
+
+                  To configure session limiting, use the example below.
+
+                  R4(config)#line vty 0 4
+                  R4(config-line)#session-limit 2
+                  R4(config-line)#transport input ssh
 
 .

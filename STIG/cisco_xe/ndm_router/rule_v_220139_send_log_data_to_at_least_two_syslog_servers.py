@@ -13,7 +13,7 @@ def rule_v_220139_send_log_data_to_at_least_two_syslog_servers(configuration):
     servers for the purpose of forwarding alerts to the administrators and the information system security officer
     (ISSO).
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_220139_send_log_data_to_at_least_two_syslog_servers.ref
 
     Passes with two or more syslog servers (`logging host <address>`, or `logging <address>`).

@@ -12,7 +12,7 @@ def rule_v_220545_automatically_audit_account_enabling_actions(configuration):
     """V-220545 (CISC-ND-000880, CAT II): The Cisco switch must be configured to automatically audit account enabling
     actions.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220545_automatically_audit_account_enabling_actions.ref
 
     Passes when configuration changes are logged with the configuration change logger: `archive` > `log config` >

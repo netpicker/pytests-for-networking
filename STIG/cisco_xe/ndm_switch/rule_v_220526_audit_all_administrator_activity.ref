@@ -1,6 +1,6 @@
 .rule_v_220526_audit_all_administrator_activity:
 
-    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+    STIG:         Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026)
                   V-220526 / CISC-ND-000210 / CAT II
                   The Cisco device must be configured to audit all administrator activity.
 
@@ -28,6 +28,9 @@
                   SW1(config)#archive
                   SW1(config-archive)#log config
                   SW1(config-archive-log-cfg)#logging enable
+                  SW1(config-archive-log-cfg)#logging size 1000
+                  SW1(config-archive-log-cfg)#notify syslog contenttype plaintext
+                  SW1(config-archive-log-cfg)#hidekeys
                   SW1(config-archive-log-cfg)#end
 
 .

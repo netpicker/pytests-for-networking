@@ -11,7 +11,7 @@ from comfy.compliance import critical, high, low, medium  # noqa: F401  (severit
 def rule_v_215808_automatically_audit_account_creation(configuration):
     """V-215808 (CISC-ND-000090, CAT II): The Cisco router must be configured to automatically audit account creation.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215808_automatically_audit_account_creation.ref
 
     Passes when configuration changes are logged with the configuration change logger: `archive` > `log config` >

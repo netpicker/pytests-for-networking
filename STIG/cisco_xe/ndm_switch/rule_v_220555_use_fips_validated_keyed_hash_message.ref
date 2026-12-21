@@ -1,6 +1,6 @@
 .rule_v_220555_use_fips_validated_keyed_hash_message:
 
-    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+    STIG:         Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026)
                   V-220555 / CISC-ND-001200 / CAT I
                   The Cisco switch must be configured to use FIPS-validated Keyed-Hash Message Authentication Code (HMAC) to protect the integrity of remote maintenance sessions.
 

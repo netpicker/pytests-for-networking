@@ -12,7 +12,7 @@ def rule_v_220524_enforce_the_limit_of_three_consecutive_invalid(configuration):
     """V-220524 (CISC-ND-000150, CAT II): The Cisco switch must be configured to enforce the limit of three consecutive
     invalid logon attempts, after which time it must lock out the user account from accessing the device for 15 minutes.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220524_enforce_the_limit_of_three_consecutive_invalid.ref
 
     Passes with `login block-for <seconds> attempts <n> within <seconds>` that blocks logins for at least

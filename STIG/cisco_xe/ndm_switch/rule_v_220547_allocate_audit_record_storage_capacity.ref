@@ -1,6 +1,6 @@
 .rule_v_220547_allocate_audit_record_storage_capacity:
 
-    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+    STIG:         Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026)
                   V-220547 / CISC-ND-000980 / CAT II
                   The Cisco switch must be configured to allocate audit record storage capacity in accordance with organization-defined audit record storage requirements.
 

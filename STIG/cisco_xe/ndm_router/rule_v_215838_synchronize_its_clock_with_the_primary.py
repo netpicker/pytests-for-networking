@@ -12,7 +12,7 @@ def rule_v_215838_synchronize_its_clock_with_the_primary(configuration):
     """V-215838 (CISC-ND-001030, CAT II): The Cisco router must be configured to synchronize its clock with the primary
     and secondary time sources using redundant authoritative time sources.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215838_synchronize_its_clock_with_the_primary.ref
 
     Passes with two or more `ntp server` addresses.

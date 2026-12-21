@@ -11,7 +11,7 @@ from comfy.compliance import critical, high, low, medium  # noqa: F401  (severit
 def rule_v_220543_only_store_cryptographic_representations(configuration):
     """V-220543 (CISC-ND-000620, CAT I): The Cisco switch must only store cryptographic representations of passwords.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220543_only_store_cryptographic_representations.ref
 
     Passes with `service password-encryption` and an `enable secret` (hashed), and no `enable password`.

@@ -1,15 +1,19 @@
 .rule_v_220565_use_at_least_two_authentication_servers:
 
-    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+    STIG:         Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026)
                   V-220565 / CISC-ND-001370 / CAT I
                   The Cisco switch must be configured to use at least two authentication servers for the purpose of authenticating users prior to granting administrative access.
 
-    Check:        Review the Cisco switch configuration to verify that the device is configured to use at least two authentication servers as primary source for authentication as shown in the following example:
+    Check:        Review the Cisco switch configuration to verify the device is configured to use at least two authentication servers as the primary source for authentication as shown in the following example:
 
                   aaa new-model
                   !
-                  aaa authentication CONSOLE local
-                  aaa authentication login LOGIN_AUTHENTICATION group radius local
+                  aaa group server radius RADIUS_GROUP
+                   server name RADIUS1
+                   server name RADIUS2
+                  !
+                  aaa authentication login CONSOLE group RADIUS_GROUP local
+                  aaa authentication login LOGIN_AUTHENTICATION group RADIUS_GROUP local
                   …
                   …
                   …
@@ -18,8 +22,13 @@
                   …
                   …
                   …
-                  radius-server host x.x.x.x auth-port 1812 acct-port 1813 key xxxxxxx
-                  radius-server host x.x.x.x auth-port 1812 acct-port 1813 key xxxxxxx
+                  radius server RADIUS1
+                   address ipv4 x.x.x.x  auth-port 1812 acct-port 1813
+                   key xxxxxxx
+                  !
+                  radius server RADIUS2
+                   address ipv4 x.x.x.x  auth-port 1812 acct-port 1813
+                   key xxxxxxx
                   …
                   …
                   …
@@ -34,15 +43,22 @@
 
     Remediation:  Step 1: Configure the Cisco switch to use at least two authentication servers as shown in the following example:
 
-                  R4(config)#radius host 10.1.48.2 key xxxxxx
-                  R4(config)#radius host 10.1.48.3 key xxxxxx
+                  R4(config)#radius server RADIUS1
+                  R4(config-radius-server)#address ipv4 x.x.x.x auth-port 1812 acct-port 1813
+                  R4(config-radius-server)#key xxxxxxx
+                  R4(config-radius-server)#radius server RADIUS2
+                  R4(config-radius-server)#address ipv4 x.x.x.x auth-port 1812 acct-port 1813
+                  R4(config-radius-server)#key xxxxxxx
 
-                  Step 2: Configure the authentication order to use the authentication servers as primary source for authentication as shown in the following example:
+                  Step 2: Configure the authentication order to use the authentication servers as the primary source for authentication as shown in the following example:
 
-                  R4(config)#aaa authentication CONSOLE local
+                  R4(config)#aaa group server radius RADIUS_GROUP
+                  R4(config)#server name RADIUS1
+                  R4(config)#server name RADIUS2
 
-                  R4(config)#aaa authentication login
-                  LOGIN_AUTHENTICATION group radius local
+                  R4(config)#aaa authentication login CONSOLE group RADIUS_GROUP local
+
+                  R4(config)#aaa authentication login LOGIN_AUTHENTICATION group RADIUS_GROUP local
 
                   Step 3: Configure all network connections associated with a device management to use the authentication servers for the purpose of login authentication.
 

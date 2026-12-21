@@ -1,6 +1,6 @@
 .rule_v_220554_authenticate_network_time_protocol_ntp_sources:
 
-    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+    STIG:         Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026)
                   V-220554 / CISC-ND-001150 / CAT II
                   The Cisco switch must be configured to authenticate Network Time Protocol (NTP) sources using authentication that is cryptographically based.
 

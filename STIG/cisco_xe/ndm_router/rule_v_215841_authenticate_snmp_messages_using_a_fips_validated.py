@@ -12,7 +12,7 @@ def rule_v_215841_authenticate_snmp_messages_using_a_fips_validated(configuratio
     """V-215841 (CISC-ND-001130, CAT II): The Cisco router must be configured to authenticate SNMP messages using a
     FIPS-validated Keyed-Hash Message Authentication Code (HMAC).
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215841_authenticate_snmp_messages_using_a_fips_validated.ref
 
     Fails on SNMPv1/v2c (`snmp-server community`, v1/v2c groups and hosts) and SNMPv3 without authentication (`noauth`

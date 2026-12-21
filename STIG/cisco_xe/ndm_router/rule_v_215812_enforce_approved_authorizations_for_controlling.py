@@ -12,7 +12,7 @@ def rule_v_215812_enforce_approved_authorizations_for_controlling(configuration)
     """V-215812 (CISC-ND-000140, CAT II): The Cisco router must be configured to enforce approved authorizations for
     controlling the flow of management information within the device based on control policies.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215812_enforce_approved_authorizations_for_controlling.ref
 
     Passes when every `line vty` range that accepts connections has an inbound ACL (`access-class <acl> in` or `ipv6

@@ -12,7 +12,7 @@ def rule_v_220556_implement_cryptographic_mechanisms_to_protect(configuration):
     """V-220556 (CISC-ND-001210, CAT I): The Cisco switch must be configured to implement cryptographic mechanisms to
     protect the confidentiality of remote maintenance sessions.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220556_implement_cryptographic_mechanisms_to_protect.ref
 
     Passes with `ip ssh version 2` and `ip ssh server algorithm encryption` listing only `FIPS_CIPHERS` (AES-CTR and

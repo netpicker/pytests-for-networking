@@ -12,7 +12,7 @@ def rule_v_220555_use_fips_validated_keyed_hash_message(configuration):
     """V-220555 (CISC-ND-001200, CAT I): The Cisco switch must be configured to use FIPS-validated Keyed-Hash Message
     Authentication Code (HMAC) to protect the integrity of remote maintenance sessions.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220555_use_fips_validated_keyed_hash_message.ref
 
     Passes with `ip ssh version 2` and `ip ssh server algorithm mac` listing only `FIPS_MACS` (SHA-2). A missing MAC

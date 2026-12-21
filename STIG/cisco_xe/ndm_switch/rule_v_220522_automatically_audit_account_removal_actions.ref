@@ -1,6 +1,6 @@
 .rule_v_220522_automatically_audit_account_removal_actions:
 
-    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+    STIG:         Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026)
                   V-220522 / CISC-ND-000120 / CAT II
                   The Cisco switch must be configured to automatically audit account removal actions.
 
@@ -19,6 +19,9 @@
                   SW4(config)#archive
                   SW4(config-archive)#log config
                   SW4(config-archive-log-cfg)#logging enable
+                  SW4(config-archive-log-cfg)#logging size 1000
+                  SW4(config-archive-log-cfg)#notify syslog contenttype plaintext
+                  SW4(config-archive-log-cfg)#hidekeys
                   SW4(config-archive-log-cfg)#end
 
 .

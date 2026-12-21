@@ -12,7 +12,7 @@ def rule_v_220548_generate_an_alert_for_all_audit_failure_events(configuration):
     """V-220548 (CISC-ND-001000, CAT II): The Cisco switch must be configured to generate an alert for all audit failure
     events.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220548_generate_an_alert_for_all_audit_failure_events.ref
 
     Passes when syslog messages of severity `MIN_LEVEL` (critical) and more severe are sent: `logging trap` critical or

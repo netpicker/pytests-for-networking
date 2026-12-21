@@ -1,6 +1,6 @@
 .rule_v_220544_terminate_all_network_connections_associated:
 
-    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+    STIG:         Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026)
                   V-220544 / CISC-ND-000720 / CAT I
                   The Cisco switch must be configured to terminate all network connections associated with device management after five minutes of inactivity.
 

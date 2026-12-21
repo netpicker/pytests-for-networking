@@ -11,7 +11,7 @@ from comfy.compliance import critical, high, low, medium  # noqa: F401  (severit
 def rule_v_215815_audit_all_administrator_activity(configuration):
     """V-215815 (CISC-ND-000210, CAT II): The Cisco device must be configured to audit all administrator activity.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215815_audit_all_administrator_activity.ref
 
     Passes with `logging userinfo` (logs privilege level changes) and the configuration change logger (`archive` > `log

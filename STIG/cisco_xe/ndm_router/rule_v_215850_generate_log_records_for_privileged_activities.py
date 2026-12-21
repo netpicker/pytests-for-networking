@@ -12,7 +12,7 @@ def rule_v_215850_generate_log_records_for_privileged_activities(configuration):
     """V-215850 (CISC-ND-001270, CAT II): The Cisco router must be configured to generate log records for privileged
     activities.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215850_generate_log_records_for_privileged_activities.ref
 
     Passes when configuration changes are logged with the configuration change logger: `archive` > `log config` >

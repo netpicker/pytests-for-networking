@@ -1,6 +1,6 @@
 .rule_v_215844_use_fips_validated_keyed_hash_message:
 
-    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+    STIG:         Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026)
                   V-215844 / CISC-ND-001200 / CAT I
                   The Cisco router must be configured to use FIPS-validated Keyed-Hash Message Authentication Code (HMAC) to protect the integrity of remote maintenance sessions.
 

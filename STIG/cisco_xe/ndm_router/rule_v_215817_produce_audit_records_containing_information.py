@@ -12,7 +12,7 @@ def rule_v_215817_produce_audit_records_containing_information(configuration):
     """V-215817 (CISC-ND-000280, CAT II): The Cisco router must produce audit records containing information to
     establish when (date and time) the events occurred.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215817_produce_audit_records_containing_information.ref
 
     Passes with `service timestamps log datetime` (log records carry the date and time, not the uptime).

@@ -12,7 +12,7 @@ def rule_v_215820_protect_audit_information_from_unauthorized(configuration):
     """V-215820 (CISC-ND-000380, CAT II): The Cisco router must be configured to protect audit information from
     unauthorized modification.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215820_protect_audit_information_from_unauthorized.ref
 
     Skips when persistent logging (`logging persistent`) is off (not applicable). Otherwise fails on a `file privilege`

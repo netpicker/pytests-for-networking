@@ -44,7 +44,7 @@ tests:
          ip vrf forwarding Mgmt-vrf
         !
         aaa authentication login LOGIN_AUTHENTICATION group RADIUS_SERVERS local
-        aaa authentication login CONSOLE local
+        aaa authentication login CONSOLE group RADIUS_SERVERS local
         aaa authorization exec LOGIN_AUTHENTICATION group RADIUS_SERVERS local
         aaa accounting exec default start-stop group RADIUS_SERVERS
         !
@@ -243,7 +243,7 @@ tests:
          ip vrf forwarding Mgmt-vrf
         !
         aaa authentication login LOGIN_AUTHENTICATION group RADIUS_SERVERS local
-        aaa authentication login CONSOLE local
+        aaa authentication login CONSOLE group RADIUS_SERVERS local
         aaa authorization exec LOGIN_AUTHENTICATION group RADIUS_SERVERS local
         aaa accounting exec default start-stop group RADIUS_SERVERS
         !
@@ -443,7 +443,7 @@ tests:
          ip vrf forwarding Mgmt-vrf
         !
         aaa authentication login LOGIN_AUTHENTICATION group RADIUS_SERVERS local
-        aaa authentication login CONSOLE local
+        aaa authentication login CONSOLE group RADIUS_SERVERS local
         aaa authorization exec LOGIN_AUTHENTICATION group RADIUS_SERVERS local
         aaa accounting exec default start-stop group RADIUS_SERVERS
         !
@@ -643,7 +643,7 @@ tests:
          ip vrf forwarding Mgmt-vrf
         !
         aaa authentication login LOGIN_AUTHENTICATION group RADIUS_SERVERS local
-        aaa authentication login CONSOLE local
+        aaa authentication login CONSOLE group RADIUS_SERVERS local
         aaa authorization exec LOGIN_AUTHENTICATION group RADIUS_SERVERS local
         aaa accounting exec default start-stop group RADIUS_SERVERS
         !
@@ -842,7 +842,7 @@ tests:
          ip vrf forwarding Mgmt-vrf
         !
         aaa authentication login LOGIN_AUTHENTICATION group RADIUS_SERVERS local
-        aaa authentication login CONSOLE local
+        aaa authentication login CONSOLE group RADIUS_SERVERS local
         aaa authorization exec LOGIN_AUTHENTICATION group RADIUS_SERVERS local
         aaa accounting exec default start-stop group RADIUS_SERVERS
         !
@@ -1042,7 +1042,7 @@ tests:
          ip vrf forwarding Mgmt-vrf
         !
         aaa authentication login LOGIN_AUTHENTICATION group RADIUS_SERVERS local
-        aaa authentication login CONSOLE local
+        aaa authentication login CONSOLE group RADIUS_SERVERS local
         aaa authorization exec LOGIN_AUTHENTICATION group RADIUS_SERVERS local
         aaa accounting exec default start-stop group RADIUS_SERVERS
         !
@@ -1242,7 +1242,7 @@ tests:
          ip vrf forwarding Mgmt-vrf
         !
         aaa authentication login LOGIN_AUTHENTICATION group RADIUS_SERVERS local
-        aaa authentication login CONSOLE local
+        aaa authentication login CONSOLE group RADIUS_SERVERS local
         aaa authorization exec LOGIN_AUTHENTICATION group RADIUS_SERVERS local
         aaa accounting exec default start-stop group RADIUS_SERVERS
         !
@@ -1441,7 +1441,7 @@ tests:
          ip vrf forwarding Mgmt-vrf
         !
         aaa authentication login LOGIN_AUTHENTICATION group RADIUS_SERVERS local
-        aaa authentication login CONSOLE local
+        aaa authentication login CONSOLE group RADIUS_SERVERS local
         aaa authorization exec LOGIN_AUTHENTICATION group RADIUS_SERVERS local
         aaa accounting exec default start-stop group RADIUS_SERVERS
         !

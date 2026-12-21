@@ -10,7 +10,7 @@ def rule_v_220140_be_running_an_ios_release_that_is_currently(configuration):
     """V-220140 (CISC-ND-001470, CAT I): The Cisco router must be running an IOS release that is currently supported by
     Cisco Systems.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_220140_be_running_an_ios_release_that_is_currently.ref
     Manual check: the configuration doesn't show this.
     """

@@ -12,7 +12,7 @@ def rule_v_220525_display_the_standard_mandatory_dod_notice(configuration):
     """V-220525 (CISC-ND-000160, CAT II): The Cisco switch must be configured to display the Standard Mandatory DoD
     Notice and Consent Banner before granting access to the device.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220525_display_the_standard_mandatory_dod_notice.ref
 
     Passes when `banner login` contains the start of the DoD Notice and Consent Banner. Only the start of the banner is

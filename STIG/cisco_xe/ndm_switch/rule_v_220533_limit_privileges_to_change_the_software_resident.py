@@ -12,7 +12,7 @@ def rule_v_220533_limit_privileges_to_change_the_software_resident(configuration
     """V-220533 (CISC-ND-000460, CAT II): The Cisco switch must be configured to limit privileges to change the software
     resident within software libraries.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220533_limit_privileges_to_change_the_software_resident.ref
 
     Skips when persistent logging (`logging persistent`) is off (not applicable). Otherwise fails on a `file privilege`

@@ -12,7 +12,7 @@ def rule_v_215824_only_one_local_account_to_be_used_as_the_account(configuration
     """V-215824 (CISC-ND-000490, CAT II): The Cisco router must be configured with only one local account to be used as
     the account of last resort in the event the authentication server is unavailable.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215824_only_one_local_account_to_be_used_as_the_account.ref
 
     Passes with exactly one local account (`username`) that uses a password policy (`common-criteria-policy`) and an

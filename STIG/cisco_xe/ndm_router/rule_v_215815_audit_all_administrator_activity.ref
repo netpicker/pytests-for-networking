@@ -1,6 +1,6 @@
 .rule_v_215815_audit_all_administrator_activity:
 
-    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+    STIG:         Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026)
                   V-215815 / CISC-ND-000210 / CAT II
                   The Cisco device must be configured to audit all administrator activity.
 
@@ -28,6 +28,9 @@
                   R1(config)#archive
                   R1(config-archive)#log config
                   R1(config-archive-log-cfg)#logging enable
+                  R1(config-archive-log-cfg)#logging size 1000
+                  R1(config-archive-log-cfg)#notify syslog contenttype plaintext
+                  R1(config-archive-log-cfg)#hidekeys
                   R1(config-archive-log-cfg)#end
 
 .

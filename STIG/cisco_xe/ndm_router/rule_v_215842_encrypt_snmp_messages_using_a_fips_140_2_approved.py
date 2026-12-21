@@ -12,7 +12,7 @@ def rule_v_215842_encrypt_snmp_messages_using_a_fips_140_2_approved(configuratio
     """V-215842 (CISC-ND-001140, CAT II): The Cisco router must be configured to encrypt SNMP messages using a FIPS
     140-2 approved algorithm.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215842_encrypt_snmp_messages_using_a_fips_140_2_approved.ref
 
     Fails on SNMPv1/v2c (`snmp-server community`, v1/v2c groups and hosts) and SNMPv3 groups and hosts without `priv`

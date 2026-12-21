@@ -12,7 +12,7 @@ def rule_v_220560_generate_audit_records_when_successful(configuration):
     """V-220560 (CISC-ND-001260, CAT II): The Cisco switch must be configured to generate audit records when
     successful/unsuccessful logon attempts occur.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220560_generate_audit_records_when_successful.ref
 
     Passes with `login on-failure log` and `login on-success log`.

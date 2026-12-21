@@ -9,8 +9,8 @@ Netpicker rules for the DISA [Security Technical Implementation Guides](https://
 | `juniper_junos` | [Juniper Router NDM V3R2](juniper_junos/README.md) | 49 | 44 |
 | `paloalto_panos` | [Palo Alto Networks NDM V3R4](paloalto_panos/README.md) (sunset by DISA) | 35 | 30 |
 | `cisco_nxos` | [Cisco NX-OS Switch NDM V3R6](cisco_nxos/README.md) | 42 | 39 |
-| `cisco_xe` | [Cisco IOS XE Router NDM V3R5](cisco_xe/README.md) | 42 | 39 |
-| `cisco_xe` | [Cisco IOS XE Switch NDM V3R4](cisco_xe/README.md) | 42 | 39 |
+| `cisco_xe` | [Cisco IOS XE Router NDM V3R7](cisco_xe/README.md) | 42 | 39 |
+| `cisco_xe` | [Cisco IOS XE Switch NDM V3R6](cisco_xe/README.md) | 42 | 39 |
 | `cisco_xr` | [Cisco IOS XR Router NDM V3R6](cisco_xr/README.md) | 27 | 24 |
 | `cisco_asa` | [Cisco ASA NDM V2R5](cisco_asa/README.md) | 47 | 44 |
 | `arista_eos` | [Arista MLS EOS 4.X NDM V2R2](arista_eos/README.md) | 21 | 17 |

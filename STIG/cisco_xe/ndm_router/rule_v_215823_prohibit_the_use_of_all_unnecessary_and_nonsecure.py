@@ -12,7 +12,7 @@ def rule_v_215823_prohibit_the_use_of_all_unnecessary_and_nonsecure(configuratio
     """V-215823 (CISC-ND-000470, CAT I): The Cisco router must be configured to prohibit the use of all unnecessary and
     nonsecure functions and services.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215823_prohibit_the_use_of_all_unnecessary_and_nonsecure.ref
 
     Fails when a command in `PROHIBITED` is in the configuration (the STIG's list), or a `line vty` allows Telnet

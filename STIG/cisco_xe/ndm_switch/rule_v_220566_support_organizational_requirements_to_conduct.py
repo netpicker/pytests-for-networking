@@ -10,7 +10,7 @@ def rule_v_220566_support_organizational_requirements_to_conduct(configuration):
     """V-220566 (CISC-ND-001410, CAT II): The Cisco switch must be configured to support organizational requirements to
     conduct backups of the configuration when changes occur.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220566_support_organizational_requirements_to_conduct.ref
     Manual check: backups taken by Netpicker or another system don't show in the configuration.
     """

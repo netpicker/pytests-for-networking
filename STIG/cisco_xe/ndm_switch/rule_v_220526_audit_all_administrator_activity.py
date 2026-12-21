@@ -11,7 +11,7 @@ from comfy.compliance import critical, high, low, medium  # noqa: F401  (severit
 def rule_v_220526_audit_all_administrator_activity(configuration):
     """V-220526 (CISC-ND-000210, CAT II): The Cisco device must be configured to audit all administrator activity.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220526_audit_all_administrator_activity.ref
 
     Passes with `logging userinfo` (logs privilege level changes) and the configuration change logger (`archive` > `log

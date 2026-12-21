@@ -12,7 +12,7 @@ def rule_v_220554_authenticate_network_time_protocol_ntp_sources(configuration):
     """V-220554 (CISC-ND-001150, CAT II): The Cisco switch must be configured to authenticate Network Time Protocol
     (NTP) sources using authentication that is cryptographically based.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220554_authenticate_network_time_protocol_ntp_sources.ref
 
     Passes with `ntp authenticate` and every `ntp server` using a `key` that is trusted (`ntp trusted-key`) and defined

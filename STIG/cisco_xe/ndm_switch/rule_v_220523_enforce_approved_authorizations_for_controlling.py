@@ -12,7 +12,7 @@ def rule_v_220523_enforce_approved_authorizations_for_controlling(configuration)
     """V-220523 (CISC-ND-000140, CAT II): The Cisco switch must be configured to enforce approved authorizations for
     controlling the flow of management information within the device based on control policies.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220523_enforce_approved_authorizations_for_controlling.ref
 
     Passes when every `line vty` range that accepts connections has an inbound ACL (`access-class <acl> in` or `ipv6

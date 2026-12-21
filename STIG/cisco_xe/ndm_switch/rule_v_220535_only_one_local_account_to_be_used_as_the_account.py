@@ -12,7 +12,7 @@ def rule_v_220535_only_one_local_account_to_be_used_as_the_account(configuration
     """V-220535 (CISC-ND-000490, CAT II): The Cisco switch must be configured with only one local account to be used as
     the account of last resort in the event the authentication server is unavailable.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220535_only_one_local_account_to_be_used_as_the_account.ref
 
     Passes with exactly one local account (`username`) that uses a password policy (`common-criteria-policy`) and an

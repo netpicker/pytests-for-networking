@@ -12,7 +12,7 @@ def rule_v_215844_use_fips_validated_keyed_hash_message(configuration):
     """V-215844 (CISC-ND-001200, CAT I): The Cisco router must be configured to use FIPS-validated Keyed-Hash Message
     Authentication Code (HMAC) to protect the integrity of remote maintenance sessions.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215844_use_fips_validated_keyed_hash_message.ref
 
     Passes with `ip ssh version 2` and `ip ssh server algorithm mac` listing only `FIPS_MACS` (SHA-2). A missing MAC

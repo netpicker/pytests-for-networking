@@ -12,7 +12,7 @@ def rule_v_220518_limit_the_number_of_concurrent_management_sessions(configurati
     """V-220518 (CISC-ND-000010, CAT II): The Cisco switch must be configured to limit the number of concurrent
     management sessions to an organization-defined number.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220518_limit_the_number_of_concurrent_management_sessions.ref
 
     Passes when vty sessions are limited: a `session-limit` on `line vty`, or vty ranges switched off with `transport

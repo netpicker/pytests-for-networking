@@ -12,13 +12,13 @@ def rule_v_215854_use_at_least_two_authentication_servers(configuration):
     """V-215854 (CISC-ND-001370, CAT I): The Cisco router must be configured to use at least two  authentication servers
     for the purpose of authenticating users prior to granting administrative access.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215854_use_at_least_two_authentication_servers.ref
 
-    Passes with `aaa new-model` when the login list of every `line vty` range that accepts connections (`login
-    authentication <list>`, else `default`) starts with a server group of two or more servers. When the HTTP(S) server
-    is on, `ip http authentication aaa` and its login list must do the same. The console is not checked: the STIG
-    example lets it use the local account.
+    Passes with `aaa new-model` when the login list of `line con 0` and of every `line vty` range that accepts
+    connections (`login authentication <list>`, else `default`) starts with a server group of two or more servers.
+    When the HTTP(S) server is on, `ip http authentication aaa` and its login list must do the same. `local` after
+    the server group (the account of last resort) is fine.
     """
     MIN_SERVERS = 2
 
@@ -124,7 +124,7 @@ def rule_v_215854_use_at_least_two_authentication_servers(configuration):
 
     assert lines('aaa new-model'), 'no aaa new-model: logins are not authenticated by AAA servers'
     failures = []
-    for line, children in vty_lines():
+    for line, children in commands('line con') + vty_lines():
         named = [entry.split()[2] for entry in lines('login authentication', children) if len(entry.split()) > 2]
         failures.append(check(line, named[0] if named else 'default'))
     if http_enabled():

@@ -12,7 +12,7 @@ def rule_v_220534_prohibit_the_use_of_all_unnecessary_and_nonsecure(configuratio
     """V-220534 (CISC-ND-000470, CAT I): The Cisco switch must be configured to prohibit the use of all unnecessary and
     nonsecure functions and services.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220534_prohibit_the_use_of_all_unnecessary_and_nonsecure.ref
 
     Fails when a command in `PROHIBITED` is in the configuration (the STIG's list), or a `line vty` allows Telnet

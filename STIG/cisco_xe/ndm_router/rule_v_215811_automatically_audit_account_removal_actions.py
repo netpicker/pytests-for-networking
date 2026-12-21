@@ -12,7 +12,7 @@ def rule_v_215811_automatically_audit_account_removal_actions(configuration):
     """V-215811 (CISC-ND-000120, CAT II): The Cisco router must be configured to automatically audit account removal
     actions.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215811_automatically_audit_account_removal_actions.ref
 
     Passes when configuration changes are logged with the configuration change logger: `archive` > `log config` >

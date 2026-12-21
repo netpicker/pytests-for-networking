@@ -12,7 +12,7 @@ def rule_v_220559_generate_log_records_when_administrator_privileges(configurati
     """V-220559 (CISC-ND-001250, CAT II): The Cisco switch must be configured to generate log records when administrator
     privileges are deleted.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220559_generate_log_records_when_administrator_privileges.ref
 
     Passes when configuration changes are logged with the configuration change logger: `archive` > `log config` >

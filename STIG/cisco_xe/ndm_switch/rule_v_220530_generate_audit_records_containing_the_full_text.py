@@ -12,7 +12,7 @@ def rule_v_220530_generate_audit_records_containing_the_full_text(configuration)
     """V-220530 (CISC-ND-000330, CAT II): The Cisco switch must be configured to generate audit records containing the
     full-text recording of privileged commands.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220530_generate_audit_records_containing_the_full_text.ref
 
     Passes when configuration changes are logged with the configuration change logger: `archive` > `log config` >

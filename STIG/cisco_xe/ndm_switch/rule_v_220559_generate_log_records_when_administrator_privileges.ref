@@ -1,6 +1,6 @@
 .rule_v_220559_generate_log_records_when_administrator_privileges:
 
-    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+    STIG:         Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026)
                   V-220559 / CISC-ND-001250 / CAT II
                   The Cisco switch must be configured to generate log records when administrator privileges are deleted.
 
@@ -17,6 +17,9 @@
                   SW4(config)#archive
                   SW4(config-archive)#log config
                   SW4(config-archive-log-cfg)#logging enable
+                  SW4(config-archive-log-cfg)#logging size 1000
+                  SW4(config-archive-log-cfg)#notify syslog contenttype plaintext
+                  SW4(config-archive-log-cfg)#hidekeys
                   SW4(config-archive-log-cfg)#end
 
 .

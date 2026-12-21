@@ -12,7 +12,7 @@ def rule_v_215856_obtain_its_public_key_certificates(configuration):
     """V-215856 (CISC-ND-001440, CAT II): The Cisco router must be configured to obtain its public key certificates from
     an appropriate certificate policy through an approved service provider.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215856_obtain_its_public_key_certificates.ref
     Manual check: the configuration doesn't show whether a CA is DoD-approved.
 

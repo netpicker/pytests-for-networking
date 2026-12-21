@@ -1,6 +1,6 @@
 .rule_v_215821_protect_audit_information_from_unauthorized:
 
-    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+    STIG:         Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026)
                   V-215821 / CISC-ND-000390 / CAT II
                   The Cisco router must be configured to protect audit information from unauthorized deletion.
 

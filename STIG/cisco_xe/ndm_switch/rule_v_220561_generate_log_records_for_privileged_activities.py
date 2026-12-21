@@ -12,7 +12,7 @@ def rule_v_220561_generate_log_records_for_privileged_activities(configuration):
     """V-220561 (CISC-ND-001270, CAT II): The Cisco switch must be configured to generate log records for privileged
     activities.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220561_generate_log_records_for_privileged_activities.ref
 
     Passes when configuration changes are logged with the configuration change logger: `archive` > `log config` >

@@ -12,7 +12,7 @@ def rule_v_215848_generate_log_records_when_administrator_privileges(configurati
     """V-215848 (CISC-ND-001250, CAT II): The Cisco router must be configured to generate log records when administrator
     privileges are deleted.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215848_generate_log_records_when_administrator_privileges.ref
 
     Passes when configuration changes are logged with the configuration change logger: `archive` > `log config` >

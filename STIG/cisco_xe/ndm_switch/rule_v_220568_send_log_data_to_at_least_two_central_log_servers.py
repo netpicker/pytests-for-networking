@@ -13,7 +13,7 @@ def rule_v_220568_send_log_data_to_at_least_two_central_log_servers(configuratio
     log servers for the purpose of forwarding alerts to the administrators and the information system security officer
     (ISSO).
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220568_send_log_data_to_at_least_two_central_log_servers.ref
 
     Passes with two or more syslog servers (`logging host <address>`, or `logging <address>`).

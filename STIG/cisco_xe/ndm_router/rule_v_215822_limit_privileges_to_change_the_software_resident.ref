@@ -1,6 +1,6 @@
 .rule_v_215822_limit_privileges_to_change_the_software_resident:
 
-    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+    STIG:         Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026)
                   V-215822 / CISC-ND-000460 / CAT II
                   The Cisco router must be configured to limit privileges to change the software resident within software libraries.
 

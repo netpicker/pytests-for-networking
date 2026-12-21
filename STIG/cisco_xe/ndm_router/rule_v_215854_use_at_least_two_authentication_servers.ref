@@ -1,14 +1,14 @@
 .rule_v_215854_use_at_least_two_authentication_servers:
 
-    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+    STIG:         Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026)
                   V-215854 / CISC-ND-001370 / CAT I
-                  The Cisco router must be configured to use at least two  authentication servers for the purpose of authenticating users prior to granting administrative access.
+                  The Cisco router must be configured to use at least two authentication servers for the purpose of authenticating users prior to granting administrative access.
 
-    Check:        Review the Cisco router configuration to verify that the device is configured to use at least two authentication servers as primary source for authentication as shown in the following example:
+    Check:        Review the Cisco router configuration to verify the device is configured to use at least two authentication servers as primary source for authentication as shown in the following example:
 
                   aaa new-model
                   !
-                  aaa authentication CONSOLE local
+                  aaa authentication CONSOLE  group radius local
                   aaa authentication login LOGIN_AUTHENTICATION group radius local
                   …
                   …
@@ -18,8 +18,8 @@
                   …
                   …
                   …
-                  radius-server host x.x.x.x auth-port 1812 acct-port 1813 key xxxxxxx
-                  radius-server host x.x.x.x auth-port 1812 acct-port 1813 key xxxxxxx
+                  radius-server host x.x.x.x auth-port 1812 acct-port 1813 key xxxxxx
+                  radius-server host x.x.x.x auth-port 1812 acct-port 1813 key xxxxxx
                   …
                   …
                   …
@@ -39,10 +39,9 @@
 
                   Step 2: Configure the authentication order to use the authentication servers as primary source for authentication as shown in the following example:
 
-                  R4(config)#aaa authentication CONSOLE local
+                  R4(config)#aaa authentication CONSOLE group radius local
 
-                  R4(config)#aaa authentication login
-                  LOGIN_AUTHENTICATION group radius local
+                  R4(config)#aaa authentication login LOGIN_AUTHENTICATION group radius local
 
                   Step 3: Configure all network connections associated with a device management to use the authentication servers for the purpose of login authentication.
 

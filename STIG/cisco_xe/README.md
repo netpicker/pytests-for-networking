@@ -4,8 +4,8 @@ Netpicker rules for two DISA STIGs, platform `cisco_xe` (the rules also run on `
 
 | Module       | STIG | Rules | Automated |
 |--------------|------|-------|-----------|
-| `ndm_router` | **Cisco IOS XE Router NDM STIG, Version 3, Release 5** (benchmark date 02 Jul 2025, DISA package `U_Cisco_IOS-XE_Router_Y25M07_STIG.zip`) | 42 | 39 |
-| `ndm_switch` | **Cisco IOS XE Switch NDM STIG, Version 3, Release 4** (benchmark date 02 Jul 2025, DISA package `U_Cisco_IOS-XE_Switch_Y25M07_STIG.zip`) | 42 | 39 |
+| `ndm_router` | **Cisco IOS XE Router NDM STIG, Version 3, Release 7** (benchmark date 01 Apr 2026, DISA package `U_Cisco_IOS-XE_Router_Y26M04_STIG.zip`) | 42 | 39 |
+| `ndm_switch` | **Cisco IOS XE Switch NDM STIG, Version 3, Release 6** (benchmark date 01 Apr 2026, DISA package `U_Cisco_IOS-XE_Switch_Y26M04_STIG.zip`) | 42 | 39 |
 
 The NDM (Network Device Management) STIGs cover the management plane: accounts, AAA, logging, NTP, SNMP, SSH,
 password policy and the banner. Both STIGs have the same 42 requirements (STIG IDs `CISC-ND-*`) under different
@@ -70,8 +70,9 @@ The same DISA packages hold the IOS-XE Router RTR and Switch L2S/RTR STIGs, not 
 - CISC-ND-001150: every `ntp server` must use a trusted key with an algorithm in `ALGORITHMS`; MD5 fails by default.
   Skips without NTP servers.
 - CISC-ND-001200, -001210: need `ip ssh version 2` and an explicit `ip ssh server algorithm mac|encryption` list.
-- CISC-ND-001370: the login list of every vty range (and of the HTTP server, when on) must start with a server group
-  of two or more servers. The console is not checked: the STIG example uses the local account there.
+- CISC-ND-001370: the login list of the console and every vty range (and of the HTTP server, when on) must start
+  with a server group of two or more servers. Since V3R7/V3R6 the STIG example has the console use the server group
+  too, with `local` as fallback.
 - CISC-ND-001440: not applicable without CA trustpoints (the self-signed and Cisco licensing trustpoints are left
   out); otherwise a manual check that the CA is DoD-approved.
 

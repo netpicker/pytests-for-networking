@@ -12,7 +12,7 @@ def rule_v_215810_automatically_audit_account_disabling_actions(configuration):
     """V-215810 (CISC-ND-000110, CAT II): The Cisco router must be configured to automatically audit account disabling
     actions.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215810_automatically_audit_account_disabling_actions.ref
 
     Passes when configuration changes are logged with the configuration change logger: `archive` > `log config` >

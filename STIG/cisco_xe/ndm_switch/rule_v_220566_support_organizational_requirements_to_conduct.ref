@@ -1,32 +1,38 @@
 .rule_v_220566_support_organizational_requirements_to_conduct:
 
-    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+    STIG:         Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026)
                   V-220566 / CISC-ND-001410 / CAT II
                   The Cisco switch must be configured to support organizational requirements to conduct backups of the configuration when changes occur.
 
-    Check:        Review the Cisco switch configuration to verify that it is compliant with this requirement. The example configuration below will send the configuration to a SCP server when a configuration change occurs.
+    Check:        Review the Cisco switch configuration to verify that it is configured to automatically back up its running configuration to a remote server when a change is made. The example configuration below will send the configuration to a SCP server when a configuration change occurs.
 
-                  event manager applet BACKUP_CONFIG
-                   event syslog pattern "%SYS-5-CONFIG_I"
-                   action 1 info type switchname
-                   action 2 cli command "enable"
-                   action 3 cli command "copy run scp" pattern "remote host"
-                   action 4 cli command "x.x.x.x" pattern "filename"
-                   action 5 cli command "$_info_switchname-config"
-                   action 6 syslog priority informational msg "Configuration backup was executed"
+                  Verify that an Embedded Event Manager (EEM) applet is configured to trigger on the syslog message "%SYS-5-CONFIG_I".
 
-                  If the Cisco switch is not configured to conduct backups of the configuration when changes occur, this is a finding.
+                  Verify the EEM applet contains an action to copy the running configuration to a secure server (e.g., SCP).
 
-    Remediation:  Configure the Cisco switch to send the configuration to a SCP server when a configuration change occurs as shown in the example below:
+                  Verify the command authorization bypass is present within the applet to ensure it executes correctly under AAA.
 
-                  SW4(config)#event manager applet BACKUP_CONFIG
-                  SW4(config-applet)#event syslog pattern "%SYS-5-CONFIG_I"
-                  SW4(config-applet)#action 1 cli command "enable"
-                  SW4(config-applet)#action 2 info type switchname
-                  SW4(config-applet)#action 3 cli command "copy run scp" pattern "remote host"
-                  SW4(config-applet)#action 4 cli command "x.x.x.x" pattern "filename"
-                  SW4(config-applet)#action 5 cli command "$_info_switchname-config"
-                  SW4(config-applet)#action 6 syslog priority informational msg "Configuration backup was executed"
-                  SW4(config-applet)#end
+                  Verify the global command file prompt quiet is configured to prevent the applet from timing out.
+
+                  Verify the authentication method used for the file transfer:
+
+                  The command "copy running-config scp://<username>@<x.x.x.x>/<path_on_server>/$_info_routername-running-config".
+
+                  Note: The absence of a password indicates the use of secure public/private key authentication.
+
+                  If the Cisco switch is not configured to conduct automated backups of the configuration when changes occur, or if it does so using an insecure method like a cleartext password, this is a finding.
+
+    Remediation:  Configure the Cisco switch to send the configuration to an SCP server when a configuration change occurs. The recommended and most secure method is to use public/private key authentication.
+
+                  SW4(config)# ip scp server enable
+                  SW4(config)# file prompt quiet
+                  SW4(config)# event manager applet BACKUP_CONFIG
+                  SW4(config-applet)# event syslog pattern "%SYS-5-CONFIG_I"
+                  SW4(config-applet)# action 1 cli command "enable"
+                  SW4(config-applet)# action 2 info type routername
+                  SW4(config-applet)# action 3 cli command "copy running-config scp://<username>@<x.x.x.x>/<path_on_server>/$_info_routername-running-config"
+                  SW4(config-applet)# action 4 syslog priority informational msg "Configuration backup executed for $_info_routername"
+                  SW4(config-applet)# authorization bypass
+                  SW4(config-applet)# end
 
 .

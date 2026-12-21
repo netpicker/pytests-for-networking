@@ -12,7 +12,7 @@ def rule_v_220528_produce_audit_records_containing_information(configuration):
     """V-220528 (CISC-ND-000280, CAT II): The Cisco switch must produce audit records containing information to
     establish when (date and time) the events occurred.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220528_produce_audit_records_containing_information.ref
 
     Passes with `service timestamps log datetime` (log records carry the date and time, not the uptime).

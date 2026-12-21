@@ -1,6 +1,6 @@
 .rule_v_215819_generate_audit_records_containing_the_full_text:
 
-    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+    STIG:         Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026)
                   V-215819 / CISC-ND-000330 / CAT II
                   The Cisco router must be configured to generate audit records containing the full-text recording of privileged commands.
 
@@ -19,6 +19,9 @@
                   R4(config)#archive
                   R4(config-archive)#log config
                   R4(config-archive-log-cfg)#logging enable
+                  R4(config-archive-log-cfg)#logging size 1000
+                  R4(config-archive-log-cfg)#notify syslog contenttype plaintext
+                  R4(config-archive-log-cfg)#hidekeys
                   R4(config-archive-log-cfg)#end
 
 .

@@ -11,7 +11,7 @@ from comfy.compliance import critical, high, low, medium  # noqa: F401  (severit
 def rule_v_215832_only_store_cryptographic_representations(configuration):
     """V-215832 (CISC-ND-000620, CAT I): The Cisco router must only store cryptographic representations of passwords.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215832_only_store_cryptographic_representations.ref
 
     Passes with `service password-encryption`.

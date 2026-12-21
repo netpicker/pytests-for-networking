@@ -12,7 +12,7 @@ def rule_v_220547_allocate_audit_record_storage_capacity(configuration):
     """V-220547 (CISC-ND-000980, CAT II): The Cisco switch must be configured to allocate audit record storage capacity
     in accordance with organization-defined audit record storage requirements.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220547_allocate_audit_record_storage_capacity.ref
 
     Passes with a `logging buffered <size>`, at least `LOGGING_BUFFER_MIN` bytes when that is set.

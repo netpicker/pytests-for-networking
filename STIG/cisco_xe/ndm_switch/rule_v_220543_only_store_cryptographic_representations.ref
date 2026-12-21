@@ -1,6 +1,6 @@
 .rule_v_220543_only_store_cryptographic_representations:
 
-    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+    STIG:         Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026)
                   V-220543 / CISC-ND-000620 / CAT I
                   The Cisco switch must only store cryptographic representations of passwords.
 

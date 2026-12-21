@@ -1,6 +1,6 @@
 .rule_v_215849_generate_audit_records_when_successful:
 
-    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+    STIG:         Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026)
                   V-215849 / CISC-ND-001260 / CAT II
                   The Cisco router must be configured to generate audit records when successful/unsuccessful logon attempts occur.
 

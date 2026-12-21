@@ -12,7 +12,7 @@ def rule_v_215813_enforce_the_limit_of_three_consecutive_invalid(configuration):
     """V-215813 (CISC-ND-000150, CAT II): The Cisco router must be configured to enforce the limit of three consecutive
     invalid logon attempts, after which time it must lock out the user account from accessing the device for 15 minutes.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215813_enforce_the_limit_of_three_consecutive_invalid.ref
 
     Passes with `login block-for <seconds> attempts <n> within <seconds>` that blocks logins for at least

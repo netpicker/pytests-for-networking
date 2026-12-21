@@ -1,6 +1,6 @@
 .rule_v_215837_generate_an_alert_for_all_audit_failure_events:
 
-    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+    STIG:         Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026)
                   V-215837 / CISC-ND-001000 / CAT II
                   The Cisco router must be configured to generate an alert for all audit failure events.
 

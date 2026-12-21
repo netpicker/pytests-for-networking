@@ -12,7 +12,7 @@ def rule_v_220537_enforce_a_minimum_15_character_password_length(configuration):
     """V-220537 (CISC-ND-000550, CAT II): The Cisco switch must be configured to enforce a minimum 15-character password
     length.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220537_enforce_a_minimum_15_character_password_length.ref
 
     Passes when the password policy of the local accounts (`aaa common-criteria policy`, the one named by `username ...

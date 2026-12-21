@@ -12,7 +12,7 @@ def rule_v_220541_enforce_password_complexity_by_requiring(configuration):
     """V-220541 (CISC-ND-000600, CAT II): The Cisco switch must be configured to enforce password complexity by
     requiring that at least one special character be used.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220541_enforce_password_complexity_by_requiring.ref
 
     Passes when the password policy of the local accounts (`aaa common-criteria policy`, the one named by `username ...

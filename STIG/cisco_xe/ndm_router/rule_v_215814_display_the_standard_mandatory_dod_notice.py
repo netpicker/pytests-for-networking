@@ -12,7 +12,7 @@ def rule_v_215814_display_the_standard_mandatory_dod_notice(configuration):
     """V-215814 (CISC-ND-000160, CAT II): The Cisco router must be configured to display the Standard Mandatory DoD
     Notice and Consent Banner before granting access to the device.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215814_display_the_standard_mandatory_dod_notice.ref
 
     Passes when `banner login` contains the start of the DoD Notice and Consent Banner. Only the start of the banner is

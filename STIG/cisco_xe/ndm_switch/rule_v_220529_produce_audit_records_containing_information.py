@@ -12,7 +12,7 @@ def rule_v_220529_produce_audit_records_containing_information(configuration):
     """V-220529 (CISC-ND-000290, CAT II): The Cisco switch must produce audit records containing information to
     establish where the events occurred.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220529_produce_audit_records_containing_information.ref
 
     Passes when every `deny` entry of the ACLs applied to interfaces (`ip access-group`, `ipv6 traffic-filter`) has

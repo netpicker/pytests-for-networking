@@ -12,7 +12,7 @@ def rule_v_215843_authenticate_network_time_protocol_ntp_sources(configuration):
     """V-215843 (CISC-ND-001150, CAT II): The Cisco router must be configured to authenticate Network Time Protocol
     (NTP) sources using authentication that is cryptographically based.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215843_authenticate_network_time_protocol_ntp_sources.ref
 
     Passes with `ntp authenticate` and every `ntp server` using a `key` that is trusted (`ntp trusted-key`) and defined

@@ -1,6 +1,6 @@
 .rule_v_220568_send_log_data_to_at_least_two_central_log_servers:
 
-    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+    STIG:         Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026)
                   V-220568 / CISC-ND-001450 / CAT I
                   The Cisco switch must be configured to send log data to at least two central log servers for the purpose of forwarding alerts to the administrators and the information system security officer (ISSO).
 

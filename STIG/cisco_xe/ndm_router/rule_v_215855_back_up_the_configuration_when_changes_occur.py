@@ -10,7 +10,7 @@ def rule_v_215855_back_up_the_configuration_when_changes_occur(configuration):
     """V-215855 (CISC-ND-001410, CAT II): The Cisco router must be configured to back up the configuration when changes
     occur.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215855_back_up_the_configuration_when_changes_occur.ref
     Manual check: backups taken by Netpicker or another system don't show in the configuration.
     """

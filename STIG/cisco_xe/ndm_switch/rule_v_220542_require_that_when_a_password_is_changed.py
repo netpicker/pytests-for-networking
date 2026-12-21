@@ -12,7 +12,7 @@ def rule_v_220542_require_that_when_a_password_is_changed(configuration):
     """V-220542 (CISC-ND-000610, CAT II): The Cisco switch must be configured to require that when a password is
     changed, the characters are changed in at least eight of the positions within the password.
 
-    Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025).
+    Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026).
     Check and fix text: rule_v_220542_require_that_when_a_password_is_changed.ref
 
     Passes when the password policy of the local accounts (`aaa common-criteria policy`, the one named by `username ...

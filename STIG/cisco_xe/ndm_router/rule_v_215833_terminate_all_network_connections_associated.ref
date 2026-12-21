@@ -1,6 +1,6 @@
 .rule_v_215833_terminate_all_network_connections_associated:
 
-    STIG:         Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025)
+    STIG:         Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026)
                   V-215833 / CISC-ND-000720 / CAT I
                   The Cisco router must be configured to terminate all network connections associated with device management after five minutes of inactivity.
 

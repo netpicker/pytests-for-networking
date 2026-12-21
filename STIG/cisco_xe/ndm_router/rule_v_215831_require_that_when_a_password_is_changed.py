@@ -12,7 +12,7 @@ def rule_v_215831_require_that_when_a_password_is_changed(configuration):
     """V-215831 (CISC-ND-000610, CAT II): The Cisco router must be configured to require that when a password is
     changed, the characters are changed in at least eight of the positions within the password.
 
-    Cisco IOS XE Router NDM STIG V3R5 (02 Jul 2025).
+    Cisco IOS XE Router NDM STIG V3R7 (01 Apr 2026).
     Check and fix text: rule_v_215831_require_that_when_a_password_is_changed.ref
 
     Passes when the password policy of the local accounts (`aaa common-criteria policy`, the one named by `username ...

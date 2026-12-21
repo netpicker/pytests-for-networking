@@ -44,7 +44,7 @@ tests:
          server name TACACS2
         !
         aaa authentication login default group TACACS_SERVERS local
-        aaa authentication login CONSOLE local
+        aaa authentication login CONSOLE group TACACS_SERVERS local
         aaa authorization exec default group TACACS_SERVERS local
         aaa accounting exec default start-stop group TACACS_SERVERS
         aaa accounting commands 15 default start-stop group TACACS_SERVERS
@@ -235,7 +235,7 @@ tests:
          server name TACACS2
         !
         aaa authentication login default group TACACS_SERVERS local
-        aaa authentication login CONSOLE local
+        aaa authentication login CONSOLE group TACACS_SERVERS local
         aaa authorization exec default group TACACS_SERVERS local
         aaa accounting exec default start-stop group TACACS_SERVERS
         aaa accounting commands 15 default start-stop group TACACS_SERVERS
@@ -425,7 +425,7 @@ tests:
          server name TACACS2
         !
         aaa authentication login default group TACACS_SERVERS local
-        aaa authentication login CONSOLE local
+        aaa authentication login CONSOLE group TACACS_SERVERS local
         aaa authorization exec default group TACACS_SERVERS local
         aaa accounting exec default start-stop group TACACS_SERVERS
         aaa accounting commands 15 default start-stop group TACACS_SERVERS
@@ -616,7 +616,7 @@ tests:
          server name TACACS2
         !
         aaa authentication login default group TACACS_SERVERS local
-        aaa authentication login CONSOLE local
+        aaa authentication login CONSOLE group TACACS_SERVERS local
         aaa authorization exec default group TACACS_SERVERS local
         aaa accounting exec default start-stop group TACACS_SERVERS
         aaa accounting commands 15 default start-stop group TACACS_SERVERS
@@ -807,7 +807,7 @@ tests:
          server name TACACS2
         !
         aaa authentication login default group TACACS_SERVERS local
-        aaa authentication login CONSOLE local
+        aaa authentication login CONSOLE group TACACS_SERVERS local
         aaa authorization exec default group TACACS_SERVERS local
         aaa accounting exec default start-stop group TACACS_SERVERS
         aaa accounting commands 15 default start-stop group TACACS_SERVERS
@@ -998,7 +998,7 @@ tests:
          server name TACACS2
         !
         aaa authentication login default group TACACS_SERVERS local
-        aaa authentication login CONSOLE local
+        aaa authentication login CONSOLE group TACACS_SERVERS local
         aaa authorization exec default group TACACS_SERVERS local
         aaa accounting exec default start-stop group TACACS_SERVERS
         aaa accounting commands 15 default start-stop group TACACS_SERVERS
@@ -1189,7 +1189,7 @@ tests:
          server name TACACS2
         !
         aaa authentication login default group TACACS_SERVERS local
-        aaa authentication login CONSOLE local
+        aaa authentication login CONSOLE group TACACS_SERVERS local
         aaa authorization exec default group TACACS_SERVERS local
         aaa accounting exec default start-stop group TACACS_SERVERS
         aaa accounting commands 15 default start-stop group TACACS_SERVERS
@@ -1380,7 +1380,7 @@ tests:
          server name TACACS2
         !
         aaa authentication login default group TACACS_SERVERS local
-        aaa authentication login CONSOLE local
+        aaa authentication login CONSOLE group TACACS_SERVERS local
         aaa authorization exec default group TACACS_SERVERS local
         aaa accounting exec default start-stop group TACACS_SERVERS
         aaa accounting commands 15 default start-stop group TACACS_SERVERS

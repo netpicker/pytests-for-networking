@@ -1,6 +1,6 @@
 .rule_v_220528_produce_audit_records_containing_information:
 
-    STIG:         Cisco IOS XE Switch NDM STIG V3R4 (02 Jul 2025)
+    STIG:         Cisco IOS XE Switch NDM STIG V3R6 (01 Apr 2026)
                   V-220528 / CISC-ND-000280 / CAT II
                   The Cisco switch must produce audit records containing information to establish when (date and time) the events occurred.
 
