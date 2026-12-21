@@ -1,0 +1,54 @@
+.rule_v_220479_enforce_approved_authorizations_for_controlling:
+
+    STIG:         Cisco NX OS Switch NDM STIG V3R6 (05 Jan 2026)
+                  V-220479 / CISC-ND-000140 / CAT II
+                  The Cisco switch must be configured to enforce approved authorizations for controlling the flow of management information within the device based on control policies.
+
+    Check:        Review the Cisco switch configuration to verify that it is compliant with this requirement.
+
+                  Step 1: Verify that the line vty has an ACL inbound applied as shown in the example below:
+
+                  line vty
+                   access-class MGMT_NET in
+
+                  Step 2: Verify that the ACL permits only hosts from the management network to access the switch.
+
+                  ip access-list MGMT_NET
+                   10 permit ip 10.1.48.0/24 any
+                   20 deny ip any any log
+
+                  NX-OS v8 and later example:
+                  Step 1: Verify that an ACL has been applied to the management interface inbound as shown in the example below:
+
+                  interface mgmt0
+                  ip access-group MGMT_NET in
+
+                  Step 2: Verify that the ACL permits only hosts from the management network to access the switch.
+
+                  ip access-list MGMT_NET
+                  10 permit ip 10.1.48.0/24 any
+                  20 deny ip any any log
+
+                  If the Cisco switch is not configured to enforce approved authorizations for controlling the flow of management information within the device based on control policies, this is a finding.
+
+    Remediation:  Configure the Cisco switch to restrict management access to specific IP addresses as shown in the example below:
+
+                  SW1(config)# ip access-list MGMT_NET
+                  SW1(config-acl)# permit ip 10.1.48.0/24 any
+                  SW1(config-acl)# deny ip any any log
+                  SW1(config-acl)# exit
+                  SW1(config)# line vty
+                  SW1(config-line)# access-class MGMT_NET in
+                  SW1(config-acl)# end
+
+                  NX-OS v8 and later example:
+
+                  SW1(config)# ip access-list MGMT_NET
+                  SW1(config-acl)# permit ip 10.1.48.0/24 any
+                  SW1(config-acl)# deny ip any any log
+                  SW1(config-acl)# exit
+                  SW1(config)# interface mgmt0
+                  SW1(config-if)#  ip access-group MGMT_NET in
+                  SW1(config-acl)# end
+
+.

@@ -1,0 +1,90 @@
+import re
+
+import pytest
+from comfy.compliance import critical, high, low, medium  # noqa: F401  (severity editable in the rule drawer)
+
+
+@medium(
+    name='rule_v_220478_automatically_audit_account_removal_actions',
+    platform=['cisco_nxos'],
+)
+def rule_v_220478_automatically_audit_account_removal_actions(configuration):
+    """V-220478 (CISC-ND-000120, CAT II): The Cisco switch must be configured to automatically audit account removal
+    actions.
+
+    Cisco NX OS Switch NDM STIG V3R6 (05 Jan 2026).
+    Check and fix text: rule_v_220478_automatically_audit_account_removal_actions.ref
+
+    Passes when `aaa accounting default` sends accounting records to a server group that has servers: an `aaa group
+    server` with `server` lines, or the built-in group `radius` / `tacacs+` with server hosts. Whether the servers
+    are online is not checked.
+    """
+    def nxos(text):
+        """The NX-OS configuration (`show running-config`) as a tree: a list of [line, children] pairs.
+
+        A line's children are the lines indented under it: `line vty` -> [['exec-timeout 5', []], ...].
+        Comments (`!`) and blank lines are left out. A banner is one line, `banner motd`, with its text as child.
+        """
+        tree = []
+        stack = [(-1, tree)]
+        lines = iter(text.splitlines())
+        for raw in lines:
+            line = raw.strip()
+            if not line or line.startswith('!'):
+                continue
+            banner = re.match(r'banner (\S+) (\S)(.*)', line)
+            if banner:
+                kind, delimiter, body = banner.groups()
+                while delimiter not in body:
+                    following = next(lines, None)
+                    if following is None:
+                        break
+                    body += '\n' + following
+                tree.append([f'banner {kind}', [[body.split(delimiter, 1)[0].strip(), []]]])
+                stack = [(-1, tree)]
+                continue
+            indent = len(raw) - len(raw.lstrip())
+            while stack[-1][0] >= indent:
+                stack.pop()
+            node = [line, []]
+            stack[-1][1].append(node)
+            stack.append((indent, node[1]))
+        return tree
+
+    tree = nxos(str(configuration or ''))
+    if not any(line.split()[0] in ('version', 'hostname', 'switchname', 'feature') for line, _ in tree):
+        pytest.skip('no NX-OS running-config in the backup: back up the device first')
+
+    def commands(prefix, under=None):
+        """The [line, children] of the commands that start with the words `prefix`, at the top level or `under`."""
+        words = prefix.split()
+        return [node for node in (tree if under is None else under) if node[0].split()[:len(words)] == words]
+
+    def lines(prefix, under=None):
+        """The command lines that start with the words `prefix`, at the top level or `under` a command."""
+        return [line for line, _ in commands(prefix, under)]
+
+    def servers(group):
+        """The servers of an AAA server group: the `server` lines of `aaa group server radius|tacacs+|ldap <group>`,
+        or every `radius-server host` / `tacacs-server host` for the built-in groups radius and tacacs+."""
+        if group in ('radius', 'tacacs+'):
+            return {line.split()[2] for line in lines(f"{group.rstrip('+')}-server host")}
+        found = set()
+        for kind in ('radius', 'tacacs+', 'ldap'):
+            for _, children in commands(f'aaa group server {kind} {group}'):
+                found |= {line.split()[1] for line in lines('server', children)}
+        return found
+
+    def groups(command):
+        """The server groups after `group` in an `aaa ...` command line (`local` and `none` left out)."""
+        words = command.split()
+        if 'group' not in words:
+            return []
+        return [word for word in words[words.index('group') + 1:] if word not in ('local', 'none')]
+
+    accounting = lines('aaa accounting default')
+    assert accounting, 'no aaa accounting default: accounting records are not sent to an AAA server'
+    named = groups(accounting[0])
+    assert named, f"'{accounting[0]}' sends accounting records to no AAA server group"
+    assert any(servers(group) for group in named), \
+        f"'{accounting[0]}': server group {', '.join(named)} has no servers"

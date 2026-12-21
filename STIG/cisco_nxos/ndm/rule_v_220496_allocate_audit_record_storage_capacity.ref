@@ -1,0 +1,17 @@
+.rule_v_220496_allocate_audit_record_storage_capacity:
+
+    STIG:         Cisco NX OS Switch NDM STIG V3R6 (05 Jan 2026)
+                  V-220496 / CISC-ND-000980 / CAT II
+                  The Cisco switch must be configured to allocate audit record storage capacity in accordance with organization-defined audit record storage requirements.
+
+    Check:        Verify that the Cisco switch is configured with a logfile size. The configuration should look like the example below:
+
+                  logging logfile LOGFILE1 6 size nnnnn
+
+                  If the Cisco switch is not configured to allocate audit record storage capacity in accordance with organization-defined audit record storage requirements, this is a finding.
+
+    Remediation:  Configure the buffer size for logging as shown in the example below:
+
+                  SW2(config)# logging logfile LOGFILE1 6 size nnnnn
+
+.

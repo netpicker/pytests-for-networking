@@ -1,0 +1,17 @@
+.rule_v_220510_generate_audit_records_showing_starting_and_ending:
+
+    STIG:         Cisco NX OS Switch NDM STIG V3R6 (05 Jan 2026)
+                  V-220510 / CISC-ND-001280 / CAT II
+                  The Cisco switch must generate audit records showing starting and ending time for administrator access to the system.
+
+    Check:        Verify that the switch is configured to generate log records showing starting and ending time for administrator access as shown in the example below:
+
+                  logging level authpri 6
+
+                  If the switch is not configured to generate log records showing starting and ending time for administrator access, this is a finding.
+
+    Remediation:  Configure the switch to log session start and ending per admin session as shown in the example below:
+
+                  SW1(config)# logging level authpriv 6
+
+.

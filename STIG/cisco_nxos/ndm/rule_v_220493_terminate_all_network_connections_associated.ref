@@ -1,0 +1,24 @@
+.rule_v_220493_terminate_all_network_connections_associated:
+
+    STIG:         Cisco NX OS Switch NDM STIG V3R6 (05 Jan 2026)
+                  V-220493 / CISC-ND-000720 / CAT I
+                  The Cisco switch must be configured to terminate all network connections associated with device management after five minutes of inactivity.
+
+    Check:        Review the Cisco switch configuration to verify that all network connections associated with a device management have an idle timeout value set to five minutes or less as shown in the following example:
+
+                  line console
+                   exec-timeout 5
+                  line vty
+                   exec-timeout 5
+
+                  If the Cisco switch is not configured to terminate all network connections associated with a device management after five minutes of inactivity, this is a finding.
+
+    Remediation:  Set the idle timeout value to five minutes or less on all configured login classes as shown in the example below:
+
+                  SW1(config)# line console
+                  SW1(config-console)# exec-timeout 5
+                  SW1(config-console)# exit
+                  SW1(config)# line vty
+                  SW1(config-line)# exec-timeout 5
+
+.

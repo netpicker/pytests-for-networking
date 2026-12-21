@@ -1,0 +1,286 @@
+defaults:
+  devices:
+    - platform: cisco_nxos
+
+tests:
+  rule_v_220498_synchronize_its_clock_with_the_primary:
+    # two NTP servers
+    - outcome: OK
+      configuration: |
+        !Command: show running-config
+        !Running configuration last done at: Mon Dec  7 10:00:00 2026
+        !Time: Mon Dec  7 10:05:00 2026
+
+        version 9.3(10) Bios:version 05.47
+        hostname SW1-STIG
+        feature tacacs+
+        feature ssh
+        feature interface-vlan
+        feature lacp
+
+        username LAST_RESORT password 5 $5$EXAMPLE$LastResort  role network-admin
+        username LAST_RESORT passphrase  lifetime 99999 warntime 14 gracetime 3
+        banner motd #
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+        -At any time, the USG may inspect and seize data stored on this IS.
+        #
+
+        ssh login-attempts 3
+        ssh macs hmac-sha2-256 hmac-sha2-512
+        ssh ciphers aes128-ctr aes256-ctr
+        ip domain-lookup
+        tacacs-server host 10.1.48.10 key 7 "EXAMPLE1"
+        tacacs-server host 10.1.48.11 key 7 "EXAMPLE2"
+        aaa group server tacacs+ TACACS_SERVERS
+          server 10.1.48.10
+          server 10.1.48.11
+          use-vrf management
+          source-interface mgmt0
+        copp profile strict
+        snmp-server user NETOPS network-operator auth sha 0xEXAMPLE1 priv aes-128 0xEXAMPLE2 localizedkey
+        snmp-server host 10.1.48.20 traps version 3 priv NETOPS
+        snmp-server host 10.1.48.20 use-vrf management
+        ntp authentication-key 1 md5 EXAMPLE 7
+        ntp server 10.1.12.10 key 1 use-vrf management
+        ntp server 10.1.22.13 key 1 use-vrf management
+        ntp trusted-key 1
+        ntp authenticate
+        aaa authentication login default group TACACS_SERVERS
+        aaa authentication login console group TACACS_SERVERS
+        aaa accounting default group TACACS_SERVERS
+        event manager applet BACKUP_CONFIG
+          event syslog pattern "SYSLOG_CONFIG_I"
+          action 1 cli copy startup-config scp://backup@10.1.48.30/sw1-config.bak vrf management
+          action 2 syslog priority informational msg "Configuration backup was executed"
+
+        ip access-list MGMT_NET
+          10 remark management hosts only
+          20 permit ip 10.1.48.0/24 any
+          30 deny ip any any log
+        ip access-list copp-system-p-acl-bgp
+          10 permit tcp any gt 1023 any eq bgp
+          20 permit tcp any eq bgp any gt 1023
+        class-map type control-plane match-any copp-system-p-class-critical
+          match access-group name copp-system-p-acl-bgp
+        policy-map type control-plane copp-system-p-policy-strict
+          class copp-system-p-class-critical
+            set cos 7
+            police cir 36000 kbps bc 250 ms conform transmit violate drop
+        control-plane
+          service-policy input copp-system-p-policy-strict
+        vrf context management
+          ip route 0.0.0.0/0 10.1.48.1
+
+        interface Ethernet1/1
+          description UPLINK
+          no switchport
+          ip address 10.2.33.4/30
+          no shutdown
+
+        interface mgmt0
+          vrf member management
+          ip access-group MGMT_NET in
+          ip address 10.1.48.5/24
+        line console
+          exec-timeout 5
+        line vty
+          session-limit 2
+          exec-timeout 5
+          access-class MGMT_NET in
+        logging logfile LOG_FILE 6 size 4194304
+        logging server 10.1.48.10 6 use-vrf management
+        logging server 10.1.48.11 6 use-vrf management
+        logging ip access-list cache entries 8000
+        logging level authpriv 6
+    # one NTP server
+    - outcome: TESTS_FAILED
+      configuration: |
+        !Command: show running-config
+        !Running configuration last done at: Mon Dec  7 10:00:00 2026
+        !Time: Mon Dec  7 10:05:00 2026
+
+        version 9.3(10) Bios:version 05.47
+        hostname SW1-STIG
+        feature tacacs+
+        feature ssh
+        feature interface-vlan
+        feature lacp
+
+        username LAST_RESORT password 5 $5$EXAMPLE$LastResort  role network-admin
+        username LAST_RESORT passphrase  lifetime 99999 warntime 14 gracetime 3
+        banner motd #
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+        -At any time, the USG may inspect and seize data stored on this IS.
+        #
+
+        ssh login-attempts 3
+        ssh macs hmac-sha2-256 hmac-sha2-512
+        ssh ciphers aes128-ctr aes256-ctr
+        ip domain-lookup
+        tacacs-server host 10.1.48.10 key 7 "EXAMPLE1"
+        tacacs-server host 10.1.48.11 key 7 "EXAMPLE2"
+        aaa group server tacacs+ TACACS_SERVERS
+          server 10.1.48.10
+          server 10.1.48.11
+          use-vrf management
+          source-interface mgmt0
+        copp profile strict
+        snmp-server user NETOPS network-operator auth sha 0xEXAMPLE1 priv aes-128 0xEXAMPLE2 localizedkey
+        snmp-server host 10.1.48.20 traps version 3 priv NETOPS
+        snmp-server host 10.1.48.20 use-vrf management
+        ntp authentication-key 1 md5 EXAMPLE 7
+        ntp server 10.1.12.10 key 1 use-vrf management
+        ntp trusted-key 1
+        ntp authenticate
+        aaa authentication login default group TACACS_SERVERS
+        aaa authentication login console group TACACS_SERVERS
+        aaa accounting default group TACACS_SERVERS
+        event manager applet BACKUP_CONFIG
+          event syslog pattern "SYSLOG_CONFIG_I"
+          action 1 cli copy startup-config scp://backup@10.1.48.30/sw1-config.bak vrf management
+          action 2 syslog priority informational msg "Configuration backup was executed"
+
+        ip access-list MGMT_NET
+          10 remark management hosts only
+          20 permit ip 10.1.48.0/24 any
+          30 deny ip any any log
+        ip access-list copp-system-p-acl-bgp
+          10 permit tcp any gt 1023 any eq bgp
+          20 permit tcp any eq bgp any gt 1023
+        class-map type control-plane match-any copp-system-p-class-critical
+          match access-group name copp-system-p-acl-bgp
+        policy-map type control-plane copp-system-p-policy-strict
+          class copp-system-p-class-critical
+            set cos 7
+            police cir 36000 kbps bc 250 ms conform transmit violate drop
+        control-plane
+          service-policy input copp-system-p-policy-strict
+        vrf context management
+          ip route 0.0.0.0/0 10.1.48.1
+
+        interface Ethernet1/1
+          description UPLINK
+          no switchport
+          ip address 10.2.33.4/30
+          no shutdown
+
+        interface mgmt0
+          vrf member management
+          ip access-group MGMT_NET in
+          ip address 10.1.48.5/24
+        line console
+          exec-timeout 5
+        line vty
+          session-limit 2
+          exec-timeout 5
+          access-class MGMT_NET in
+        logging logfile LOG_FILE 6 size 4194304
+        logging server 10.1.48.10 6 use-vrf management
+        logging server 10.1.48.11 6 use-vrf management
+        logging ip access-list cache entries 8000
+        logging level authpriv 6
+    # no NTP servers
+    - outcome: TESTS_FAILED
+      configuration: |
+        !Command: show running-config
+        !Running configuration last done at: Mon Dec  7 10:00:00 2026
+        !Time: Mon Dec  7 10:05:00 2026
+
+        version 9.3(10) Bios:version 05.47
+        hostname SW1-STIG
+        feature tacacs+
+        feature ssh
+        feature interface-vlan
+        feature lacp
+
+        username LAST_RESORT password 5 $5$EXAMPLE$LastResort  role network-admin
+        username LAST_RESORT passphrase  lifetime 99999 warntime 14 gracetime 3
+        banner motd #
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+
+        -At any time, the USG may inspect and seize data stored on this IS.
+        #
+
+        ssh login-attempts 3
+        ssh macs hmac-sha2-256 hmac-sha2-512
+        ssh ciphers aes128-ctr aes256-ctr
+        ip domain-lookup
+        tacacs-server host 10.1.48.10 key 7 "EXAMPLE1"
+        tacacs-server host 10.1.48.11 key 7 "EXAMPLE2"
+        aaa group server tacacs+ TACACS_SERVERS
+          server 10.1.48.10
+          server 10.1.48.11
+          use-vrf management
+          source-interface mgmt0
+        copp profile strict
+        snmp-server user NETOPS network-operator auth sha 0xEXAMPLE1 priv aes-128 0xEXAMPLE2 localizedkey
+        snmp-server host 10.1.48.20 traps version 3 priv NETOPS
+        snmp-server host 10.1.48.20 use-vrf management
+        ntp authentication-key 1 md5 EXAMPLE 7
+        ntp trusted-key 1
+        ntp authenticate
+        aaa authentication login default group TACACS_SERVERS
+        aaa authentication login console group TACACS_SERVERS
+        aaa accounting default group TACACS_SERVERS
+        event manager applet BACKUP_CONFIG
+          event syslog pattern "SYSLOG_CONFIG_I"
+          action 1 cli copy startup-config scp://backup@10.1.48.30/sw1-config.bak vrf management
+          action 2 syslog priority informational msg "Configuration backup was executed"
+
+        ip access-list MGMT_NET
+          10 remark management hosts only
+          20 permit ip 10.1.48.0/24 any
+          30 deny ip any any log
+        ip access-list copp-system-p-acl-bgp
+          10 permit tcp any gt 1023 any eq bgp
+          20 permit tcp any eq bgp any gt 1023
+        class-map type control-plane match-any copp-system-p-class-critical
+          match access-group name copp-system-p-acl-bgp
+        policy-map type control-plane copp-system-p-policy-strict
+          class copp-system-p-class-critical
+            set cos 7
+            police cir 36000 kbps bc 250 ms conform transmit violate drop
+        control-plane
+          service-policy input copp-system-p-policy-strict
+        vrf context management
+          ip route 0.0.0.0/0 10.1.48.1
+
+        interface Ethernet1/1
+          description UPLINK
+          no switchport
+          ip address 10.2.33.4/30
+          no shutdown
+
+        interface mgmt0
+          vrf member management
+          ip access-group MGMT_NET in
+          ip address 10.1.48.5/24
+        line console
+          exec-timeout 5
+        line vty
+          session-limit 2
+          exec-timeout 5
+          access-class MGMT_NET in
+        logging logfile LOG_FILE 6 size 4194304
+        logging server 10.1.48.10 6 use-vrf management
+        logging server 10.1.48.11 6 use-vrf management
+        logging ip access-list cache entries 8000
+        logging level authpriv 6
+    # no NX-OS configuration in the backup
+    - outcome: OK
+      configuration: |
+        % Invalid command at '^' marker.

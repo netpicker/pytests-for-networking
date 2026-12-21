@@ -1,0 +1,29 @@
+.rule_v_220515_obtain_its_public_key_certificates:
+
+    STIG:         Cisco NX OS Switch NDM STIG V3R6 (05 Jan 2026)
+                  V-220515 / CISC-ND-001440 / CAT II
+                  The Cisco switch must be configured to obtain its public key certificates from an appropriate certificate policy through an approved service provider.
+
+    Check:        If PKI certificates are not implemented on the switch, this requirement is not applicable.
+
+                  Step 1: Review the switch configuration to determine if a CA trust point has been configured as shown in the example below:
+
+                  crypto ca trustpoint CA_X
+                   enrollment terminal
+
+                  Step 2: Verify the CA is a DOD or DOD-approved service provider by entering the following command: show crypto ca certificates
+
+                  The output will list the following information for each certificate:
+
+                  Trustpoint (will map to a configured trustpoint from step 1)
+                  Common Name (CN) of the issuer
+                  Organization (O) of the issuer
+                  Organization Unit (OU) of the issuer
+
+                  Note: Cisco NX-OS software supports only the manual cut-and-paste method for certificate enrollment.
+
+                  If the switch is not configured to obtain its public key certificates from a DOD or DOD-approved service provider, this is a finding.
+
+    Remediation:  Ensure that certificate requests are only sent to DOD or DOD-approved service providers.
+
+.

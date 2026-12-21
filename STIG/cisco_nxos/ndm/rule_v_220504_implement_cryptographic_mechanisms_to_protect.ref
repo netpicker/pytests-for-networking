@@ -1,0 +1,23 @@
+.rule_v_220504_implement_cryptographic_mechanisms_to_protect:
+
+    STIG:         Cisco NX OS Switch NDM STIG V3R6 (05 Jan 2026)
+                  V-220504 / CISC-ND-001210 / CAT I
+                  The Cisco switch must be configured to implement cryptographic mechanisms to protect the confidentiality of remote maintenance sessions.
+
+    Check:        Review the Cisco router configuration to verify it is compliant with this requirement.
+
+                  SSH Example
+
+                  ssh ciphers aes128-ctr aes256-ctr
+
+                  NOTE: Using "fips mode enable" to enable all FIPS protocols disables TACACS+ and RADIUS, which is required for authentication server requirements. It is recommended to enable FIPS-validated protocols manually and keep FIPS mode disabled.
+
+                  If the router is not configured to implement cryptographic mechanisms to protect the confidentiality of remote maintenance sessions using a FIPS 140-2 approved algorithm, this is a finding.
+
+    Remediation:  Configure the Cisco router to implement cryptographic mechanisms to protect the confidentiality of remote maintenance sessions using a FIPS 140-2 approved algorithm as shown in the examples below.
+
+                  SSH Example
+
+                  R1(config)#ssh ciphers aes128-ctr aes256-ctr
+
+.

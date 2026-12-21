@@ -1,0 +1,26 @@
+.rule_v_220484_produce_audit_records_containing_information:
+
+    STIG:         Cisco NX OS Switch NDM STIG V3R6 (05 Jan 2026)
+                  V-220484 / CISC-ND-000290 / CAT II
+                  The Cisco switch must produce audit records containing information to establish where the events occurred.
+
+    Check:        Step 1: Review the deny statements in all ACLs to determine if the log parameter has been configured as shown in the example below:
+
+                  ip access-list extended BLOCK_INBOUND
+                   deny icmp any any log
+
+                  Step 2: Verify that the Optimized Access-list Logging (OAL) has been configured.
+
+                  logging ip access-list cache entries nnnn
+
+                  Note: Once OAL has been enabled, the logged ACL hits can be viewed via the show logging ip access-list cache command.
+
+                  If the switch is not configured with the log parameter after any deny statements to note where packets have been dropped via an ACL, this is a finding.
+
+    Remediation:  Enable OAL as shown in the example below:
+
+                  SW1(config)# logging ip access-list cache entries nnnn
+
+                  Set the 'log' parameter after any 'deny' entries in the ACL as referenced in the check text above.
+
+.

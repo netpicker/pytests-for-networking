@@ -1,0 +1,24 @@
+.rule_v_220508_generate_audit_records_when_successful:
+
+    STIG:         Cisco NX OS Switch NDM STIG V3R6 (05 Jan 2026)
+                  V-220508 / CISC-ND-001260 / CAT II
+                  The Cisco switch must be configured to generate audit records when successful/unsuccessful logon attempts occur.
+
+    Check:        Review the Cisco switch configuration to verify that it is compliant with this requirement as shown in the examples below:
+
+                  logging logfile LOG_FILE 6
+                  logging level authpri 6
+
+                  If the Cisco switch is not configured to generate audit records when successful/unsuccessful logon attempts occur, this is a finding.
+
+    Remediation:  Configure the Cisco switch to generate audit records when successful/unsuccessful logon attempts occur as shown in the example below:
+
+                  Step 1: Lower the authpriv level to 6.
+
+                  SW1(config)# logging level authpriv 6
+
+                  Step 2: Configure a logfile to record log messages at level 6.
+
+                  SW1(config)# logging logfile LOG_FILE 6
+
+.

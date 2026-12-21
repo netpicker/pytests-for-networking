@@ -1,0 +1,19 @@
+.rule_v_220480_enforce_the_limit_of_three_consecutive_invalid:
+
+    STIG:         Cisco NX OS Switch NDM STIG V3R6 (05 Jan 2026)
+                  V-220480 / CISC-ND-000150 / CAT II
+                  The Cisco switch must be configured to enforce the limit of three consecutive invalid logon attempts, after which time it must disconnect the session.
+
+    Check:        Review the Cisco switch configuration to verify that it enforces the limit of three consecutive invalid logon attempts as shown in the example below:
+
+                  ssh login-attempts 3
+
+                  If the Cisco switch is not configured to enforce the limit of three consecutive invalid logon attempts, this is a finding.
+
+                  NOTE: The NX-OS switch does not lock out the account, it disconnects the session. The AAA server will lock out the user account on three failed attempts.
+
+    Remediation:  Configure the Cisco switch to enforce the limit of three consecutive invalid logon attempts as shown in the example below:
+
+                  SW2(config)# ssh login-attempts 3
+
+.

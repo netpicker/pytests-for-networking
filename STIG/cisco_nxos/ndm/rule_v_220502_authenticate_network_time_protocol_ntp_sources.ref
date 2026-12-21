@@ -1,0 +1,34 @@
+.rule_v_220502_authenticate_network_time_protocol_ntp_sources:
+
+    STIG:         Cisco NX OS Switch NDM STIG V3R6 (05 Jan 2026)
+                  V-220502 / CISC-ND-001150 / CAT II
+                  The Cisco switch must be configured to authenticate Network Time Protocol (NTP) sources using authentication with FIPS-compliant algorithms.
+
+    Check:        Review the Cisco switch configuration to verify it authenticates NTP sources using authentication with FIPS-compliant algorithms as shown in the configuration example below:
+
+                  show running-config ntp
+
+                  ntp authentication-key 1 md5 xxxxxx
+                  ntp server 10.1.12.10 key 1
+                  ntp trusted-key 1
+                  ntp authenticate
+
+                  Note: Cisco NX-OS is limited to MD5 for NTP authentication, and incurs a permanent finding as it is not FIPS compliant. MD5 partially reduces the risk but cannot fully mitigate it.
+
+                  If the Cisco switch is not configured to authenticate NTP sources using authentication with FIPS-compliant algorithms, this is a finding.
+
+    Remediation:  Configure the Cisco switch to authenticate NTP sources using authentication with FIPS-compliant algorithms as shown in the example below:
+
+                  SW1# configure terminal
+                  SW1(config)# feature ntp
+                  SW1(config)# ntp authentication-key 1 md5 xxxxxx
+                  SW1(config)# ntp trusted-key 1
+                  SW1(config)# ntp authenticate
+                  SW1(config)# ntp server 10.1.12.10 key 1
+                  SW1(config)# ntp commit
+                  SW1(config)# end
+                  SW1# copy running-config startup-config
+
+                  Note: The ntp commit command can be omitted if CFS is not enabled for NTP.
+
+.

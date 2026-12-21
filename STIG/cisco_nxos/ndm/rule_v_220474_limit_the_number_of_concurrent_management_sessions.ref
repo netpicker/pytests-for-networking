@@ -1,0 +1,19 @@
+.rule_v_220474_limit_the_number_of_concurrent_management_sessions:
+
+    STIG:         Cisco NX OS Switch NDM STIG V3R6 (05 Jan 2026)
+                  V-220474 / CISC-ND-000010 / CAT II
+                  The Cisco switch must be configured to limit the number of concurrent management sessions to an organization-defined number.
+
+    Check:        Review the switch configuration to determine if concurrent management sessions are limited as show in the example below:
+
+                  line vty
+                   session-limit 2
+
+                  If the switch is not configured to limit the number of concurrent management sessions, this is a finding.
+
+    Remediation:  Configure the switch to limit the number of concurrent management sessions to an organization-defined number as shown in the example below:
+
+                  SW4(config)# line vty
+                  SW4(config)# session-limit 2
+
+.

@@ -1,0 +1,27 @@
+.rule_v_220486_prohibit_the_use_of_all_unnecessary_and_nonsecure:
+
+    STIG:         Cisco NX OS Switch NDM STIG V3R6 (05 Jan 2026)
+                  V-220486 / CISC-ND-000470 / CAT I
+                  The Cisco switch must be configured to prohibit the use of all unnecessary and nonsecure functions and services.
+
+    Check:        Verify that the switch does not have any unnecessary or non-secure ports, protocols and services enabled. For example, the following features such as telnet should never be enabled, while other features should only be enabled if required for operations.
+
+                  feature telnet
+                  feature dhcp
+                  feature wccp
+                  feature nxapi
+                  feature imp
+
+                  If any unnecessary or non-secure ports, protocols, or services are enabled, this is a finding.
+
+    Remediation:  Disable features that should not be enabled unless required for operations.
+
+                  SW2(config)# no feature telnet
+                  SW2(config)# no feature dhcp
+                  SW2(config)# no feature wccp
+                  SW2(config)# no feature nxapi
+                  SW2(config)# no feature imp
+
+                  Note: Telnet must always be disabled.
+
+.

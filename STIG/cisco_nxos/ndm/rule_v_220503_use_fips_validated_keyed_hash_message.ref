@@ -1,0 +1,23 @@
+.rule_v_220503_use_fips_validated_keyed_hash_message:
+
+    STIG:         Cisco NX OS Switch NDM STIG V3R6 (05 Jan 2026)
+                  V-220503 / CISC-ND-001200 / CAT I
+                  The Cisco switch must be configured to use FIPS-validated Keyed-Hash Message Authentication Code (HMAC) to protect the integrity of remote maintenance sessions.
+
+    Check:        Review the Cisco router configuration to verify it is compliant with this requirement as shown in the example below.
+
+                  SSH Example
+
+                  ssh macs hmac-sha2-256 hmac-sha2-512
+
+                  NOTE: Using "fips mode enable" to enable all FIPS protocols disables TACACS+ and RADIUS, which is required for authentication server requirements. It is recommended to enable FIPS-validated protocols manually and keep FIPS mode disabled.
+
+                  If the Cisco router is not configured to use FIPS-validated HMAC to protect the integrity of remote maintenance sessions, this is a finding.
+
+    Remediation:  Configure SSH to use FIPS-validated HMAC for remote maintenance sessions as shown in the following example:
+
+                  SSH Example
+
+                  R1(config)#ssh macs hmac-sha2-256 hmac-sha2-512
+
+.

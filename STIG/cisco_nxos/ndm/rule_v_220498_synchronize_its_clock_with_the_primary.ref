@@ -1,0 +1,21 @@
+.rule_v_220498_synchronize_its_clock_with_the_primary:
+
+    STIG:         Cisco NX OS Switch NDM STIG V3R6 (05 Jan 2026)
+                  V-220498 / CISC-ND-001030 / CAT II
+                  The Cisco switch must be configured to synchronize its clock with the primary and secondary time sources using redundant authoritative time sources.
+
+    Check:        Review the Cisco switch configuration to verify it is compliant with this requirement as shown in the configuration example below:
+
+                  ntp server 10.1.12.10
+                  ntp server 10.1.22.13
+
+                  If the Cisco switch is not configured to synchronize its clock with redundant authoritative time sources, this is a finding.
+
+    Remediation:  Configure the Cisco switch to synchronize its clock with redundant authoritative time sources as shown in the example below:
+
+                  SW1(config)# feature ntp
+                  SW1(config)# ntp server 10.1.12.10
+                  SW1(config)# ntp server 10.1.22.13
+                  SW1(config)# end
+
+.

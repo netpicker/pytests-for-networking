@@ -1,0 +1,17 @@
+.rule_v_220512_off_load_log_records_onto_a_different_system_than:
+
+    STIG:         Cisco NX OS Switch NDM STIG V3R6 (05 Jan 2026)
+                  V-220512 / CISC-ND-001310 / CAT II
+                  The Cisco switch must be configured to off-load log records onto a different system than the system being audited.
+
+    Check:        Review the Cisco switch configuration to verify that it is compliant with this requirement as shown in the example below:
+
+                  logging server 10.1.48.10 6
+
+                  If the Cisco switch is not configured to off-load log records onto a different system than the system being audited, this is a finding.
+
+    Remediation:  Configure the Cisco switch to send log records to a syslog server as shown in the example below:
+
+                  SW4(config)# logging server 10.1.48.10 6
+
+.

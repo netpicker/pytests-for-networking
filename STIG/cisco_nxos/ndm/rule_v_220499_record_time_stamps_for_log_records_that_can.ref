@@ -1,0 +1,19 @@
+.rule_v_220499_record_time_stamps_for_log_records_that_can:
+
+    STIG:         Cisco NX OS Switch NDM STIG V3R6 (05 Jan 2026)
+                  V-220499 / CISC-ND-001050 / CAT II
+                  The Cisco switch must be configured to record time stamps for log records that can be mapped to Coordinated Universal Time (UTC) or Greenwich Mean Time (GMT).
+
+    Check:        Review the Cisco switch configuration to verify that it is compliant with this requirement as shown in the example below:
+
+                  clock timezone EST -5 0
+
+                  Note: UTC is the default; hence, the command set time-zone may not be seen in the configuration. This can be verified using the show system uptime command.
+
+                  If the switch is not configured to record time stamps for log records that can be mapped to UTC or GMT, this is a finding.
+
+    Remediation:  Configure the Cisco switch to record time stamps for audit records that can be mapped to UTC or GMT as shown in the example below:
+
+                  SW1(config)# clock timezone EST -5 0
+
+.

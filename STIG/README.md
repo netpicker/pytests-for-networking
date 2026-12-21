@@ -8,6 +8,7 @@ Netpicker rules for the DISA [Security Technical Implementation Guides](https://
 | `fortinet`  | [Fortinet FortiGate Firewall NDM V1R6](fortinet/README.md) | 60 | 49 |
 | `juniper_junos` | [Juniper Router NDM V3R2](juniper_junos/README.md) | 49 | 44 |
 | `paloalto_panos` | [Palo Alto Networks NDM V3R4](paloalto_panos/README.md) (sunset by DISA) | 35 | 30 |
+| `cisco_nxos` | [Cisco NX-OS Switch NDM V3R6](cisco_nxos/README.md) | 42 | 39 |
 
 ## Layout
 
