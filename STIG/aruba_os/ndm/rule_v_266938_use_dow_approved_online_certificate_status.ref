@@ -1,0 +1,26 @@
+.rule_v_266938_use_dow_approved_online_certificate_status:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266938 / ARBA-ND-000262 / CAT I
+                  AOS must be configured to use DoW-approved Online Certificate Status Protocol (OCSP) responders or Certificate Revocation Lists (CRLs) to validate certificates used for public key infrastructure (PKI)-based authentication.
+
+    Check:        Verify the AOS configuration with the following command:
+                  show crypto-local pki rcp
+
+                  If any configured trusted root certificate authorities are not configured to use OCSP, this is a finding.
+
+    Remediation:  Configure AOS using the web interface:
+
+                  1. Navigate to Configuration >> System >> Certificates tab.
+                  2. Under "Import Certificates", upload the trusted root CA. Provide the Certificate name, upload the certificate file, and select the matching Certificate format.
+                  3. Choose the TrustedCA Certificate type. Click "Submit".
+                  4. Upload the same certificate and select the OCSPResponderCert Certificate type (provide a different friendly name). Click "Submit".
+                  5. Click Pending Changes >> Deploy the Changes.
+                  6. Expand "Revocation Checkpoint". Select the configured trusted root CA.
+                  7. Select OCSP for Revocation method 1.
+                  8. Enter the OCSP server URL in the OCSP URL field (remove "http://").
+                  9. Choose the configured certificate under OCSP responder cert.
+                  10. Choose "Fail-Over" for Server unreachable.
+                  11. Click Submit >> Pending Changes >> Deploy Changes.
+
+.

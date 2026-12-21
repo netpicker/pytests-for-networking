@@ -1,0 +1,18 @@
+.rule_v_266940_use_fips_140_2_140_3_approved_algorithms:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266940 / ARBA-ND-000265 / CAT I
+                  AOS must use FIPS 140-2/140-3 approved algorithms for authentication to a cryptographic module.
+
+    Check:        Verify the AOS configuration with the following command:
+                  show fips
+
+                  If "FIPS settings: Mode Enabled" is not returned, this is a finding.
+
+    Remediation:  Configure AOS with the following commands:
+                  configure terminal
+                  fips enable
+                  write memory
+                  reload
+
+.

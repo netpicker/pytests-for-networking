@@ -1,0 +1,17 @@
+.rule_v_266913_retain_the_standard_mandatory_dow_notice:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266913 / ARBA-ND-000216 / CAT II
+                  AOS must retain the Standard Mandatory DoW Notice and Consent Banner on the screen until the administrator acknowledges the usage conditions and takes explicit actions to log on for further access.
+
+    Check:        Verify the AOS configuration with the following command:
+                  show running-config | include "banner enforce-accept"
+
+                  If "banner enforce-accept" is not set, this is a finding.
+
+    Remediation:  Configure AOS with the following commands:
+                  configure terminal
+                  banner enforce-accept
+                  write memory
+
+.

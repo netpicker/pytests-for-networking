@@ -1,0 +1,21 @@
+.rule_v_266952_generate_an_immediate_real_time_alert_of_all_audit:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266952 / ARBA-ND-000295 / CAT II
+                  AOS must generate an immediate real-time alert of all audit failure events requiring real-time alerts.
+
+    Check:        Verify the AOS configuration with the following commands:
+                  show snmp trap-hosts
+                  show snmp trap-list | include wlsxProcessDied
+                  show snmp trap-list | include wlsxProcessRestart
+
+                  If a SNMP server is not configured and both process traps are not enabled, this is a finding.
+
+    Remediation:  Configure AOS with the following commands:
+                  configure terminal
+                  snmp-server host <IPv4 or IPv6 address> version <SNMP version> snmp-server host <IPv4 or IPv6 address> version <SNMP version> <SNMPv3 username> engine-id <SNMP engine ID>
+                  snmp-server trap wlsxProcessDied
+                  snmp-server trap wlsxProcessRestart
+                  write memory
+
+.

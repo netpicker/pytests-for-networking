@@ -1,0 +1,19 @@
+.rule_v_266961_protect_against_known_types_of_denial_of_service:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266961 / ARBA-ND-000315 / CAT II
+                  AOS must be configured to protect against known types of denial-of-service (DoS) attacks by employing organization-defined security safeguards.
+
+    Check:        Verify the AOS configuration using the web interface:
+
+                  Navigate to Configuration >> Services >> Firewall.
+
+                  If the organization-defined safeguards are not enabled to protect against known DoS attacks, this is a finding.
+
+    Remediation:  Configure AOS using the web interface:
+
+                  Navigate to Configuration >> Services >> Firewall and enable DoS protection in accordance with organization-defined policy.
+
+                  Click Submit >> Pending Changes >> Deploy Changes.
+
+.

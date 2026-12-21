@@ -1,0 +1,17 @@
+.rule_v_266968_generate_log_records_for_a_locally_developed_list:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266968 / ARBA-ND-000334 / CAT II
+                  AOS must generate log records for a locally developed list of auditable events.
+
+    Check:        Verify the AOS configuration with the following command:
+                  show logging level
+
+                  If the logging levels are not set to the organization-desired level, this is a finding.
+
+    Remediation:  Configure AOS with the following commands for each logging category:
+                  configure terminal
+                  logging <category> level <level>
+                  write memory
+
+.

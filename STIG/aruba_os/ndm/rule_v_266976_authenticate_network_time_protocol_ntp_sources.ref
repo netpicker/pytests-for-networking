@@ -1,0 +1,25 @@
+.rule_v_266976_authenticate_network_time_protocol_ntp_sources:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266976 / ARBA-ND-000347 / CAT II
+                  AOS must authenticate Network Time Protocol (NTP) sources using authentication that is cryptographically based.
+
+    Check:        1. Verify the AOS configuration with the following command:
+                  show ntp status
+
+                  If "Authentication" shows "disabled", this is a finding.
+
+                  2. show running-config | include ntp
+
+                  If at least one trusted NTP authentication-key is not configured and at least one NTP server configured to use the key, this is a finding.
+
+    Remediation:  Configure AOS with the following commands:
+                  configure terminal
+                  ntp authentication-key (keyid #> sha1 <plaintext key>
+                  ntp trusted-key <keyid #>
+                  ntp server <first fqdn, ipv4, or ipv6 address> key <keyid #>
+                  ntp server <second fqdn, ipv4, or ipv6 address> key <keyid #>
+                  ntp authenticate
+                  write memory
+
+.

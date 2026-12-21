@@ -1,0 +1,21 @@
+.rule_v_266953_synchronize_internal_information_system_clocks:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266953 / ARBA-ND-000298 / CAT II
+                  AOS must be configured to synchronize internal information system clocks using redundant authoritative time sources.
+
+    Check:        Verify the AOS configuration with the following command:
+                  show ntp servers
+
+                  If at least two NTP servers are not configured, this is a finding.
+
+    Remediation:  Configure AOS with the following commands:
+                  configure terminal
+                  ntp authentication-key (keyid #> sha1 <plaintext key>
+                  ntp trusted-key <keyid #>
+                  ntp server <first fqdn, ipv4, or ipv6 address> key <keyid #>
+                  ntp server <second fqdn, ipv4, or ipv6 address> key <keyid #>
+                  ntp authenticate
+                  write memory
+
+.

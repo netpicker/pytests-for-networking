@@ -1,0 +1,17 @@
+.rule_v_266966_off_load_audit_records_onto_a_different_system:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266966 / ARBA-ND-000325 / CAT II
+                  AOS must off-load audit records onto a different system or media than the system being audited.
+
+    Check:        Verify the AOS configuration with the following command:
+                  show logging server
+
+                  If a configured syslog server is not returned, this is a finding.
+
+    Remediation:  Configure AOS with the following commands:
+                  configure terminal
+                  logging <IPv4 or IPv6 address>
+                  write memory
+
+.

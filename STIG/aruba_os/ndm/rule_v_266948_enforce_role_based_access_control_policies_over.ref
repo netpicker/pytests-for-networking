@@ -1,0 +1,25 @@
+.rule_v_266948_enforce_role_based_access_control_policies_over:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266948 / ARBA-ND-000287 / CAT II
+                  AOS must enforce role-based access control policies over defined subjects and objects.
+
+    Check:        Verify the AOS configuration using the web interface:
+
+                  1. Navigate to Configuration >> System >> Admin. Expand "Admin Authentication Options".
+                  2. Verify the following:
+                  - Default role: Is set to root.
+                  - Enable: Checkbox is checked.
+                  - The enterprise Server group is set to the configured enterprise LDAP server group.
+
+                  If any of the three settings above are not configured, this is a finding.
+
+    Remediation:  Configure AOS using the web interface:
+
+                  1. Navigate to Configuration >> System >> Admin and expand "Admin Authentication Options".
+                  2. Select the Default role: of root.
+                  3. Click the Enable: checkbox.
+                  4. Select the configured enterprise LDAP server group.
+                  5. Under Server group, click Submit >> Pending Changes >> Deploy Changes.
+
+.

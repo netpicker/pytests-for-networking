@@ -1,0 +1,18 @@
+.rule_v_266954_record_time_stamps_for_audit_records_that_can:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266954 / ARBA-ND-000299 / CAT II
+                  AOS must record time stamps for audit records that can be mapped to Coordinated Universal Time (UTC) or Greenwich Mean Time (GMT).
+
+    Check:        Verify the AOS configuration with the following command:
+                  show clock
+
+                  If the clock is not set to the appropriate time zone or UTC/GMT, this is a finding.
+
+    Remediation:  Configure AOS with the following commands:
+                  configure terminal
+                  clock timezone <IANA time zone>
+                  to set the appropriate timezone
+                  write memory
+
+.

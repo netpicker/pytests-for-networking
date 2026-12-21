@@ -1,0 +1,22 @@
+.rule_v_266973_obtain_its_public_key_certificates:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266973 / ARBA-ND-000344 / CAT II
+                  AOS must obtain its public key certificates from an appropriate certificate policy through an approved service provider.
+
+    Check:        Interview the system administrator and determine if the network device obtains public key certificates from an appropriate certificate policy through an approved service provider.
+
+                  If the network device does not obtain its public key certificates from an appropriate certificate policy through an approved service provider, this is a finding.
+
+    Remediation:  Configure AOS with the following commands:
+                  crypto pki csr rsa key_len 2048 common_name <common_name> country <US> state_or_province <state> city <city> organization <org> unit <unit> email <email>
+                  show crypto pki csr
+
+                  1. Use DoW PKI to generate a public certificate based on the CSR.
+                  2. Using the web GUI, navigate to Configuration >> System >> Certificates > Import Certificates.
+                  3. Click the plus sign (+) and enter "Certificate name:", browse to the public certificate file, choose the appropriate format, select Certificate type: "ServerCert", and click "Submit".
+                  4. Click Pending Changes >> Deploy Changes.
+                  5. Navigate to Configuration >> System >> Admin >> Admin Authentication Options and choose the imported certificate under "Server Certificate".
+                  6. Click Submit >> Pending Changes >> Deploy Changes.
+
+.

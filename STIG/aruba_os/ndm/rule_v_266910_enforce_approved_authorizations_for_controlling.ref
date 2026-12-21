@@ -1,0 +1,31 @@
+.rule_v_266910_enforce_approved_authorizations_for_controlling:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266910 / ARBA-ND-000213 / CAT II
+                  AOS must enforce approved authorizations for controlling the flow of management information within the network device based on information flow control policies.
+
+    Check:        Verify the AOS configuration with the following command:
+                  show running-config | begin "interface gigabit"
+
+                  Note the configured IP access-group session Access Control List (ACL) for each active interface.
+
+                  For each configured ACL:
+                  show ip access-list <ACL name>
+
+                  If each ACL does not end in an "any any deny log" for both IPv4 and IPv6, this is a finding.
+
+    Remediation:  Configure AOS with the following commands:
+                  configure terminal
+                  ip access-list session <name>
+                  network <A.B.C.D> <netmask A.B.C.D> any any permit
+                  any any any deny log
+                  ipv6 network <X:X:X:X::X/<0-128> any any permit
+                  ipv6 any any any deny log
+                  exit
+                  write memory
+                  interface gigabit <#/#/#>
+                  ip access-group session <ACL name>
+                  exit
+                  write mem
+
+.

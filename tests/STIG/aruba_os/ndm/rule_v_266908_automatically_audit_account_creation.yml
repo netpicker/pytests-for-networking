@@ -1,0 +1,659 @@
+defaults:
+  devices:
+    - platform: aruba_os
+
+tests:
+  rule_v_266908_automatically_audit_account_creation:
+    # logging level debugging security
+    - outcome: OK
+      configuration: |
+        version 8.10
+        hostname MC1-STIG
+        clock timezone UTC 0 0
+        location "Building1.floor1"
+        controller-ip vlan 10
+        fips enable
+        loginsession timeout 5
+        banner enforce-accept
+        banner motd "
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+        -At any time, the USG may inspect and seize data stored on this IS.
+        "
+        mgmt-user admin root 9a1f3c27d0b84e6a5f12c3d4e5f60718293a4b5c6d7e8f90 max-concurrent-sessions 3
+        mgmt-user webui-cacert DoD_Root_CA_3 serial 0x1a2b3c4d5e jdoe.1234567890@mil root
+        audit-trail all
+        !
+        aaa password-policy mgmt
+           enable
+           password-lock-out 3
+           password-lock-out-time 15
+           password-min-length 15
+           password-min-uppercase-characters 1
+           password-min-lowercase-characters 1
+           password-min-digit 1
+           password-min-special-character 1
+           min-char-difference 8
+        !
+        aaa authentication-server ldap "LDAP1"
+           host "10.1.48.10"
+           admin-dn "cn=svc-aos,ou=Service,dc=example,dc=mil"
+           admin-passwd 4f9b2c1e7d8a6b5c3e2f1a0b9c8d7e6f
+           authport 636
+           base-dn "ou=Admins,dc=example,dc=mil"
+           key-attribute "userPrincipalName"
+           preferred-conn-type ldap-s
+        !
+        aaa authentication-server ldap "LDAP2"
+           host "10.1.48.11"
+           admin-dn "cn=svc-aos,ou=Service,dc=example,dc=mil"
+           admin-passwd 5a0c3d2f8e9b7c6d4f3a2b1c0d9e8f7a
+           authport 636
+           base-dn "ou=Admins,dc=example,dc=mil"
+           key-attribute "userPrincipalName"
+           preferred-conn-type ldap-s
+        !
+        aaa server-group "default"
+         auth-server Internal position 1
+        !
+        aaa server-group "ADMIN_LDAP"
+         auth-server LDAP1 position 1
+         auth-server LDAP2 position 2
+        !
+        aaa authentication mgmt
+           default-role root
+           enable
+           server-group "ADMIN_LDAP"
+        !
+        web-server profile
+           session-timeout 300
+           mgmt-auth certificate
+           switch-cert "server-cert"
+        !
+        crypto-local pki TrustedCA "DoD_Root_CA_3" "DoD_Root_CA_3.cer"
+        crypto-local pki OCSPResponderCert "DoD_Root_CA_3_OCSP" "DoD_Root_CA_3_OCSP.cer"
+        crypto-local pki ServerCert "server-cert" "server-cert.pem"
+        crypto-local pki rcp "DoD_Root_CA_3"
+           ocsp-url "ocsp.disa.mil"
+           ocsp-responder-cert "DoD_Root_CA_3_OCSP"
+           revocation-check ocsp
+        !
+        ntp authentication-key 1 sha1 ********
+        ntp trusted-key 1
+        ntp server 10.1.12.10 iburst key 1
+        ntp server 10.1.22.13 iburst key 1
+        ntp authenticate
+        !
+        logging 10.1.48.20
+        logging 10.1.48.21
+        logging level debugging security
+        logging level warnings system
+        !
+        snmp-server enable trap
+        snmp-server user "NETOPS" auth-prot sha 0x3a7c9e1f2b4d6a8c priv-prot AES 0x5b8d0f2a4c6e8a1c
+        snmp-server host 10.1.48.20 version 3 NETOPS engine-id 0x800036E3030011223344
+        !
+        firewall
+           attack-rate cp 1024
+           attack-rate ping 20
+           attack-rate tcp-syn 30
+           prohibit-ip-spoofing
+        !
+        firewall cp
+           ipv4 deny any proto 6 ports 17 17
+           ipv4 deny any proto 6 ports 8080 8080
+           ipv4 deny any proto 6 ports 8081 8081
+           ipv4 deny any proto 6 ports 8082 8082
+           ipv4 deny any proto 6 ports 8088 8088
+           ipv6 deny any proto 6 ports 17 17
+           ipv6 deny any proto 6 ports 8080 8080
+           ipv6 deny any proto 6 ports 8081 8081
+           ipv6 deny any proto 6 ports 8082 8082
+           ipv6 deny any proto 6 ports 8088 8088
+        !
+        ip access-list session "MGMT_ACL"
+            network 10.1.48.0 255.255.255.0 any any permit
+            any any any deny log
+            ipv6 network 2001:db8:48::/64 any any permit
+            ipv6 any any any deny log
+        !
+        interface gigabitethernet 0/0/0
+            description "GE0/0/0"
+            trusted
+            trusted vlan 1-4094
+            ip access-group "MGMT_ACL" session
+        !
+        interface gigabitethernet 0/0/1
+            description "GE0/0/1"
+            shutdown
+        !
+        vlan 10
+        !
+        interface vlan 10
+            ip address 10.1.10.5 255.255.255.0
+        !
+    # logging security level debug (STIG fix text)
+    - outcome: OK
+      configuration: |
+        version 8.10
+        hostname MC1-STIG
+        clock timezone UTC 0 0
+        location "Building1.floor1"
+        controller-ip vlan 10
+        fips enable
+        loginsession timeout 5
+        banner enforce-accept
+        banner motd "
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+        -At any time, the USG may inspect and seize data stored on this IS.
+        "
+        mgmt-user admin root 9a1f3c27d0b84e6a5f12c3d4e5f60718293a4b5c6d7e8f90 max-concurrent-sessions 3
+        mgmt-user webui-cacert DoD_Root_CA_3 serial 0x1a2b3c4d5e jdoe.1234567890@mil root
+        audit-trail all
+        !
+        aaa password-policy mgmt
+           enable
+           password-lock-out 3
+           password-lock-out-time 15
+           password-min-length 15
+           password-min-uppercase-characters 1
+           password-min-lowercase-characters 1
+           password-min-digit 1
+           password-min-special-character 1
+           min-char-difference 8
+        !
+        aaa authentication-server ldap "LDAP1"
+           host "10.1.48.10"
+           admin-dn "cn=svc-aos,ou=Service,dc=example,dc=mil"
+           admin-passwd 4f9b2c1e7d8a6b5c3e2f1a0b9c8d7e6f
+           authport 636
+           base-dn "ou=Admins,dc=example,dc=mil"
+           key-attribute "userPrincipalName"
+           preferred-conn-type ldap-s
+        !
+        aaa authentication-server ldap "LDAP2"
+           host "10.1.48.11"
+           admin-dn "cn=svc-aos,ou=Service,dc=example,dc=mil"
+           admin-passwd 5a0c3d2f8e9b7c6d4f3a2b1c0d9e8f7a
+           authport 636
+           base-dn "ou=Admins,dc=example,dc=mil"
+           key-attribute "userPrincipalName"
+           preferred-conn-type ldap-s
+        !
+        aaa server-group "default"
+         auth-server Internal position 1
+        !
+        aaa server-group "ADMIN_LDAP"
+         auth-server LDAP1 position 1
+         auth-server LDAP2 position 2
+        !
+        aaa authentication mgmt
+           default-role root
+           enable
+           server-group "ADMIN_LDAP"
+        !
+        web-server profile
+           session-timeout 300
+           mgmt-auth certificate
+           switch-cert "server-cert"
+        !
+        crypto-local pki TrustedCA "DoD_Root_CA_3" "DoD_Root_CA_3.cer"
+        crypto-local pki OCSPResponderCert "DoD_Root_CA_3_OCSP" "DoD_Root_CA_3_OCSP.cer"
+        crypto-local pki ServerCert "server-cert" "server-cert.pem"
+        crypto-local pki rcp "DoD_Root_CA_3"
+           ocsp-url "ocsp.disa.mil"
+           ocsp-responder-cert "DoD_Root_CA_3_OCSP"
+           revocation-check ocsp
+        !
+        ntp authentication-key 1 sha1 ********
+        ntp trusted-key 1
+        ntp server 10.1.12.10 iburst key 1
+        ntp server 10.1.22.13 iburst key 1
+        ntp authenticate
+        !
+        logging 10.1.48.20
+        logging 10.1.48.21
+        logging security level debug
+        logging level warnings system
+        !
+        snmp-server enable trap
+        snmp-server user "NETOPS" auth-prot sha 0x3a7c9e1f2b4d6a8c priv-prot AES 0x5b8d0f2a4c6e8a1c
+        snmp-server host 10.1.48.20 version 3 NETOPS engine-id 0x800036E3030011223344
+        !
+        firewall
+           attack-rate cp 1024
+           attack-rate ping 20
+           attack-rate tcp-syn 30
+           prohibit-ip-spoofing
+        !
+        firewall cp
+           ipv4 deny any proto 6 ports 17 17
+           ipv4 deny any proto 6 ports 8080 8080
+           ipv4 deny any proto 6 ports 8081 8081
+           ipv4 deny any proto 6 ports 8082 8082
+           ipv4 deny any proto 6 ports 8088 8088
+           ipv6 deny any proto 6 ports 17 17
+           ipv6 deny any proto 6 ports 8080 8080
+           ipv6 deny any proto 6 ports 8081 8081
+           ipv6 deny any proto 6 ports 8082 8082
+           ipv6 deny any proto 6 ports 8088 8088
+        !
+        ip access-list session "MGMT_ACL"
+            network 10.1.48.0 255.255.255.0 any any permit
+            any any any deny log
+            ipv6 network 2001:db8:48::/64 any any permit
+            ipv6 any any any deny log
+        !
+        interface gigabitethernet 0/0/0
+            description "GE0/0/0"
+            trusted
+            trusted vlan 1-4094
+            ip access-group "MGMT_ACL" session
+        !
+        interface gigabitethernet 0/0/1
+            description "GE0/0/1"
+            shutdown
+        !
+        vlan 10
+        !
+        interface vlan 10
+            ip address 10.1.10.5 255.255.255.0
+        !
+    # security logging at warnings
+    - outcome: TESTS_FAILED
+      configuration: |
+        version 8.10
+        hostname MC1-STIG
+        clock timezone UTC 0 0
+        location "Building1.floor1"
+        controller-ip vlan 10
+        fips enable
+        loginsession timeout 5
+        banner enforce-accept
+        banner motd "
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+        -At any time, the USG may inspect and seize data stored on this IS.
+        "
+        mgmt-user admin root 9a1f3c27d0b84e6a5f12c3d4e5f60718293a4b5c6d7e8f90 max-concurrent-sessions 3
+        mgmt-user webui-cacert DoD_Root_CA_3 serial 0x1a2b3c4d5e jdoe.1234567890@mil root
+        audit-trail all
+        !
+        aaa password-policy mgmt
+           enable
+           password-lock-out 3
+           password-lock-out-time 15
+           password-min-length 15
+           password-min-uppercase-characters 1
+           password-min-lowercase-characters 1
+           password-min-digit 1
+           password-min-special-character 1
+           min-char-difference 8
+        !
+        aaa authentication-server ldap "LDAP1"
+           host "10.1.48.10"
+           admin-dn "cn=svc-aos,ou=Service,dc=example,dc=mil"
+           admin-passwd 4f9b2c1e7d8a6b5c3e2f1a0b9c8d7e6f
+           authport 636
+           base-dn "ou=Admins,dc=example,dc=mil"
+           key-attribute "userPrincipalName"
+           preferred-conn-type ldap-s
+        !
+        aaa authentication-server ldap "LDAP2"
+           host "10.1.48.11"
+           admin-dn "cn=svc-aos,ou=Service,dc=example,dc=mil"
+           admin-passwd 5a0c3d2f8e9b7c6d4f3a2b1c0d9e8f7a
+           authport 636
+           base-dn "ou=Admins,dc=example,dc=mil"
+           key-attribute "userPrincipalName"
+           preferred-conn-type ldap-s
+        !
+        aaa server-group "default"
+         auth-server Internal position 1
+        !
+        aaa server-group "ADMIN_LDAP"
+         auth-server LDAP1 position 1
+         auth-server LDAP2 position 2
+        !
+        aaa authentication mgmt
+           default-role root
+           enable
+           server-group "ADMIN_LDAP"
+        !
+        web-server profile
+           session-timeout 300
+           mgmt-auth certificate
+           switch-cert "server-cert"
+        !
+        crypto-local pki TrustedCA "DoD_Root_CA_3" "DoD_Root_CA_3.cer"
+        crypto-local pki OCSPResponderCert "DoD_Root_CA_3_OCSP" "DoD_Root_CA_3_OCSP.cer"
+        crypto-local pki ServerCert "server-cert" "server-cert.pem"
+        crypto-local pki rcp "DoD_Root_CA_3"
+           ocsp-url "ocsp.disa.mil"
+           ocsp-responder-cert "DoD_Root_CA_3_OCSP"
+           revocation-check ocsp
+        !
+        ntp authentication-key 1 sha1 ********
+        ntp trusted-key 1
+        ntp server 10.1.12.10 iburst key 1
+        ntp server 10.1.22.13 iburst key 1
+        ntp authenticate
+        !
+        logging 10.1.48.20
+        logging 10.1.48.21
+        logging level warnings security
+        logging level warnings system
+        !
+        snmp-server enable trap
+        snmp-server user "NETOPS" auth-prot sha 0x3a7c9e1f2b4d6a8c priv-prot AES 0x5b8d0f2a4c6e8a1c
+        snmp-server host 10.1.48.20 version 3 NETOPS engine-id 0x800036E3030011223344
+        !
+        firewall
+           attack-rate cp 1024
+           attack-rate ping 20
+           attack-rate tcp-syn 30
+           prohibit-ip-spoofing
+        !
+        firewall cp
+           ipv4 deny any proto 6 ports 17 17
+           ipv4 deny any proto 6 ports 8080 8080
+           ipv4 deny any proto 6 ports 8081 8081
+           ipv4 deny any proto 6 ports 8082 8082
+           ipv4 deny any proto 6 ports 8088 8088
+           ipv6 deny any proto 6 ports 17 17
+           ipv6 deny any proto 6 ports 8080 8080
+           ipv6 deny any proto 6 ports 8081 8081
+           ipv6 deny any proto 6 ports 8082 8082
+           ipv6 deny any proto 6 ports 8088 8088
+        !
+        ip access-list session "MGMT_ACL"
+            network 10.1.48.0 255.255.255.0 any any permit
+            any any any deny log
+            ipv6 network 2001:db8:48::/64 any any permit
+            ipv6 any any any deny log
+        !
+        interface gigabitethernet 0/0/0
+            description "GE0/0/0"
+            trusted
+            trusted vlan 1-4094
+            ip access-group "MGMT_ACL" session
+        !
+        interface gigabitethernet 0/0/1
+            description "GE0/0/1"
+            shutdown
+        !
+        vlan 10
+        !
+        interface vlan 10
+            ip address 10.1.10.5 255.255.255.0
+        !
+    # only a security subcategory at debugging
+    - outcome: TESTS_FAILED
+      configuration: |
+        version 8.10
+        hostname MC1-STIG
+        clock timezone UTC 0 0
+        location "Building1.floor1"
+        controller-ip vlan 10
+        fips enable
+        loginsession timeout 5
+        banner enforce-accept
+        banner motd "
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+        -At any time, the USG may inspect and seize data stored on this IS.
+        "
+        mgmt-user admin root 9a1f3c27d0b84e6a5f12c3d4e5f60718293a4b5c6d7e8f90 max-concurrent-sessions 3
+        mgmt-user webui-cacert DoD_Root_CA_3 serial 0x1a2b3c4d5e jdoe.1234567890@mil root
+        audit-trail all
+        !
+        aaa password-policy mgmt
+           enable
+           password-lock-out 3
+           password-lock-out-time 15
+           password-min-length 15
+           password-min-uppercase-characters 1
+           password-min-lowercase-characters 1
+           password-min-digit 1
+           password-min-special-character 1
+           min-char-difference 8
+        !
+        aaa authentication-server ldap "LDAP1"
+           host "10.1.48.10"
+           admin-dn "cn=svc-aos,ou=Service,dc=example,dc=mil"
+           admin-passwd 4f9b2c1e7d8a6b5c3e2f1a0b9c8d7e6f
+           authport 636
+           base-dn "ou=Admins,dc=example,dc=mil"
+           key-attribute "userPrincipalName"
+           preferred-conn-type ldap-s
+        !
+        aaa authentication-server ldap "LDAP2"
+           host "10.1.48.11"
+           admin-dn "cn=svc-aos,ou=Service,dc=example,dc=mil"
+           admin-passwd 5a0c3d2f8e9b7c6d4f3a2b1c0d9e8f7a
+           authport 636
+           base-dn "ou=Admins,dc=example,dc=mil"
+           key-attribute "userPrincipalName"
+           preferred-conn-type ldap-s
+        !
+        aaa server-group "default"
+         auth-server Internal position 1
+        !
+        aaa server-group "ADMIN_LDAP"
+         auth-server LDAP1 position 1
+         auth-server LDAP2 position 2
+        !
+        aaa authentication mgmt
+           default-role root
+           enable
+           server-group "ADMIN_LDAP"
+        !
+        web-server profile
+           session-timeout 300
+           mgmt-auth certificate
+           switch-cert "server-cert"
+        !
+        crypto-local pki TrustedCA "DoD_Root_CA_3" "DoD_Root_CA_3.cer"
+        crypto-local pki OCSPResponderCert "DoD_Root_CA_3_OCSP" "DoD_Root_CA_3_OCSP.cer"
+        crypto-local pki ServerCert "server-cert" "server-cert.pem"
+        crypto-local pki rcp "DoD_Root_CA_3"
+           ocsp-url "ocsp.disa.mil"
+           ocsp-responder-cert "DoD_Root_CA_3_OCSP"
+           revocation-check ocsp
+        !
+        ntp authentication-key 1 sha1 ********
+        ntp trusted-key 1
+        ntp server 10.1.12.10 iburst key 1
+        ntp server 10.1.22.13 iburst key 1
+        ntp authenticate
+        !
+        logging 10.1.48.20
+        logging 10.1.48.21
+        logging level debugging security subcat ids
+        logging level warnings system
+        !
+        snmp-server enable trap
+        snmp-server user "NETOPS" auth-prot sha 0x3a7c9e1f2b4d6a8c priv-prot AES 0x5b8d0f2a4c6e8a1c
+        snmp-server host 10.1.48.20 version 3 NETOPS engine-id 0x800036E3030011223344
+        !
+        firewall
+           attack-rate cp 1024
+           attack-rate ping 20
+           attack-rate tcp-syn 30
+           prohibit-ip-spoofing
+        !
+        firewall cp
+           ipv4 deny any proto 6 ports 17 17
+           ipv4 deny any proto 6 ports 8080 8080
+           ipv4 deny any proto 6 ports 8081 8081
+           ipv4 deny any proto 6 ports 8082 8082
+           ipv4 deny any proto 6 ports 8088 8088
+           ipv6 deny any proto 6 ports 17 17
+           ipv6 deny any proto 6 ports 8080 8080
+           ipv6 deny any proto 6 ports 8081 8081
+           ipv6 deny any proto 6 ports 8082 8082
+           ipv6 deny any proto 6 ports 8088 8088
+        !
+        ip access-list session "MGMT_ACL"
+            network 10.1.48.0 255.255.255.0 any any permit
+            any any any deny log
+            ipv6 network 2001:db8:48::/64 any any permit
+            ipv6 any any any deny log
+        !
+        interface gigabitethernet 0/0/0
+            description "GE0/0/0"
+            trusted
+            trusted vlan 1-4094
+            ip access-group "MGMT_ACL" session
+        !
+        interface gigabitethernet 0/0/1
+            description "GE0/0/1"
+            shutdown
+        !
+        vlan 10
+        !
+        interface vlan 10
+            ip address 10.1.10.5 255.255.255.0
+        !
+    # no security logging level
+    - outcome: TESTS_FAILED
+      configuration: |
+        version 8.10
+        hostname MC1-STIG
+        clock timezone UTC 0 0
+        location "Building1.floor1"
+        controller-ip vlan 10
+        fips enable
+        loginsession timeout 5
+        banner enforce-accept
+        banner motd "
+        You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+        -The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.
+        -At any time, the USG may inspect and seize data stored on this IS.
+        "
+        mgmt-user admin root 9a1f3c27d0b84e6a5f12c3d4e5f60718293a4b5c6d7e8f90 max-concurrent-sessions 3
+        mgmt-user webui-cacert DoD_Root_CA_3 serial 0x1a2b3c4d5e jdoe.1234567890@mil root
+        audit-trail all
+        !
+        aaa password-policy mgmt
+           enable
+           password-lock-out 3
+           password-lock-out-time 15
+           password-min-length 15
+           password-min-uppercase-characters 1
+           password-min-lowercase-characters 1
+           password-min-digit 1
+           password-min-special-character 1
+           min-char-difference 8
+        !
+        aaa authentication-server ldap "LDAP1"
+           host "10.1.48.10"
+           admin-dn "cn=svc-aos,ou=Service,dc=example,dc=mil"
+           admin-passwd 4f9b2c1e7d8a6b5c3e2f1a0b9c8d7e6f
+           authport 636
+           base-dn "ou=Admins,dc=example,dc=mil"
+           key-attribute "userPrincipalName"
+           preferred-conn-type ldap-s
+        !
+        aaa authentication-server ldap "LDAP2"
+           host "10.1.48.11"
+           admin-dn "cn=svc-aos,ou=Service,dc=example,dc=mil"
+           admin-passwd 5a0c3d2f8e9b7c6d4f3a2b1c0d9e8f7a
+           authport 636
+           base-dn "ou=Admins,dc=example,dc=mil"
+           key-attribute "userPrincipalName"
+           preferred-conn-type ldap-s
+        !
+        aaa server-group "default"
+         auth-server Internal position 1
+        !
+        aaa server-group "ADMIN_LDAP"
+         auth-server LDAP1 position 1
+         auth-server LDAP2 position 2
+        !
+        aaa authentication mgmt
+           default-role root
+           enable
+           server-group "ADMIN_LDAP"
+        !
+        web-server profile
+           session-timeout 300
+           mgmt-auth certificate
+           switch-cert "server-cert"
+        !
+        crypto-local pki TrustedCA "DoD_Root_CA_3" "DoD_Root_CA_3.cer"
+        crypto-local pki OCSPResponderCert "DoD_Root_CA_3_OCSP" "DoD_Root_CA_3_OCSP.cer"
+        crypto-local pki ServerCert "server-cert" "server-cert.pem"
+        crypto-local pki rcp "DoD_Root_CA_3"
+           ocsp-url "ocsp.disa.mil"
+           ocsp-responder-cert "DoD_Root_CA_3_OCSP"
+           revocation-check ocsp
+        !
+        ntp authentication-key 1 sha1 ********
+        ntp trusted-key 1
+        ntp server 10.1.12.10 iburst key 1
+        ntp server 10.1.22.13 iburst key 1
+        ntp authenticate
+        !
+        logging 10.1.48.20
+        logging 10.1.48.21
+        logging level warnings system
+        !
+        snmp-server enable trap
+        snmp-server user "NETOPS" auth-prot sha 0x3a7c9e1f2b4d6a8c priv-prot AES 0x5b8d0f2a4c6e8a1c
+        snmp-server host 10.1.48.20 version 3 NETOPS engine-id 0x800036E3030011223344
+        !
+        firewall
+           attack-rate cp 1024
+           attack-rate ping 20
+           attack-rate tcp-syn 30
+           prohibit-ip-spoofing
+        !
+        firewall cp
+           ipv4 deny any proto 6 ports 17 17
+           ipv4 deny any proto 6 ports 8080 8080
+           ipv4 deny any proto 6 ports 8081 8081
+           ipv4 deny any proto 6 ports 8082 8082
+           ipv4 deny any proto 6 ports 8088 8088
+           ipv6 deny any proto 6 ports 17 17
+           ipv6 deny any proto 6 ports 8080 8080
+           ipv6 deny any proto 6 ports 8081 8081
+           ipv6 deny any proto 6 ports 8082 8082
+           ipv6 deny any proto 6 ports 8088 8088
+        !
+        ip access-list session "MGMT_ACL"
+            network 10.1.48.0 255.255.255.0 any any permit
+            any any any deny log
+            ipv6 network 2001:db8:48::/64 any any permit
+            ipv6 any any any deny log
+        !
+        interface gigabitethernet 0/0/0
+            description "GE0/0/0"
+            trusted
+            trusted vlan 1-4094
+            ip access-group "MGMT_ACL" session
+        !
+        interface gigabitethernet 0/0/1
+            description "GE0/0/1"
+            shutdown
+        !
+        vlan 10
+        !
+        interface vlan 10
+            ip address 10.1.10.5 255.255.255.0
+        !
+    # no ArubaOS configuration in the backup
+    - outcome: OK
+      configuration: |
+        % Invalid input detected at '^' marker.

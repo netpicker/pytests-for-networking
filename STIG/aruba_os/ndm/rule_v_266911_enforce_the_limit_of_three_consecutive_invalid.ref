@@ -1,0 +1,23 @@
+.rule_v_266911_enforce_the_limit_of_three_consecutive_invalid:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266911 / ARBA-ND-000214 / CAT II
+                  AOS must be configured to enforce the limit of three consecutive invalid login attempts, after which time it must block any login attempt for 15 minutes.
+
+    Check:        1. Verify the AOS configuration with the following command:
+                  show aaa password-policy mgmt
+
+                  2. Verify that "Maximum Number of failed attempts in 3 minute window to lockout password based user" is set to "3 attempts" and "Time duration to lockout the password based user upon crossing the 'lock-out' threshold" is set to "15 minutes".
+
+                  If one or both of these settings are set to any other value, this is a finding.
+
+    Remediation:  Configure AOS with the following commands:
+                  configure terminal
+                  aaa password-policy mgmt
+                  password-lock-out 3
+                  password-lock-out-time 15
+                  enable
+                  exit
+                  write memory
+
+.

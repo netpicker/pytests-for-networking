@@ -1,0 +1,18 @@
+.rule_v_266975_only_one_local_account_to_be_used_as_the_account:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266975 / ARBA-ND-000346 / CAT II
+                  AOS must be configured with only one local account to be used as the account of last resort in the event the authentication server is unavailable.
+
+    Check:        Verify the AOS configuration with the following command:
+                  show mgmt-user
+
+                  If any user other than "admin" is present, this is a finding.
+
+    Remediation:  Configure AOS with the following commands:
+                  configure terminal
+                  no mgmt-user <username>
+                  for any existing users other than "admin".
+                  write memory
+
+.

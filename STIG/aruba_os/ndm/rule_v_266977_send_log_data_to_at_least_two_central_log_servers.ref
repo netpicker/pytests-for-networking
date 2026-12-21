@@ -1,0 +1,19 @@
+.rule_v_266977_send_log_data_to_at_least_two_central_log_servers:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266977 / ARBA-ND-000350 / CAT I
+                  AOS must be configured to send log data to at least two central log servers for the purpose of forwarding alerts to the administrators and the information system security officer (ISSO).
+
+    Check:        Verify the AOS configuration with the following command:
+                  show logging server
+
+                  If at least two central log servers are not configured, this is a finding.
+
+    Remediation:  Configure AOS with the following commands:
+
+                  For two or more central syslog servers:
+                  configure terminal
+                  logging <IPv4 or IPv6 address>
+                  write memory
+
+.

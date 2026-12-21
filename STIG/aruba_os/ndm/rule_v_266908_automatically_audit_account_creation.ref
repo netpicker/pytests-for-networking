@@ -1,0 +1,17 @@
+.rule_v_266908_automatically_audit_account_creation:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266908 / ARBA-ND-000208 / CAT II
+                  AOS must automatically audit account creation.
+
+    Check:        Verify the AOS configuration with the following command:
+                  show logging level
+
+                  If the security logging level is not set to debug, this is a finding.
+
+    Remediation:  Configure AOS with the following commands:
+                  configure terminal
+                  logging security level debug
+                  write memory
+
+.

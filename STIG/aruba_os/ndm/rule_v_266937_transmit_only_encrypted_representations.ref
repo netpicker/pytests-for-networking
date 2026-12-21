@@ -1,0 +1,22 @@
+.rule_v_266937_transmit_only_encrypted_representations:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266937 / ARBA-ND-000259 / CAT I
+                  AOS must transmit only encrypted representations of passwords.
+
+    Check:        Verify the AOS configuration with the following commands:
+                  show aaa authentication-server all
+                  show snmp user-table
+
+                  If the LDAP servers are not configured to use port 636, or if the SNMP users are not configured to use AES encryption, this is a finding.
+
+    Remediation:  Configure AOS with the following commands:
+                  configure terminal
+                  aaa authentication-server ldap <server name>
+                  authport 636
+                  preferred-conn-type ldap-s
+                  exit
+                  snmp-server user <username> auth-prot sha <passphrase> priv-prot AES <passphrase>
+                  write memory
+
+.

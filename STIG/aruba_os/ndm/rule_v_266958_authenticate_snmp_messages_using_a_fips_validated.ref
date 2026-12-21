@@ -1,0 +1,17 @@
+.rule_v_266958_authenticate_snmp_messages_using_a_fips_validated:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266958 / ARBA-ND-000310 / CAT II
+                  AOS must be configured to authenticate SNMP messages using a FIPS-validated Keyed-Hash Message Authentication Code (HMAC).
+
+    Check:        Verify the AOS configuration with the following command:
+                  show snmp user-table
+
+                  If the configured SNMP user(s) are not using SHA, this is a finding.
+
+    Remediation:  Configure AOS with the following commands:
+                  configure terminal
+                  snmp-server user <SNMP user> auth-prot sha <authentication password> priv-prot aes <privacy password>
+                  write memory
+
+.

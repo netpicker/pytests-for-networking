@@ -1,0 +1,23 @@
+.rule_v_266941_terminate_all_network_connections_associated:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266941 / ARBA-ND-000267 / CAT I
+                  AOS must terminate all network connections associated with a device management session at the end of the session, or the session must be terminated after five minutes of inactivity except to fulfill documented and validated mission requirements.
+
+    Check:        Verify the AOS configuration with the following commands:
+                  show running-config | include "loginsession timeout"
+                  show web-server profile
+
+                  If the login session timeout is not set to "5" (minutes), this is a finding.
+
+                  If "User session timeout <30-3600> (seconds)" is not set to "300", this is a finding.
+
+    Remediation:  Configure AOS with the following commands:
+                  configure terminal
+                  loginsession timeout 5
+                  web-server profile
+                  session-timeout 300
+                  exit
+                  write memory
+
+.

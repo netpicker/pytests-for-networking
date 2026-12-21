@@ -1,0 +1,17 @@
+.rule_v_266950_audit_the_execution_of_privileged_functions:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266950 / ARBA-ND-000289 / CAT II
+                  AOS must audit the execution of privileged functions.
+
+    Check:        Verify the AOS configuration with the following command:
+                  show running-config | include audit-trail
+
+                  If the audit-trail is not enabled, this is a finding.
+
+    Remediation:  Configure AOS with the following commands:
+                  configure terminal
+                  audit-trail all
+                  write memory
+
+.

@@ -1,0 +1,19 @@
+.rule_v_266903_limit_the_number_of_concurrent_sessions:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266903 / ARBA-ND-000200 / CAT II
+                  AOS must limit the number of concurrent sessions to a maximum of three for each administrator account and/or administrator account type.
+
+    Check:        Verify the AOS configuration with the following command:
+                  show mgmt-user admin
+
+                  If "Max-concurrent-sessions" is not set to "3", this is a finding.
+
+    Remediation:  Configure AOS with the following commands:
+                  configure terminal
+                  mgmt-user admin root max-concurrent-sessions 3
+                  Enter the admin's password
+                  Reenter the admin's password
+                  write memory
+
+.

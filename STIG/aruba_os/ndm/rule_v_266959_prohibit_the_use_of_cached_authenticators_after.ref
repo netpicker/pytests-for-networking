@@ -1,0 +1,17 @@
+.rule_v_266959_prohibit_the_use_of_cached_authenticators_after:
+
+    STIG:         HPE Aruba Networking AOS NDM STIG V1R2 (30 Sep 2026)
+                  V-266959 / ARBA-ND-000313 / CAT II
+                  AOS must prohibit the use of cached authenticators after an organization-defined time period.
+
+    Check:        Verify the AOS configuration with the following command:
+                  show configuration effective | include auth-survivability
+
+                  If "aaa auth-survivability enable" is returned and "auth-survivability" is enabled, this is a finding.
+
+    Remediation:  Configure AOS with the following commands:
+                  configure terminal
+                  no aaa auth-survivability enable
+                  write memory
+
+.
