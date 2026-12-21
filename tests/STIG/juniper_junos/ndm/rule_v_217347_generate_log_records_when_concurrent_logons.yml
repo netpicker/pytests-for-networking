@@ -1,0 +1,153 @@
+defaults:
+  devices:
+    - platform: juniper_junos
+
+tests:
+  rule_v_217347_generate_log_records_when_concurrent_logons:
+    # authorization info to a file and any info to the log servers
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name R1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            syslog {
+                host 10.0.0.21 {
+                    any info;
+                }
+                host 10.0.0.22 {
+                    any info;
+                }
+                file messages {
+                    any notice;
+                    authorization info;
+                }
+                file LOG_FILE {
+                    change-log info;
+                    interactive-commands info;
+                    archive size 1m files 12;
+                }
+            }
+        }
+    # authorization info to a file only
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name R1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            syslog {
+                file messages {
+                    any notice;
+                    authorization info;
+                }
+                file LOG_FILE {
+                    change-log info;
+                    interactive-commands info;
+                    archive size 1m files 12;
+                }
+            }
+        }
+    # authorization at level notice, no log servers
+    - outcome: TESTS_FAILED
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name R1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            syslog {
+                file messages {
+                    any notice;
+                    authorization notice;
+                }
+                file LOG_FILE {
+                    change-log info;
+                    interactive-commands info;
+                    archive size 1m files 12;
+                }
+            }
+        }
+    # log servers at level warning, no authorization in a file
+    - outcome: TESTS_FAILED
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name R1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            syslog {
+                host 10.0.0.21 {
+                    any warning;
+                }
+                host 10.0.0.22 {
+                    any warning;
+                }
+                file messages {
+                    any notice;
+                }
+                file LOG_FILE {
+                    change-log info;
+                    interactive-commands info;
+                    archive size 1m files 12;
+                }
+            }
+        }
+    # no system section
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        interfaces {
+            ge-0/0/0 {
+                unit 0 {
+                    family inet {
+                        address 192.0.2.1/30;
+                    }
+                }
+            }
+            lo0 {
+                unit 0 {
+                    family inet {
+                        filter {
+                            input PROTECT_RE;
+                        }
+                        address 10.255.0.1/32;
+                    }
+                }
+            }
+        }

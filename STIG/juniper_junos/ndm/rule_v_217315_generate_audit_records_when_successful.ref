@@ -1,0 +1,36 @@
+.rule_v_217315_generate_audit_records_when_successful:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-217315 / JUNI-ND-000250 / CAT II
+                  The Juniper router must be configured to generate audit records when successful/unsuccessful attempts to logon with access privileges occur.
+
+    Check:        Review the router configuration to verify that it is compliant with this requirement. The configuration example below will log all logon attempts.
+
+                     syslog {
+                          file LOG_FILE {
+                              authorization info;
+                          }
+                      }
+
+                  Note: The parameter "any" can be in place of "authorization" as this will log everything. Also, a syslog server can be configured in addition to or in lieu of logging to a file as shown in the example below.
+
+                  system {
+                     syslog {
+                          host 10.1.58.2 {
+                              any info;
+                          }
+                      }
+                  }
+
+                  If the router is not configured to generate audit records when successful/unsuccessful attempts to logon, this is a finding.
+
+    Remediation:  Configure the router to log all logon attempts as shown in the example below.
+
+                  [edit system]
+                  set syslog file LOG_FILE authorization info
+
+                  Note: The parameter "any" can be in place of "authorization" as this will log everything. Also, a syslog server can be configured in addition to or in lieu of logging to a file as shown in the example below.
+
+                  set syslog host 10.1.58.2 any info
+
+.

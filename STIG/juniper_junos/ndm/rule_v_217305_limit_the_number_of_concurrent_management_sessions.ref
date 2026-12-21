@@ -1,0 +1,27 @@
+.rule_v_217305_limit_the_number_of_concurrent_management_sessions:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-217305 / JUNI-ND-000010 / CAT II
+                  The Juniper router must be configured to limit the number of concurrent management sessions to an organization-defined number.
+
+    Check:        Note: This requirement is not applicable to file transfer actions such as SCP and SFTP.
+
+                  Review the router configuration to determine if concurrent SSH sessions are limited as shown in the example below:
+
+                  system {
+                      services {
+                          ssh {
+                              max-sessions-per-connection 3;
+                              connection-limit 3;
+                          }
+                      }
+
+                  If the router is not configured to limit the number of concurrent sessions, this is a finding.
+
+    Remediation:  Configure the router to limit the number of concurrent sessions as shown in the example below:
+
+                  [edit system services]
+                  set ssh connection-limit 3
+                  set ssh max-sessions-per-connection 3
+
+.

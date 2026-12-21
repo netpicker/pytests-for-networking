@@ -1,0 +1,37 @@
+.rule_v_217346_generate_log_records_for_privileged_activities:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-217346 / JUNI-ND-001260 / CAT II
+                  The Juniper router must be configured to generate log records for privileged activities.
+
+    Check:        Review the router configuration to verify that it is compliant with this requirement as shown in the example configurations below.
+
+                  syslog {
+                          file LOG_FILE {
+                              change-log info;
+                              interactive-commands info;
+                          }
+                      }
+
+                  Note: The parameter "any" can be in place of "change-log" and “interactive-commands” as this will log everything. Also, a syslog server can be configured in addition to or in lieu of logging to a file as shown in the example below.
+
+                  system {
+                     syslog {
+                          host x.x.x.x {
+                              any info;
+                          }
+                      }
+
+                  If the router is not configured to generate log records for privileged activities, this is a finding.
+
+    Remediation:  Configure the router to generate log records for privileged activities as shown in the example below.
+
+                  [edit system]
+                  set syslog file LOG_FILE change-log info
+                  set syslog file LOG_FILE interactive-commands info
+
+                  Note: The parameter "any" can be in place of "change-log" and “interactive-commands” as this will log everything. Also, a syslog server can be configured in addition to or in lieu of logging to a file as shown in the example below.
+
+                  set syslog host x.x.x.x any info
+
+.

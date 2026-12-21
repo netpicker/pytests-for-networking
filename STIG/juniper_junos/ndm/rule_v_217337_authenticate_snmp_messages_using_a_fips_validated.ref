@@ -1,0 +1,68 @@
+.rule_v_217337_authenticate_snmp_messages_using_a_fips_validated:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-217337 / JUNI-ND-001120 / CAT II
+                  The Juniper router must be configured to authenticate SNMP messages using a FIPS-validated Keyed-Hash Message Authentication Code (HMAC).
+
+    Check:        Review the router configuration to verify that it is compliant with this requirement as shown in the example below.
+
+                  snmp {
+                      v3 {
+                          usm {
+                              local-engine {
+                                  user R5_NMS {
+                                      authentication-sha {
+                                          authentication-key "$8$vOiLX-Vb2oaUwsJDiHmPz3690BcSevM"; ## SECRET-DATA
+                                      }
+                                  }
+                              }
+                          }
+                          target-address NMS_HOST {
+                              address x.x.x.x;
+                              address-mask 255.255.255.0;
+                              tag-list NMS;
+                              target-parameters TP1;
+                          }
+                          target-parameters TP1 {
+                              parameters {
+                                  message-processing-model v3;
+                                  security-model usm;
+                                  security-level authentication;
+                                  security-name R5_NMS;
+                              }
+                          }
+                          notify SEND_TRAPS {
+                              type trap;
+                              tag NMS;
+                          }
+                          snmp-community index1 {
+                              security-name R5_NMS;
+                              tag NMS;
+                          }
+                      }
+                  }
+
+                  If the router is not configured to authenticate SNMP messages using a FIPS-validated HMAC, this is a finding.
+
+    Remediation:  Configure the router to authenticate SNMP messages as shown in the example below.
+
+                  [edit snmp]
+                  set v3 usm local-engine user R5_NMS authentication-sha authentication-password xxxxxxxxxx
+                  set v3 target-address NMS_HOST address x.x.x.x
+
+                  edit v3 target-address NMS_HOST
+                  [edit snmp v3 target-address NMS_HOST]
+                  set address-mask 255.255.255.0
+                  set tag-list NMS
+                  set target-parameters TP1
+                  exit
+
+                  [edit snmp]
+                  set v3 target-parameters TP1 parameters message-processing-model v3
+                  set v3 target-parameters TP1 parameters security-model usm
+                  set v3 target-parameters TP1 parameters security-name R5_NMS
+                  set v3 target-parameters TP1 parameters security-level authentication
+                  set v3 snmp-community index1 security-name R5_NMS tag NMS
+                  set v3 notify SEND_TRAPS type trap tag NMS
+
+.

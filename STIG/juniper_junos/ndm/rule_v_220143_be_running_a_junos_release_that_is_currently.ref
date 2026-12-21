@@ -1,0 +1,16 @@
+.rule_v_220143_be_running_a_junos_release_that_is_currently:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-220143 / JUNI-ND-001470 / CAT I
+                  The Juniper router must be running a Junos release that is currently supported by Juniper Networks.
+
+    Check:        Verify that the router is in compliance with this requirement by having the router administrator enter the following command: show version
+
+                  End of support dates for all Junos releases can be found at the URL listed below.
+                  https://support.juniper.net/support/eol/software/junos/
+
+                  If the Juniper router is not running a supported Junos release, this is a finding.
+
+    Remediation:  Upgrade the Juniper router to a supported release.
+
+.

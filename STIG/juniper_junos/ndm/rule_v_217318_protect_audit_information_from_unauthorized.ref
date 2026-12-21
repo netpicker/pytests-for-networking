@@ -1,0 +1,28 @@
+.rule_v_217318_protect_audit_information_from_unauthorized:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-217318 / JUNI-ND-000390 / CAT II
+                  The Juniper router must be configured to protect audit information from unauthorized deletion.
+
+    Check:        Review the router configuration to verify that it is compliant with this requirement. The configuration example below depicts a class "JR_ENGINEER" which does not permit users belonging to the class to delete files or make changes to logging parameters.
+
+                  login {
+                         class JR_ENGINEER {
+                              permissions all;
+                              deny-commands "(file delete)";
+                              deny-configuration "(system syslog)";
+                          }
+                  }
+
+                  Note: The predefined classes "Operator" and "Read-only" do not have permissions to delete files.
+
+                  If the router is not configured to protect audit information from unauthorized deletion, this is a finding.
+
+    Remediation:  Configure one or more classes as shown in the example below whose users will not be permitted to delete files or make changes to logging parameters.
+
+                  [edit system]
+                  set login class JR_ENGINEER permissions all
+                  set login class JR_ENGINEER deny-configuration "(system syslog)"
+                  set login class JR_ENGINEER deny-commands “(file delete)”
+
+.

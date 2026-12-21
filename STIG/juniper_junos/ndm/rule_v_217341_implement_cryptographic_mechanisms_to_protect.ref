@@ -1,0 +1,28 @@
+.rule_v_217341_implement_cryptographic_mechanisms_to_protect:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-217341 / JUNI-ND-001200 / CAT I
+                  The Juniper router must be configured to implement cryptographic mechanisms to protect the confidentiality of remote maintenance sessions.
+
+    Check:        Review the router configuration to verify that it is compliant with this requirement.
+
+                  system {
+                  …
+                  …
+                  …
+                      }
+                      services {
+                          ssh {
+                              protocol-version v2;
+                              ciphers aes128-cbc;
+                          }
+                      }
+
+                  If the router is not configured to implement cryptographic mechanisms to protect the confidentiality of remote maintenance sessions using a FIPS 140-2 approved algorithm, this is a finding.
+
+    Remediation:  Configure the router to implement cryptographic mechanisms to protect the confidentiality of remote maintenance sessions using a FIPS 140-2 approved algorithm as shown in the example below.
+
+                  [edit system services]
+                  set ssh ciphers aes128-cbc
+
+.

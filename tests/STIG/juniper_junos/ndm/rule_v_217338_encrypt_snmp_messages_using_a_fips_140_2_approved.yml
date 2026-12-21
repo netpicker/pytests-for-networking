@@ -1,0 +1,163 @@
+defaults:
+  devices:
+    - platform: juniper_junos
+
+tests:
+  rule_v_217338_encrypt_snmp_messages_using_a_fips_140_2_approved:
+    # SNMPv3 with SHA and AES
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        snmp {
+            location "DC1";
+            v3 {
+                usm {
+                    local-engine {
+                        user NMS {
+                            authentication-sha {
+                                authentication-key "$9$EXAMPLE6"; ## SECRET-DATA
+                            }
+                            privacy-aes128 {
+                                privacy-key "$9$EXAMPLE7"; ## SECRET-DATA
+                            }
+                        }
+                    }
+                }
+                target-address NMS_HOST {
+                    address 10.0.0.51;
+                    tag-list NMS;
+                    target-parameters TP1;
+                }
+                target-parameters TP1 {
+                    parameters {
+                        message-processing-model v3;
+                        security-model usm;
+                        security-level privacy;
+                        security-name NMS;
+                    }
+                }
+            }
+        }
+    # no privacy
+    - outcome: TESTS_FAILED
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        snmp {
+            location "DC1";
+            v3 {
+                usm {
+                    local-engine {
+                        user NMS {
+                            authentication-sha {
+                                authentication-key "$9$EXAMPLE6"; ## SECRET-DATA
+                            }
+                        }
+                    }
+                }
+                target-address NMS_HOST {
+                    address 10.0.0.51;
+                    tag-list NMS;
+                    target-parameters TP1;
+                }
+                target-parameters TP1 {
+                    parameters {
+                        message-processing-model v3;
+                        security-model usm;
+                        security-level authentication;
+                        security-name NMS;
+                    }
+                }
+            }
+        }
+    # privacy-3des
+    - outcome: TESTS_FAILED
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        snmp {
+            location "DC1";
+            v3 {
+                usm {
+                    local-engine {
+                        user NMS {
+                            authentication-sha {
+                                authentication-key "$9$EXAMPLE6"; ## SECRET-DATA
+                            }
+                            privacy-3des {
+                                privacy-key "$9$EXAMPLE7"; ## SECRET-DATA
+                            }
+                        }
+                    }
+                }
+                target-address NMS_HOST {
+                    address 10.0.0.51;
+                    tag-list NMS;
+                    target-parameters TP1;
+                }
+                target-parameters TP1 {
+                    parameters {
+                        message-processing-model v3;
+                        security-model usm;
+                        security-level privacy;
+                        security-name NMS;
+                    }
+                }
+            }
+        }
+    # security-level authentication
+    - outcome: TESTS_FAILED
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        snmp {
+            location "DC1";
+            v3 {
+                usm {
+                    local-engine {
+                        user NMS {
+                            authentication-sha {
+                                authentication-key "$9$EXAMPLE6"; ## SECRET-DATA
+                            }
+                            privacy-aes128 {
+                                privacy-key "$9$EXAMPLE7"; ## SECRET-DATA
+                            }
+                        }
+                    }
+                }
+                target-address NMS_HOST {
+                    address 10.0.0.51;
+                    tag-list NMS;
+                    target-parameters TP1;
+                }
+                target-parameters TP1 {
+                    parameters {
+                        message-processing-model v3;
+                        security-model usm;
+                        security-level authentication;
+                        security-name NMS;
+                    }
+                }
+            }
+        }
+    # SNMP not used
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name R1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            master-password {
+                password-configured;
+            }
+        }

@@ -1,0 +1,26 @@
+.rule_v_220141_send_log_data_to_at_least_two_syslog_servers:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-220141 / JUNI-ND-001440 / CAT I
+                  The Juniper router must be configured to send log data to at least two syslog servers for the purpose of forwarding alerts to the administrators and the Information System Security Officers (ISSO).
+
+    Check:        Verify that the router is configured to send logs to at least two syslog servers. The configuration should look similar to the example below:
+
+                  system {
+                     syslog {
+                          host x.x.x.x {
+                              any info;
+                          }
+                          host x.x.x.x {
+                              any info;
+                          }
+                      }
+
+                  If the router is not configured to send log data to the syslog servers, this is a finding.
+
+    Remediation:  Configure the router to send log data to the syslog servers as shown in the example below.
+
+                  set syslog host x.x.x.x any info
+                  set syslog host x.x.x.x any info
+
+.

@@ -1,0 +1,29 @@
+.rule_v_217351_support_organizational_requirements_to_conduct:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-217351 / JUNI-ND-001400 / CAT II
+                  The Juniper router must be configured to support organizational requirements to conduct backups of the configuration when changes occur.
+
+    Check:        Review the router configuration to verify that it is compliant with this requirement. The example configuration below will send the router configuration to an SCP server upon the commit command.
+
+                  system {
+                  …
+                  …
+                  …
+                      archival {
+                          configuration {
+                              transfer-on-commit;
+                              archive-sites {
+                                    "scp://scpuser@1.2.3.4:/configs" password "$9$CMJKpu1LX-bwgBIYo"; ## SECRET-DATA
+                              }
+                          }
+                      }
+                  }
+
+                  If the router is not configured to conduct backups of the configuration when changes occur, this is a finding.
+
+    Remediation:  Configure the router to send the configuration to an SCP server up a commit command as shown in the example below.
+
+                  set archival configuration transfer-on-commit archive-sites scp://scpuser@1.2.3.4:/configs" password "xxxxxxxx"
+
+.

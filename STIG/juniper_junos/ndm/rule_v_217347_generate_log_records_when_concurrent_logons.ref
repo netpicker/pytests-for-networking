@@ -1,0 +1,35 @@
+.rule_v_217347_generate_log_records_when_concurrent_logons:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-217347 / JUNI-ND-001280 / CAT II
+                  The Juniper router must be configured to generate log records when concurrent logons from different workstations occur.
+
+    Check:        Review the router configuration to verify that it is compliant with this requirement as shown in the examples below.
+
+                     syslog {
+                          file LOG_FILE {
+                              authorization info;
+                          }
+                      }
+
+                  Note: The parameter "any" can be in place of "authorization" as this will log everything. Also, a syslog server can be configured in addition to or in lieu of logging to a file as shown in the example below.
+
+                  system {
+                     syslog {
+                          host x.x.x.x {
+                              any info;
+                          }
+                      }
+
+                  If the router is not configured to generate log records when concurrent logons from different workstations occur, this is a finding.
+
+    Remediation:  Configure the router to generate log records when concurrent logons from different workstations occur as shown in the example below.
+
+                  [edit system]
+                  set syslog file LOG_FILE authorization info
+
+                  Note: The parameter "any" can be in place of authorization" as this will log everything. Also, a syslog server can be configured in addition to or in lieu of logging to a file as shown in the example below.
+
+                  set syslog host x.x.x.x any info
+
+.

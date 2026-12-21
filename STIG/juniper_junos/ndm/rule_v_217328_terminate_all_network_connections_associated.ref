@@ -1,0 +1,28 @@
+.rule_v_217328_terminate_all_network_connections_associated:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-217328 / JUNI-ND-000710 / CAT I
+                  The Juniper router must be configured to terminate all network connections associated with device management after five minutes of inactivity.
+
+    Check:        Review the router configuration to verify that all login classes have the idle-timeout value to five minutes or less as shown in the following example:
+
+                  system {
+                      …
+                      …
+                      …
+                      }
+                      login {
+                          class ADMIN {
+                              idle-timeout 5;
+                              permissions admin-control;
+                          }
+                      }
+
+                  If the router is not configured to terminate all network connections associated with a device management after five minutes of inactivity, this is a finding.
+
+    Remediation:  Set the idle timeout value to five minutes or less on all configured login classes as shown in the example below.
+
+                  [edit system login]
+                  set class ADMIN idle-timeout 5
+
+.

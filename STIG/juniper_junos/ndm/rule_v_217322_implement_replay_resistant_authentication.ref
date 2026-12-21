@@ -1,0 +1,31 @@
+.rule_v_217322_implement_replay_resistant_authentication:
+
+    STIG:         Juniper Router NDM STIG V3R2 (30 Jan 2025)
+                  V-217322 / JUNI-ND-000530 / CAT II
+                  The Juniper router must be configured to implement replay-resistant authentication mechanisms for network access to privileged accounts.
+
+    Check:        Review the router configuration to verify that SSH is configured to use FIPS-140-2 compliant HMACs as shown in the example below.
+
+                  system {
+                     …
+                     …
+                     …
+                      services {
+                          ssh {
+                              protocol-version v2;
+                              macs [hmac-sha2-256 hmac-sha2-512];
+                          }
+
+                  Note: An SSH configuration enables a server and client to authorize the negotiation of only those algorithms that are configured from the allowed list. If a remote party tries to negotiate using an algorithm that is not part of the allowed list, the request is rejected and the session is not established.
+
+                  If the router is not configured to implement replay-resistant authentication mechanisms for network access to privileged accounts, this is a finding.
+
+    Remediation:  Configure SSH to use FIPS-140-2 compliant HMACs as shown in the example below.
+
+                  [edit system services]
+                  set ssh protocol-version v2
+                  set ssh macs [hmac-sha2-256 hmac-sha2-512]
+
+                  Note: An SSH configuration enables a server and client to authorize the negotiation of only those algorithms that are configured from the allowed list. If a user tries to negotiate using an algorithm that is not part of the allowed list, the request is rejected and the session is not established.
+
+.
