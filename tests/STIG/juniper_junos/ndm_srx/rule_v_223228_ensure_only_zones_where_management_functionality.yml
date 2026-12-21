@@ -1,0 +1,264 @@
+defaults:
+  devices:
+    - platform: juniper_junos
+
+tests:
+  rule_v_223228_ensure_only_zones_where_management_functionality:
+    # ssh only in the management zone
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name SRX1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            max-configuration-rollbacks 10;
+        }
+        security {
+            zones {
+                functional-zone management {
+                    interfaces {
+                        fxp0.0;
+                    }
+                    host-inbound-traffic {
+                        system-services {
+                            ssh;
+                        }
+                    }
+                }
+                security-zone trust {
+                    interfaces {
+                        ge-0/0/1.0;
+                    }
+                }
+                security-zone untrust {
+                    interfaces {
+                        ge-0/0/0.0;
+                    }
+                }
+            }
+        }
+    # ssh on an interface of the trust zone
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name SRX1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            max-configuration-rollbacks 10;
+        }
+        security {
+            zones {
+                functional-zone management {
+                    interfaces {
+                        fxp0.0;
+                    }
+                    host-inbound-traffic {
+                        system-services {
+                            ssh;
+                        }
+                    }
+                }
+                security-zone trust {
+                    interfaces {
+                        ge-0/0/1.0 {
+                            host-inbound-traffic {
+                                system-services {
+                                    ssh;
+                                }
+                            }
+                        }
+                    }
+                }
+                security-zone untrust {
+                    interfaces {
+                        ge-0/0/0.0;
+                    }
+                }
+            }
+        }
+    # https in the management zone
+    - outcome: TESTS_FAILED
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name SRX1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            max-configuration-rollbacks 10;
+        }
+        security {
+            zones {
+                functional-zone management {
+                    interfaces {
+                        fxp0.0;
+                    }
+                    host-inbound-traffic {
+                        system-services {
+                            ssh;
+                            https;
+                        }
+                    }
+                }
+                security-zone trust {
+                    interfaces {
+                        ge-0/0/1.0;
+                    }
+                }
+                security-zone untrust {
+                    interfaces {
+                        ge-0/0/0.0;
+                    }
+                }
+            }
+        }
+    # all services in the untrust zone
+    - outcome: TESTS_FAILED
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name SRX1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            max-configuration-rollbacks 10;
+        }
+        security {
+            zones {
+                functional-zone management {
+                    interfaces {
+                        fxp0.0;
+                    }
+                    host-inbound-traffic {
+                        system-services {
+                            ssh;
+                        }
+                    }
+                }
+                security-zone trust {
+                    interfaces {
+                        ge-0/0/1.0;
+                    }
+                }
+                security-zone untrust {
+                    interfaces {
+                        ge-0/0/0.0;
+                    }
+                    host-inbound-traffic {
+                        system-services {
+                            all;
+                        }
+                    }
+                }
+            }
+        }
+    # ping, and http with except, in the management zone
+    - outcome: TESTS_FAILED
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name SRX1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            max-configuration-rollbacks 10;
+        }
+        security {
+            zones {
+                functional-zone management {
+                    interfaces {
+                        fxp0.0;
+                    }
+                    host-inbound-traffic {
+                        system-services {
+                            ssh;
+                            ping;
+                            http {
+                                except;
+                            }
+                        }
+                    }
+                }
+                security-zone trust {
+                    interfaces {
+                        ge-0/0/1.0;
+                    }
+                }
+                security-zone untrust {
+                    interfaces {
+                        ge-0/0/0.0;
+                    }
+                }
+            }
+        }
+    # no security zones: not applicable (skipped)
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name SRX1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            max-configuration-rollbacks 10;
+        }
+    # no system section: back up the device first (skipped)
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        interfaces {
+            ge-0/0/0 {
+                unit 0 {
+                    family inet {
+                        address 192.0.2.1/30;
+                    }
+                }
+            }
+        }

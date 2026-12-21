@@ -1,0 +1,113 @@
+defaults:
+  devices:
+    - platform: juniper_junos
+
+tests:
+  rule_v_223236_use_junos_12_1_x46_or_later_to_meet_the_minimum:
+    # Junos 21.4R3-S5
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name SRX1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            max-configuration-rollbacks 10;
+        }
+    # Junos 12.1X46-D10
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 12.1X46-D10.2;
+        system {
+            host-name SRX1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            max-configuration-rollbacks 10;
+        }
+    # Junos 15.1X49-D200
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 15.1X49-D200.5;
+        system {
+            host-name SRX1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            max-configuration-rollbacks 10;
+        }
+    # Junos 12.1X44-D45
+    - outcome: TESTS_FAILED
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 12.1X44-D45.2;
+        system {
+            host-name SRX1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            max-configuration-rollbacks 10;
+        }
+    # Junos 11.4R7
+    - outcome: TESTS_FAILED
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 11.4R7.5;
+        system {
+            host-name SRX1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            max-configuration-rollbacks 10;
+        }
+    # no version statement (skipped)
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        system {
+            host-name SRX1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            max-configuration-rollbacks 10;
+        }

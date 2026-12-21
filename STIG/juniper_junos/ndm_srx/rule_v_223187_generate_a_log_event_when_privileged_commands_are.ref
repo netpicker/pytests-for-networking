@@ -1,0 +1,19 @@
+.rule_v_223187_generate_a_log_event_when_privileged_commands_are:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223187 / JUSX-DM-000029 / CAT III
+                  The Juniper SRX Services Gateway must generate a log event when privileged commands are executed.
+
+    Check:        Verify the device generates a log event when privileged commands are executed.
+
+                  [edit]
+                  show system syslog
+
+                  If a valid syslog host server and the syslog file names are not configured to capture "any" facility and "any" event, this is a finding.
+
+    Remediation:  Along with the other commands that constitute a complete DoD syslog configuration, the following command must be ensure privileged commands are sent to the Syslog Server.
+
+                  [edit]
+                  set system syslog host <IP-syslog-server> any any
+
+.

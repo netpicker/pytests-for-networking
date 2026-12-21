@@ -1,0 +1,28 @@
+.rule_v_229025_use_a_centralized_authentication_server:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-229025 / JUSX-DM-000097 / CAT I
+                  The Juniper SRX Services Gateway must be configured to use a centralized authentication server to authenticate privileged users for remote and nonlocal access for device management.
+
+    Check:        Verify the Juniper SRX is configured to forward logon requests to a RADIUS or TACACS+.
+
+                  From the CLI operational mode enter:
+                  show system radius-server
+                  or
+                  show system tacplus-server
+
+                  If the Juniper SRX is not configured to use at least one RADIUS or TACACS+ server, this is a finding.
+
+    Remediation:  Configure the Juniper SRX to forward logon requests to a RADIUS or TACACS+. Remove local users configured on the device (CCI-000213) so the AAA server cannot default to using a local account.
+
+                  [edit]
+                  set system tacplus-server address <server ipaddress> port 1812 secret <shared secret>
+
+                  or
+
+                  [edit]
+                  set system radius-server address <server ipaddress> port 1812 secret <shared secret>
+
+                  Note: DOD policy is that redundant AAA servers are required to mitigate the risk of a failure of the primary AAA device.
+
+.

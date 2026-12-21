@@ -1,0 +1,24 @@
+.rule_v_223203_protect_the_loopback_interface_with_firewall:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223203 / JUSX-DM-000084 / CAT II
+                  If the loopback interface is used, the Juniper SRX Services Gateway must protect the loopback interface with firewall filters for known attacks that may exploit this interface.
+
+    Check:        If the loopback interface is not used, this is not applicable.
+
+                  Verify the loopback interface is protected by firewall filters.
+
+                  [edit]
+                  show interfaces lo0
+
+                  If the loopback interface is not configured with IPv6 and IPv4 firewall filters, this is a finding.
+
+    Remediation:  If the loopback interface is used, configure firewall filters. The following is an example of configuring a loopback address with filters on the device. It shows the format of both IPv4 and IPv6 addresses being applied to the interface. The first two commands show firewall filters being applied to the interface.
+
+                  [edit]
+                  set interfaces lo0 unit 0 family inet filter input protect_re
+                  set interfaces lo0 unit 0 family inet6 filter input protect_re-v6
+                  set interfaces lo0 unit 0 family inet address 1.1.1.250/32
+                  set interfaces lo0 unit 0 family inet6 address 2100::250/128
+
+.

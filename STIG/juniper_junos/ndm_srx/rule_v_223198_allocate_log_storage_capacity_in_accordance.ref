@@ -1,0 +1,21 @@
+.rule_v_223198_allocate_log_storage_capacity_in_accordance:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223198 / JUSX-DM-000056 / CAT II
+                  For local log files, the Juniper SRX Services Gateway must allocate log storage capacity in accordance with organization-defined log record storage requirements so that the log files do not grow to a size that causes operational issues.
+
+    Check:        To verify the file size for the local system log is set.
+
+                  [edit]
+                  show system syslog
+
+                  View the archive size setting of the local log files.
+
+                  If all local log files are not set to an organizational-defined size, this is a finding.
+
+    Remediation:  Enter the following commands in the [edit system syslog] hierarchy.
+
+                  [edit system syslog]
+                  set file <log filename> any any archive size <file size> file <number of archives>
+
+.

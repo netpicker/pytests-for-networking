@@ -1,0 +1,24 @@
+.rule_v_253900_prohibit_the_use_of_all_unnecessary:
+
+    STIG:         Juniper EX Series Switches NDM STIG V2R5 (01 Jul 2026)
+                  V-253900 / JUEX-NM-000230 / CAT I
+                  The Juniper EX switch must be configured to prohibit the use of all unnecessary and/or nonsecure functions, ports, protocols, and/or services.
+
+    Check:        Determine if the network device prohibits the use of all unnecessary and/or nonsecure functions, ports, protocols, and/or services.
+
+                  Verify unnecessary or nonsecure functions are not configured or are explicitly disabled. For example, FTP and Telnet are nonsecure. Verify these services are not enabled as in the example below:
+                  [edit system services]
+                  ftp;
+                  telnet;
+
+                  If any unnecessary or nonsecure functions are permitted, this is a finding.
+
+    Remediation:  Configure the network device to prohibit the use of all unnecessary and/or nonsecure functions, ports, protocols, and/or services.
+
+                  delete system services ftp
+                  delete system services telnet
+                  delete system services web-management
+
+                  Note: Delete other configured but unnecessary system services.
+
+.

@@ -1,0 +1,19 @@
+.rule_v_223201_record_time_stamps_for_log_records_using:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223201 / JUSX-DM-000065 / CAT II
+                  The Juniper SRX Services Gateway must record time stamps for log records using Coordinated Universal Time (UTC).
+
+    Check:        Verify the time zone is set to UTC.
+
+                  [edit]
+                  show system time-zone
+
+                  If the time zone is not set to UTC, this is a finding.
+
+    Remediation:  The following command sets the time zone to UTC.
+
+                  [edit]
+                  set system time-zone UTC
+
+.

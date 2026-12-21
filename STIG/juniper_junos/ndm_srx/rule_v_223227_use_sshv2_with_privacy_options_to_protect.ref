@@ -1,0 +1,27 @@
+.rule_v_223227_use_sshv2_with_privacy_options_to_protect:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223227 / JUSX-DM-000150 / CAT I
+                  The Juniper SRX Services Gateway must use SSHv2 with privacy options to protect the confidentiality of maintenance and diagnostic communications for nonlocal maintenance sessions using SSH.
+
+    Check:        Verify SSHv2, AES ciphers, and key-exchange commands are configured to protect confidentiality.
+
+                  [edit]
+                  show system services ssh
+
+                  If SSHv2 is not configured to use AES ciphers and key-exchange commands, this is a finding.
+
+    Remediation:  Configure SSH confidentiality options to comply with DOD requirements.
+
+                  [edit]
+                  set system services ssh protocol-version v2
+                  set system services ssh ciphers aes256-ctr
+                  set system services ssh ciphers aes192-ctr
+                  set system services ssh ciphers aes128-ctr
+                  set system services ssh macs hmac-sha2-512
+                  set system services ssh macs hmac-sha2-256
+                  set system services ssh key-exchange ecdh-sha2-nistp521
+                  set system services ssh key-exchange ecdh-sha2-nistp384
+                  set system services ssh key-exchange ecdh-sha2-nistp256
+
+.

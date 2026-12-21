@@ -1,0 +1,22 @@
+.rule_v_223205_synchronize_internal_information_system_clocks:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223205 / JUSX-DM-000094 / CAT II
+                  The Juniper SRX Services Gateway must be configured to synchronize internal information system clocks with the primary and secondary NTP servers for the network.
+
+    Check:        Verify the Juniper SRX is configured to synchronize internal information system clocks with the primary and secondary NTP sources.
+
+                  [edit]
+                  show system ntp
+
+                  If the Juniper SRX is not configured to synchronize internal information system clocks with an NTP server, this is a finding.
+
+    Remediation:  The following commands allow the device to keep time synchronized with the network. To designate a primary NTP server, add the “prefer” keyword to the server statement.
+
+                  [edit]
+                  set system ntp server <NTP-server1-IP> prefer
+                  set system ntp source-address <MGT-IP-Address>
+                  set system ntp server <NTP-server2-IP>
+                  set system ntp source-address <MGT-IP-Address>
+
+.

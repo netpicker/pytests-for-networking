@@ -1,0 +1,43 @@
+.rule_v_253891_produce_audit_records_containing_information:
+
+    STIG:         Juniper EX Series Switches NDM STIG V2R5 (01 Jul 2026)
+                  V-253891 / JUEX-NM-000140 / CAT II
+                  The Juniper EX switch must be configured to produce audit records containing information to establish where the events occurred.
+
+    Check:        Determine if the network device is configured to produce audit records containing information to establish where the events occurred.
+
+                  Junos standard event log messages are configurable for time format, inclusion of logging facility and severity levels, and format. Setting "structured-data" automatically includes "explicit-priority" and "time-format year millisecond". Verify logging is enabled.
+
+                  [edit system]
+                  syslog {
+                      host <syslog IPv4 or IPv6 address> {
+                          any info;
+                          structured-data; <<< Includes 'explicit-priority' and 'time-format'
+                      }
+                      host <syslog IPv4 or IPv6 address> {
+                          any info;
+                          explicit-priority; <<< Includes logging facility and severity in standard format
+                      }
+                      file <file name> {
+                          any info; <<< Uses only standard format
+                      }
+                      time-format year; <<< Applied only to standard format
+                  }
+                  Note: In the example, events sent to the first external syslog server include the year and time is expressed in milliseconds. The second syslog server and the file both include the year, but time is expressed in seconds.
+
+                  If the network device does not produce audit records containing information to establish where the events occurred, this is a finding.
+
+    Remediation:  Configure the network device to produce audit records containing information to establish where the events occurred.
+
+                  set system syslog host <syslog IPv4 or IPv6 address> any info
+                  set system syslog host <syslog IPv4 or IPv6 address> structured-data <<< Includes the 'explicit-priority' and 'time-format year millisecond' directives
+                  set system syslog file <file name> any info
+                  set system syslog file <file name> structured-data <<< Includes the 'explicit-priority' and 'time-format year millisecond' directives
+                  -or-
+                  set system syslog host <syslog IPv4 or IPv6 address> any info
+                  set system syslog host <syslog IPv4 or IPv6 address> explicit-priority <<< Only if log level and severity are required
+                  set system syslog file <file name> any info
+                  set system syslog file <file name> explicit-priority <<< Only if log level and severity are required
+                  set system syslog time-format year
+
+.

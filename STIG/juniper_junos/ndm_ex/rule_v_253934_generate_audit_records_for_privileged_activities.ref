@@ -1,0 +1,49 @@
+.rule_v_253934_generate_audit_records_for_privileged_activities:
+
+    STIG:         Juniper EX Series Switches NDM STIG V2R5 (01 Jul 2026)
+                  V-253934 / JUEX-NM-000570 / CAT II
+                  The Juniper EX switch must be configured to generate audit records for privileged activities or other system-level access.
+
+    Check:        Determine if the network device generates audit records for privileged activities or other system-level access.
+
+                  Junos logs all completed commands via the "interactive-commands" syslog facility and all configuration changes via "change-log". Successful and unsuccessful login attempts are logged using the "authorization" facility. Verify syslog is configured to capture these facilities using the logging level "info" or above. The lowest logging level, "any", is debug and will generate significant numbers of messages. The "any" logging facility (not to be confused with the severity level "any")  includes authorization, change-log, and interactive-commands.
+
+                  Example configuration to generate audit records for privileged activities or other system-level access.
+
+                  [edit system syslog]
+                  file <file name> {
+                      authorization info;
+                      change-log info;
+                      interactive-commands info;
+                  }
+                  host <syslog address> {
+                      any info;
+                      explicit-priority;
+                  }
+                  time-format year millisecond;
+                  Note: The time-format command supports including the year and/or the time in milliseconds (both shown for clarity). The default format does not include the year and time is recorded in seconds.
+
+                  Syslog outputs in standard format unless the "structured-data" directive is configured. Verify the "structured-data" command for all files and external syslog servers requiring that format. For example:
+
+                  [edit system syslog]
+                  host <syslog address> {
+                      authorization info;
+                      change-log info;
+                      interactive-commands info;
+                      structured-data;
+                  }
+                  file <file name> {
+                      any info;
+                      structured-data;
+                  }
+
+                  If the network device does not generate audit records for privileged activities or other system-level access, this is a finding.
+
+    Remediation:  Configure the network device to generate audit records for privileged activities or other system-level access.
+
+                  set system syslog host <syslog address> any info
+                  set system syslog host <syslog address> explicit-priority
+                  set system syslog file <file name> any info
+                  set system syslog time-format year
+
+.

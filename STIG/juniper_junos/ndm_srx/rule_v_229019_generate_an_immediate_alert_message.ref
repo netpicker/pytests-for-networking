@@ -1,0 +1,19 @@
+.rule_v_229019_generate_an_immediate_alert_message:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-229019 / JUSX-DM-000024 / CAT II
+                  The Juniper SRX Services Gateway must generate an immediate alert message to the management console for account enabling actions.
+
+    Check:        Verify the device is configured to display change-log events of severity info.
+
+                  [edit]
+                  show system syslog
+
+                  If the system is not configured to display account enabling actions on the management console, this is a finding.
+
+    Remediation:  The following commands configure the device to immediately display a message to any currently logged on administrator's console when changes are made to the configuration. This is an example method. Alerts must be sent immediately to the designated individuals (e.g., via Syslog configuration, SNMP trap, manned console message, or other events monitoring system).
+
+                  [edit]
+                  set system syslog users * change-log <info | any>
+
+.

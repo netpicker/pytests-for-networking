@@ -1,0 +1,33 @@
+.rule_v_253878_limit_the_number_of_concurrent_management_sessions:
+
+    STIG:         Juniper EX Series Switches NDM STIG V2R5 (01 Jul 2026)
+                  V-253878 / JUEX-NM-000010 / CAT II
+                  The Juniper EX switch must be configured to limit the number of concurrent management sessions to 1 or an organization-defined value.
+
+    Check:        If, based on operational needs, an organization-defined number other than "1" is used, document the value in the System Security Plan (SSP). Verify the connection limit for all enabled administrative access methods is "1" or an organizationally defined value documented in the SSP.
+
+                  SSH example:
+                  user@host> show configuration system services ssh
+
+                  connection-limit 1;
+
+                  If the device does not limit the number of concurrent management sessions to "1" or an organization-defined number, this is a finding.
+
+    Remediation:  Configure the switch to limit connection limits for all enabled administrative access methods to "1" or an organization-defined value documented in the SSP.
+
+                  1. Enter configuration mode.
+                  2. Configure enabled administrative access methods to "1" or an organizationally defined value documented in the SSP.
+                  3. Commit the configuration.
+
+                  SSH example limiting connections to 1:
+                  user@host> configure
+                  Entering configuration mode
+
+                  user@host# set system services ssh connection-limit 1
+                  or
+                  user@host# set system services ssh connection-limit <documented organizationally defined value>
+
+                  user@host# commit
+                  commit complete
+
+.

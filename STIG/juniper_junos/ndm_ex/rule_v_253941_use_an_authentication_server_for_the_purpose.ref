@@ -1,0 +1,36 @@
+.rule_v_253941_use_an_authentication_server_for_the_purpose:
+
+    STIG:         Juniper EX Series Switches NDM STIG V2R5 (01 Jul 2026)
+                  V-253941 / JUEX-NM-000640 / CAT I
+                  The Juniper EX switch must be configured to use an authentication server for the purpose of authenticating users prior to granting administrative access.
+
+    Check:        Review the network device configuration to verify the device is configured to use an authentication server as the primary source for authentication. Verify the RADIUS and/or TACACS+ server addresses.
+
+                  [edit system]
+                  radius-server {
+                      <RADIUS-1 address> secret "hashed PSK"; ## SECRET-DATA
+                      <RADIUS-2 address> secret "hashed PSK"; ## SECRET-DATA
+                  }
+                  tacplus-server {
+                      <TACPLUS-1 address> secret "hashed PSK"; ## SECRET-DATA
+                      <TACPLUS-2 address> secret "hashed PSK"; ## SECRET-DATA
+                  }
+
+                  Verify the authentication order places the external authentication server first.
+                  [edit system]
+                  authentication-order [ radius tacplus password ];
+
+                  Note: Only the global authentication order is required; all administrative access methods will honor the global setting unless configured separately.
+
+                  If the network device is not configured to use an authentication server to authenticate users prior to granting administrative access, this is a finding.
+
+    Remediation:  Configure the network device to use an authentication server.
+                  set system radius-server <RADIUS-1 address> secret "<PSK>"
+                  set system tacplus-server <TACPLUS-1 address> secret "<PSK>"
+
+                  Configure the authentication order to use the authentication server as primary source for authentication.
+                  set system authentication-order radius
+                  set system authentication-order tacplus
+                  set system authentication-order password
+
+.

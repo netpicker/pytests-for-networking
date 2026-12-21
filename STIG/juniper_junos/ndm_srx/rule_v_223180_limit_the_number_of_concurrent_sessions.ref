@@ -1,0 +1,19 @@
+.rule_v_223180_limit_the_number_of_concurrent_sessions:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223180 / JUSX-DM-000001 / CAT III
+                  The Juniper SRX Services Gateway must limit the number of concurrent sessions to a maximum of 10 or less for remote access using SSH.
+
+    Check:        Verify the Juniper SRX sets a connection-limit for the SSH protocol.
+
+                  Show system services ssh
+
+                  If the SSH connection-limit is not set to 10 or less, this is a finding.
+
+    Remediation:  Configure the SSH protocol to limit connection and sessions per connection.
+
+                  [edit]
+                  set system services ssh connection-limit 10
+                  set system services ssh max-sessions-per-connection 1
+
+.

@@ -1,0 +1,154 @@
+defaults:
+  devices:
+    - platform: juniper_junos
+
+tests:
+  rule_v_253900_prohibit_the_use_of_all_unnecessary:
+    # only ssh
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name EX1-STIG;
+            time-zone UTC;
+            authentication-order [ radius password ];
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            services {
+                ssh {
+                    root-login deny;
+                    no-tcp-forwarding;
+                    protocol-version v2;
+                    ciphers [ aes256-ctr aes192-ctr aes128-ctr ];
+                    macs [ hmac-sha2-512 hmac-sha2-256 ];
+                    key-exchange [ ecdh-sha2-nistp521 ecdh-sha2-nistp384 ecdh-sha2-nistp256 ];
+                    client-alive-count-max 3;
+                    client-alive-interval 10;
+                    connection-limit 1;
+                    rate-limit 4;
+                }
+            }
+        }
+    # web-management https only
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name EX1-STIG;
+            time-zone UTC;
+            authentication-order [ radius password ];
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            services {
+                web-management {
+                    https {
+                        system-generated-certificate;
+                    }
+                }
+                ssh {
+                    root-login deny;
+                    no-tcp-forwarding;
+                    protocol-version v2;
+                    ciphers [ aes256-ctr aes192-ctr aes128-ctr ];
+                    macs [ hmac-sha2-512 hmac-sha2-256 ];
+                    key-exchange [ ecdh-sha2-nistp521 ecdh-sha2-nistp384 ecdh-sha2-nistp256 ];
+                    client-alive-count-max 3;
+                    client-alive-interval 10;
+                    connection-limit 1;
+                    rate-limit 4;
+                }
+            }
+        }
+    # telnet and ftp
+    - outcome: TESTS_FAILED
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name EX1-STIG;
+            time-zone UTC;
+            authentication-order [ radius password ];
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            services {
+                ftp;
+                telnet;
+                ssh {
+                    root-login deny;
+                    no-tcp-forwarding;
+                    protocol-version v2;
+                    ciphers [ aes256-ctr aes192-ctr aes128-ctr ];
+                    macs [ hmac-sha2-512 hmac-sha2-256 ];
+                    key-exchange [ ecdh-sha2-nistp521 ecdh-sha2-nistp384 ecdh-sha2-nistp256 ];
+                    client-alive-count-max 3;
+                    client-alive-interval 10;
+                    connection-limit 1;
+                    rate-limit 4;
+                }
+            }
+        }
+    # web-management http
+    - outcome: TESTS_FAILED
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name EX1-STIG;
+            time-zone UTC;
+            authentication-order [ radius password ];
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            services {
+                web-management {
+                    http;
+                }
+                ssh {
+                    root-login deny;
+                    no-tcp-forwarding;
+                    protocol-version v2;
+                    ciphers [ aes256-ctr aes192-ctr aes128-ctr ];
+                    macs [ hmac-sha2-512 hmac-sha2-256 ];
+                    key-exchange [ ecdh-sha2-nistp521 ecdh-sha2-nistp384 ecdh-sha2-nistp256 ];
+                    client-alive-count-max 3;
+                    client-alive-interval 10;
+                    connection-limit 1;
+                    rate-limit 4;
+                }
+            }
+        }
+    # no system section: back up the device first (skipped)
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        interfaces {
+            ge-0/0/0 {
+                unit 0 {
+                    family inet {
+                        address 192.0.2.1/30;
+                    }
+                }
+            }
+        }

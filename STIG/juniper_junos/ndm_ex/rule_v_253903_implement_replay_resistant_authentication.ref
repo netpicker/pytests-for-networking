@@ -1,0 +1,19 @@
+.rule_v_253903_implement_replay_resistant_authentication:
+
+    STIG:         Juniper EX Series Switches NDM STIG V2R5 (01 Jul 2026)
+                  V-253903 / JUEX-NM-000260 / CAT II
+                  The Juniper EX switch must be configured to implement replay-resistant authentication mechanisms for network access to privileged accounts.
+
+    Check:        Determine if the network device implements replay-resistant authentication mechanisms for network access to privileged accounts. This requirement may be verified by demonstration, configuration review, or validated test results. This requirement may be met through use of a properly configured authentication server if the device is configured to use the authentication server.
+
+                  Verify SSH version 2 is configured for network (remote) access to privileged accounts.
+                  [edit system services ssh]
+                  protocol-version v2;
+
+                  If the network device does not implement replay-resistant authentication mechanisms for network access to privileged accounts, this is a finding.
+
+    Remediation:  Configure the network device to implement replay-resistant authentication mechanisms for network access to privileged accounts.
+
+                  set system services ssh protocol-version v2
+
+.

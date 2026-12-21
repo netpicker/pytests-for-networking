@@ -1,0 +1,18 @@
+.rule_v_223228_ensure_only_zones_where_management_functionality:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223228 / JUSX-DM-000152 / CAT II
+                  For nonlocal maintenance sessions, the Juniper SRX Services Gateway must ensure only zones where management functionality is desired have host-inbound-traffic system-services configured.
+
+    Check:        Verify only those zones where management functionality is allowed have host-inbound-traffic system-services configured and that protocols such as HTTP and HTTPS are not assigned to these zones.
+
+                  [edit]
+                  show security zones functional-zone management
+
+                  If zones configured for host-inbound-traffic system-services have protocols other than SSH configured, this is a finding.
+
+    Remediation:  Remove host-inbound-traffic systems-services option from zones not authorized for management traffic.
+
+                  Remove unauthorized protocols (e.g., HTTP, HTTPS) from management zones that are configured to allow host-inbound-traffic system-services.
+
+.

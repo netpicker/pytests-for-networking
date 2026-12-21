@@ -1,0 +1,19 @@
+.rule_v_223213_ensure_access_to_start_a_unix_level_shell_is:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223213 / JUSX-DM-000113 / CAT II
+                  The Juniper SRX Services Gateway must ensure access to start a UNIX-level shell is restricted to only the root account.
+
+    Check:        Verify each login class is configured to deny access to the UNIX shell.
+
+                  [edit]
+                  show system login
+
+                  If each configured login class is not configured to deny access to the UNIX shell, this is a finding.
+
+    Remediation:  For each login class, add the following command to the stanza.
+
+                  [edit]
+                  set system login class <class name> deny-commands "(start shell)"
+
+.

@@ -1,0 +1,33 @@
+.rule_v_229026_specify_the_order_in_which_authentication_servers:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-229026 / JUSX-DM-000098 / CAT III
+                  The Juniper SRX Services Gateway must specify the order in which authentication servers are used.
+
+    Check:        Verify a RADIUS or TACACS+ server order has been configured.
+
+                  From operational mode enter the command:
+                  show system authentication-order
+
+                  If the authentication-order for either or both RADIUS or TACACS+ server order has not been configured, this is a finding.
+
+                  If the authentication-order includes the password method, this is a finding.
+
+    Remediation:  Add an external RADIUS or TACACS+ server, and specify the port number and shared secret of the server. Remote logon using password results in a CAT 1 finding (CCI-000765) for failure to use two-factor authentication. Thus, if the account of last resort uses only password authentication, this configuration prevents remote access. DoD policy is that redundant AAA servers are required to mitigate the risk of a failure of the primary AAA device.
+
+                  [edit]
+                  set system authentication-order tacplus
+
+                  or
+
+                  [edit]
+                  set system authentication-order radius
+
+                  From operational mode enter the command:
+                  show system authentication-order
+
+                  If password is set as an option, remove this command from the configuration.
+                  [edit]
+                  delete system authentication-order password
+
+.

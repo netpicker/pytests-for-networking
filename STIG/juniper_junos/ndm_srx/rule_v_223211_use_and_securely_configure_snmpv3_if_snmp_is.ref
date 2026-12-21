@@ -1,0 +1,46 @@
+.rule_v_223211_use_and_securely_configure_snmpv3_if_snmp_is:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223211 / JUSX-DM-000111 / CAT I
+                  The Juniper SRX Services Gateway must use and securely configure SNMPv3 if SNMP is enabled.
+
+    Check:        If an SNMP stanza does not exist, this is not a finding.
+
+                  Verify SNMPv3 is enabled and configured.
+
+                  [edit]
+                  show snmp
+
+                  If versions earlier than SNMPv3 are enabled, this is a finding.
+
+    Remediation:  Enable and configure SNMPv3 and configure a trap and community string.
+
+                  [edit]
+                  set snmp location <LOCATION-NAME>
+                  set snmp v3 usm local-engine user <USER-NAME> privacy-AES128 authentication-sha256
+                  set snmp v3 vacm security-to-group security-model usm security-name <SECURITY-NAME> group <GROUP-NAME>
+                  set snmp v3 vacm access group <GROUP-NAME> default-context-prefix security-model usm
+                  security-level privacy read-view all
+                  set snmp v3 vacm access group <GROUP-NAME> default-context-prefix security-model usm
+                  security-level privacy notify-view all
+                  set snmp v3 target-address <target-address-name> tag-list <SNMP-trap-receiver>
+                  set snmp v3 target-address <TARGER-ADDRESS-NAME> target-parameters <PARMS-NAME>
+                  set snmp v3 target-parameters <PARMS-NAME> parameters message-processing-model v3
+                  set snmp v3 target-parameters <PARMS-NAME> parameters security-model usm
+                  set snmp v3 target-parameters <PARMS-NAME> parameters security-level privacy
+                  set snmp v3 target-parameters <PARMS-NAME> parameters security-name <SECURITY-NAME>
+                  set snmp v3 target-parameters <PARMS-NAME> notify-filter device-traps
+                  set snmp v3 notify <SNMP-TRAPS> type trap
+                  set snmp v3 notify <SNMP-TRAPS> tag <SNMP-TRAP-RECEIVER>
+                  set snmp v3 notify-filter device-traps oid jnxChassisTraps include
+                  set snmp v3 notify-filter device-traps oid jnxChassisOKTraps include
+                  set snmp v3 notify-filter device-traps oid system include
+                  set snmp v3 notify-filter device-traps oid .1 include
+                  set snmp v3 notify-filter device-traps oid snmpMIBObjects include
+                  set snmp engine-id use-mac-address
+                  set snmp view all oid .1 include
+                  set snmp view all oid system include
+                  set snmp view all oid jnxBoxAnatomy include
+                  set snmp view all oid snmpMIBObjects include
+
+.

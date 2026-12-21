@@ -1,0 +1,22 @@
+.rule_v_223216_implement_replay_resistant_authentication:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223216 / JUSX-DM-000124 / CAT II
+                  The Juniper SRX Services Gateway must implement replay-resistant authentication mechanisms for network access to privileged accounts.
+
+    Check:        Verify SSH is configured to use a replay-resistant authentication mechanism.
+
+                  [edit]
+                  show system services ssh
+
+                  If SSH is not configured to use the MAC authentication protocol, this is a finding.
+
+    Remediation:  Configure SSH to use a replay-resistant authentication mechanism. The following is an example stanza.
+
+                  [edit]
+                  set system services ssh macs hmac-sha2-512
+                  set system services ssh macs hmac-sha2-256
+                  set system services ssh macs hmac-sha1
+                  set system services ssh macs hmac-sha1-96
+
+.

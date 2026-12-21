@@ -1,0 +1,22 @@
+.rule_v_229027_detect_the_addition_of_components_and_issue:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-229027 / JUSX-DM-000099 / CAT III
+                  The Juniper SRX Services Gateway must detect the addition of components and issue a priority 1 alert to the ISSM and SA, at a minimum.
+
+    Check:        Verify SNMP is configured to capture chassis and device traps. If Syslog or a console method is used, verify that method instead.
+
+                  [edit]
+                  show snmp v3
+
+                  If an immediate alert is not sent via SNMPv3 or another method, this is a finding.
+
+    Remediation:  Update the SNMP configuration with the following device trap settings. This is an example method. Alerts must be sent immediately to the designated individuals (e.g., via Syslog configuration, SNMP trap, manned console message, or other events monitoring system).
+
+                  set snmp v3 notify-filter device-traps oid jnxChassisTraps include
+                  set snmp v3 notify-filter device-traps oid jnxChassisOKTraps include
+                  set snmp v3 notify-filter device-traps oid system include
+                  set snmp v3 notify-filter device-traps oid .1 include
+                  set snmp v3 notify-filter device-traps oid
+
+.

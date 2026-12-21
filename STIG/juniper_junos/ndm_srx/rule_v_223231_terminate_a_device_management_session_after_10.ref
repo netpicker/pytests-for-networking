@@ -1,0 +1,23 @@
+.rule_v_223231_terminate_a_device_management_session_after_10:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223231 / JUSX-DM-000156 / CAT II
+                  The Juniper SRX Services Gateway must terminate a device management session after 10 minutes of inactivity, except to fulfill documented and validated mission requirements.
+
+    Check:        Verify idle-timeout is set for 10 minutes.
+
+                  [edit]
+                  show system login
+
+                  If a timeout value of 10 or less is not set for each class, this is a finding.
+
+    Remediation:  Configure all login classes with an idle timeout value.
+
+                  [edit]
+                  set system login-class <class name> idle-timeout 10
+
+                  All users must be set to a login-class; however, to ensure that the CLI is set to a default timeout value, enter the following in operational mode:
+
+                  set cli idle-timeout 10
+
+.

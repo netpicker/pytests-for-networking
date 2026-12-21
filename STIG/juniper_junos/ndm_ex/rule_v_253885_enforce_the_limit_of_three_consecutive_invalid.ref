@@ -1,0 +1,24 @@
+.rule_v_253885_enforce_the_limit_of_three_consecutive_invalid:
+
+    STIG:         Juniper EX Series Switches NDM STIG V2R5 (01 Jul 2026)
+                  V-253885 / JUEX-NM-000080 / CAT II
+                  The Juniper EX switch must be configured to enforce the limit of three consecutive invalid logon attempts for any given user, after which time it must block any login attempt for that user for 15 minutes.
+
+    Check:        Juniper switches maintain the number of failed login attempts per user until the session is restarted or, if lockout-period is configured, until the next successful login. If the permissible number of failed login attempts is reached, the switch prevents logging in for the duration of the lockout-period (1..43200 minutes) regardless whether the account is locally or externally authenticated and across all management access methods (e.g., local console and SSH).
+
+                  Review the device configuration to verify that it enforces the limit of three consecutive invalid logon attempts before introducing a 15 minute lockout period.
+
+                  [edit system login]
+                  retry-options {
+                      tries-before-disconnect 3;
+                      lockout-period 15;
+                  }
+
+                  If the device is not configured to enforce the limit of three consecutive invalid logon attempts before introducing a 15-minute block on subsequent login attempts, this is a finding.
+
+    Remediation:  Configure the network device to enforce the limit of three consecutive invalid logon attempts and to block subsequent login attempts for 15 minutes.
+
+                  set system login retry-options tries-before-disconnect 3
+                  set system login retry-options lockout-period 15
+
+.

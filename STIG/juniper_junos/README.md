@@ -15,8 +15,8 @@ SSH MAC and cipher lists). The rules parse the configuration the way Junos appli
 
 49 rules: 44 checked from the configuration, 5 manual (skipped with "manual check: …"). 7 rules are CAT I (`high`).
 
-The Juniper SRX Services Gateway NDM STIG and the Juniper EX Switches NDM STIG are separate STIGs, not covered
-here.
+The Juniper EX Series Switches NDM STIG (module `ndm_ex`) and the Juniper SRX Services Gateway NDM STIG (module
+`ndm_srx`) are described [below](#juniper-ex-series-switches-ndm-stig).
 
 ## Settings to review
 
@@ -62,3 +62,111 @@ here.
 V-217332 (log storage capacity), V-217349 (locally developed list of auditable events), V-217351 (configuration
 backups: Netpicker backups don't show in the configuration), V-217352 (DoD-approved certificate authority),
 V-220143 (Junos release supported by Juniper).
+
+# Juniper EX Series Switches NDM STIG
+
+Netpicker rules for the **Juniper EX Series Switches NDM STIG, Version 2, Release 5** (benchmark date 01 Jul 2026,
+DISA package `U_Juniper_EX_Switches_Y26M07_STIG.zip`), module `ndm_ex`, platform `juniper_junos`. They read
+`show configuration` and parse it the same way as the Router NDM rules (apply-groups, `inactive:`, comments).
+The package also holds the EX L2S and RTR STIGs, not covered here.
+
+55 rules: 50 checked from the configuration, 5 manual. 13 rules are CAT I (`high`).
+
+## Settings to review
+
+| Constant                 | Rules | Default | Meaning |
+|--------------------------|-------|---------|---------|
+| `CONNECTION_LIMIT_MAX`   | V-253878 | `1` | SSH (and NETCONF over SSH) connection-limit: 1 or the value documented in the SSP |
+| `AUTHORIZED_CLASSES`     | V-253896 | `('super-user', 'audit-admin')` | login classes allowed to change `system syslog` |
+| `AUTHORIZED_CLASSES`     | V-253897, -898, -899, -922, -940 | `('super-user',)` | login classes allowed to run `file delete`, `clear log`, `request system software` |
+| `ACCOUNT_OF_LAST_RESORT` | V-253901 | `None` | the one local account allowed; `None` accepts any one account |
+| `PROHIBITED`             | V-253900 | `finger`, `telnet`, `xnm-clear-text`, `ftp`, `tftp-server` | add services the site doesn't need |
+| `IDLE_TIMEOUT_MAX`       | V-253913 | `5` | minutes |
+| `MANAGEMENT_INTERFACES`  | V-253884, -930 | `me0`, `em0`, `fxp0`, `vme`, `lo0` | interfaces whose input filters are checked |
+| `ALGORITHMS`             | V-253926 | `md5`, `sha1`, `sha256` | NTP key types (MD5 is in the STIG's example) |
+| `FIPS_CIPHERS`, `FIPS_MACS`, `FIPS_KEY_EXCHANGE`, `FIPS_AUTHENTICATION` | V-253911, -925, -928, -929 | AES, SHA-2 MACs, ECDH, SHA | accepted algorithms |
+
+## Where the rules differ from the STIG check text
+
+- Role rules (V-253883, -916, -923, -947): every login user needs a class that is predefined or defined under
+  `system login class`; whether the permissions fit the organization is not checked.
+- Login class rules (V-253896 to -899, -922, -940) work like the Router ones: `system syslog` changes, `file
+  delete`, `clear log` (permission `clear`) and `request system software add`.
+- V-253889 to -894 (content of the audit records): Junos messages carry type, time, place, source, outcome and
+  user; the rules pass when a syslog file or host logs `any` at level info or more.
+- V-253884, -930: an input filter on a management interface or lo0 (family inet) must accept SSH only from
+  management addresses, and police traffic with a defined policer; V-253930 also needs SSH `connection-limit` and
+  `rate-limit`. Family inet6 is not checked.
+- V-253901: also fails on SSH `root-login allow` or `deny-password`; not set is the Junos default `deny`.
+- V-253909: needs `minimum-character-changes` 8 (`minimum-changes` counts character sets, not positions).
+- V-253910, -911: fail on password `format md5`/`des` and MD5/DES hashes; V-253911 also needs SSH `ciphers`,
+  `macs` and `key-exchange` set to FIPS algorithms. `system rng` is not checked.
+- V-253914: fails on `world-readable` syslog archives (Junos default is not world-readable).
+- V-253918: needs a syslog host; the organization's storage requirement is not checked.
+- V-253919: passes with `chassis disk-partition /var` levels high and full, or `snmp health-monitor`.
+- V-253929: checks SSH ciphers and key exchange only; SNMP is covered by V-253925 and -928.
+- V-253941: `authentication-order` must start with `radius` or `tacplus` with a server of that method (one is
+  enough; V-253944 requires two syslog servers).
+
+## Manual checks
+
+V-253939 (locally developed list of auditable events), V-253942 (configuration backups), V-253943 (DoD-approved
+certificate authority), V-253945 (Junos release supported by Juniper), V-253946 (changing the account of last
+resort password when administrators leave).
+
+# Juniper SRX Services Gateway NDM STIG
+
+Netpicker rules for the **Juniper SRX Services Gateway NDM STIG, Version 3, Release 3** (benchmark date 30 Jan
+2025, DISA package `U_Juniper_SRX_SG_Y25M01_STIG.zip`), module `ndm_srx`, platform `juniper_junos`. Same parsing as
+the Router and EX rules. The package also holds the SRX ALG, IDPS and VPN STIGs, not covered here.
+
+68 rules: 64 checked from the configuration, 4 manual. 8 rules are CAT I (`high`).
+
+## Settings to review
+
+| Constant                 | Rules | Default | Meaning |
+|--------------------------|-------|---------|---------|
+| `CONNECTION_LIMIT_MAX`   | V-223180 | `10` | SSH connection-limit |
+| `RATE_LIMIT_MAX`         | V-223234 | `4` | SSH connections per minute |
+| `AUTHORIZED_CLASSES`     | V-229021 | `('super-user', 'audit-admin')` | login classes allowed to change `system syslog` |
+| `AUTHORIZED_CLASSES`     | V-223202, V-223213 | `('super-user',)`, `()` | classes allowed to install software, to start a shell |
+| `ACCOUNT_OF_LAST_RESORT` | V-223215 | `None` | the documented account of last resort; `None` accepts any one account |
+| `IDLE_TIMEOUT_MAX`       | V-223231 | `10` | minutes |
+| `ROLLBACKS_MIN`          | V-223204 | `5` | organization-defined number of rollbacks |
+| `ALLOWED_SERVICES`, `MANAGEMENT_ZONES` | V-223228 | `('ssh',)`, `None` | host-inbound system-services allowed, and the zones that may have them |
+| `SYSTEM_OPTIONS`, `INTERNET_OPTIONS` | V-223233 | the STIG's fix | required DoS settings |
+| `PROHIBITED`             | V-223208 | `finger`, `telnet`, `xnm-clear-text`, `ftp`, `tftp-server` | add what the PPSM CAL doesn't allow |
+| `CHASSIS_OIDS`           | V-229027 | `jnxChassisTraps`, `.1` | notify-filter OIDs that send chassis traps |
+| `FIPS_MACS`, `FIPS_CIPHERS`, `FIPS_KEY_EXCHANGE`, `STRONG_AUTHENTICATION` | V-223225, -227, -224 | SHA-2 MACs, AES, ECDH, SHA-256+ | accepted algorithms |
+
+## Where the rules differ from the STIG check text
+
+- Syslog host rules: V-223181 to -184, -192, -193 need a syslog host with `change-log` (or `any`) at info;
+  V-223194 a host with `any info`; V-223187, -191, -195, -196, -197 a host with `any any`, as the check text says
+  (local files are checked by V-229023).
+- Console rules: V-223199, V-229028 need `system syslog user` with `daemon critical`, V-229022 `daemon alert`,
+  V-229019 `change-log info`; V-229015 to -018 need `change-log info` to a user, a host and a file.
+- V-223186: users need a class defined under `system login class`; only the template user `remote` may have the
+  predefined `unauthorized`.
+- V-223188: only `tries-before-disconnect` 3 or fewer (no lockout period in this STIG).
+- V-223198: every local syslog file needs an `archive size`; the size itself is not checked.
+- V-223203: each family configured on lo0 unit 0 needs a defined input filter; skips when lo0 is not configured.
+- V-223204: Junos keeps 49 rollbacks when `max-configuration-rollbacks` is not set.
+- V-223206, V-229024: a RADIUS or TACACS+ server; V-229025 also needs `authentication-order` to start with it;
+  V-229026 fails when `authentication-order` includes `password`.
+- V-223211, -224, -226: SNMPv1/v2c (`community`, `trap-group`) fails; V-223224 needs `authentication-sha256` or
+  stronger; skip when SNMP is not configured.
+- V-223212: not setting `root-login` passes (Junos default `deny`).
+- V-223213: no login user may run `start shell` (permission `all` or `shell` without a matching deny).
+- V-223216: needs SSH `macs` set; V-223225 checks that they are FIPS-validated, so `hmac-sha1` from the
+  V-223216 fix fails there.
+- V-223218: `change-type character-sets` must be set explicitly.
+- V-223223: password `format` `sha256` or `sha512` (not set is SHA-2).
+- V-223228: system-services other than SSH, or `all`, fail in every zone and zone interface.
+- V-223236: reads the release from the `version` statement of the configuration (12.1X46 or later).
+- V-229027: passes only on SNMPv3 chassis traps; sites that alert on component changes another way fail.
+
+## Manual checks
+
+V-223207 (DoD-approved PKI), V-223235 (service redundancy, required only by organization policy), V-229014
+(organization-defined triggers for automated logout), V-229029 (users authorized to view the logs).

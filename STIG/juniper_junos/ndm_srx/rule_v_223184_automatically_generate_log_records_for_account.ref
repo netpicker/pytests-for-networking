@@ -1,0 +1,36 @@
+.rule_v_223184_automatically_generate_log_records_for_account:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223184 / JUSX-DM-000018 / CAT II
+                  For local accounts created on the device, the Juniper SRX Services Gateway must automatically generate log records for account removal events.
+
+    Check:        Verify the device logs change-log events of severity info or any to an external syslog server.
+
+                  [edit]
+                  show system syslog
+
+                  host <syslog server address> {
+                    any <info | any>;
+                    source-address <device address>;
+                  }
+
+                  -OR-
+
+                  host <syslog server address> {
+                    change-log <info | any>;
+                    source-address <device address>;
+                  }
+
+                  If an external syslog host is not configured to log facility change-log severity <info | any>, or configured for facility any severity <info | any>, this is a finding.
+
+    Remediation:  Configure at least one external syslog host is configured to log facility change-log or any, and severity info or any.
+
+                  [edit system syslog]
+                  set host <syslog server address> any <info | any>
+
+                   -OR-
+
+                  [edit]
+                  set host <syslog server address> change-log <info | any>
+
+.

@@ -1,0 +1,21 @@
+.rule_v_229028_generate_an_alarm_or_send_an_alert_message:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-229028 / JUSX-DM-000106 / CAT II
+                  The Juniper SRX Services Gateway must generate an alarm or send an alert message to the management console when a component failure is detected.
+
+    Check:        Verify the system Syslog has been configured to display an alert on the console for the emergency and critical levels of the daemon facility.
+
+                  [edit]
+                  show system syslog
+
+                  If the system is not configured to generate a system alert message when a component failure is detected, this is a finding.
+
+    Remediation:  The following commands configure syslog to immediately display any emergency level or daemon alert events to the management console. The message will display on any currently logged on administrator's console.
+
+                  [edit]
+                  set system syslog user * any emergency
+                  set system syslog user * daemon critical
+                  set system syslog user * daemon alert
+
+.

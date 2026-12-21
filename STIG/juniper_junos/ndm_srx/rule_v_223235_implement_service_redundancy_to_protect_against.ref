@@ -1,0 +1,30 @@
+.rule_v_223235_implement_service_redundancy_to_protect_against:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223235 / JUSX-DM-000164 / CAT III
+                  The Juniper SRX Services Gateway must implement service redundancy to protect against or limit the effects of common types of Denial of Service (DoS) attacks on the device itself.
+
+    Check:        If service redundancy is not required by the organization's policy, this is not a finding.
+
+                  Verify the configuration is working properly:
+
+                  [edit]
+                  show chassis cluster interfaces command.
+
+                  If service redundancy is not configured, this is a finding.
+
+    Remediation:  Interfaces can be monitored by a redundancy group for automatic failover to another node. Assign a weight to the interface to be monitored.
+
+                  This configuration is an extremely complex configuration. Consult the vendor documentation.
+
+                  Set the chassis cluster node ID and cluster ID.
+                  Configure the chassis cluster management interface.
+                  Configure the chassis cluster fabric.
+                  Configure the chassis cluster redundancy group
+                  Specify the interface to be monitored by a redundancy group.
+
+                  Specify the interface to be monitored by a redundancy group. Example:
+                  [edit]
+                  set chassis cluster redundancy-group 1 interface-monitor ge-6/0/2 weight 255
+
+.

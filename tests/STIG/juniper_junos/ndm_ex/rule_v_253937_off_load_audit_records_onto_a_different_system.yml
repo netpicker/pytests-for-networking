@@ -1,0 +1,139 @@
+defaults:
+  devices:
+    - platform: juniper_junos
+
+tests:
+  rule_v_253937_off_load_audit_records_onto_a_different_system:
+    # two syslog hosts
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name EX1-STIG;
+            time-zone UTC;
+            authentication-order [ radius password ];
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            syslog {
+                user * {
+                    any emergency;
+                    daemon critical;
+                    change-log info;
+                }
+                host 10.0.0.21 {
+                    any any;
+                    source-address 10.0.0.1;
+                    structured-data;
+                }
+                host 10.0.0.22 {
+                    any any;
+                    source-address 10.0.0.1;
+                }
+                file messages {
+                    any info;
+                    authorization info;
+                    archive size 10m files 10;
+                }
+                file account-actions {
+                    change-log any;
+                    interactive-commands any;
+                    archive size 1m files 12;
+                }
+                time-format year millisecond;
+            }
+        }
+    # one syslog host
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name EX1-STIG;
+            time-zone UTC;
+            authentication-order [ radius password ];
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            syslog {
+                user * {
+                    any emergency;
+                    daemon critical;
+                    change-log info;
+                }
+                host 10.0.0.21 {
+                    any any;
+                    source-address 10.0.0.1;
+                    structured-data;
+                }
+                file messages {
+                    any info;
+                    authorization info;
+                    archive size 10m files 10;
+                }
+                file account-actions {
+                    change-log any;
+                    interactive-commands any;
+                    archive size 1m files 12;
+                }
+                time-format year millisecond;
+            }
+        }
+    # no syslog host
+    - outcome: TESTS_FAILED
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name EX1-STIG;
+            time-zone UTC;
+            authentication-order [ radius password ];
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            syslog {
+                user * {
+                    any emergency;
+                    daemon critical;
+                    change-log info;
+                }
+                file messages {
+                    any info;
+                    authorization info;
+                    archive size 10m files 10;
+                }
+                file account-actions {
+                    change-log any;
+                    interactive-commands any;
+                    archive size 1m files 12;
+                }
+                time-format year millisecond;
+            }
+        }
+    # no system section: back up the device first (skipped)
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        interfaces {
+            ge-0/0/0 {
+                unit 0 {
+                    family inet {
+                        address 192.0.2.1/30;
+                    }
+                }
+            }
+        }

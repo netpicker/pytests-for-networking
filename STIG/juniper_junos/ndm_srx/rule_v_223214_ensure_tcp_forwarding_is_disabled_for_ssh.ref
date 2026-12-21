@@ -1,0 +1,19 @@
+.rule_v_223214_ensure_tcp_forwarding_is_disabled_for_ssh:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223214 / JUSX-DM-000114 / CAT II
+                  The Juniper SRX Services Gateway must ensure TCP forwarding is disabled for SSH to prevent unauthorized access.
+
+    Check:        Use the CLI to view this setting for disabled for SSH.
+
+                  [edit]
+                  show system services ssh
+
+                  If TCP forwarding is not disabled for the root user, this is a finding.
+
+    Remediation:  From the configuration mode, enter the following commands to disable TCP forwarding for the SSH protocol.
+
+                  [edit]
+                  set system services ssh no-tcp-forwarding
+
+.

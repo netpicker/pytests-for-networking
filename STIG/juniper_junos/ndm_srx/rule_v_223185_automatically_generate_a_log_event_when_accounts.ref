@@ -1,0 +1,20 @@
+.rule_v_223185_automatically_generate_a_log_event_when_accounts:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223185 / JUSX-DM-000023 / CAT II
+                  The Juniper SRX Services Gateway must automatically generate a log event when accounts are enabled.
+
+    Check:        Verify the device is configured to display change-log events of severity info.
+
+                  [edit]
+                  show system syslog
+
+                  If the system is not configured to generate a log record when account enabling actions occur, this is a finding.
+
+    Remediation:  The following commands configure the device to immediately display a message to any currently logged on administrator's console when changes are made to the configuration.
+
+                  [edit]
+                  set system syslog host <IP-syslog-server> any any
+                  set system syslog file account-actions change-log any any
+
+.

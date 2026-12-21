@@ -1,0 +1,41 @@
+.rule_v_253935_generate_audit_records_showing_starting_and_ending:
+
+    STIG:         Juniper EX Series Switches NDM STIG V2R5 (01 Jul 2026)
+                  V-253935 / JUEX-NM-000580 / CAT II
+                  The Juniper EX switch must be configured to generate audit records showing starting and ending time for administrator access to the system.
+
+    Check:        Determine if the network device generates audit records showing starting and ending time for administrator access to the system.
+
+                  Junos logs all logon attempts via the "authorization" syslog facility. Verify logging level "any info" or "authorization info" is configured. Time stamps are created for every log entry, both successful and failed logon attempts, and logout.
+
+                  [edit system syslog]
+                  file <file name> {
+                      any info;
+                  }
+                  host <external syslog address> {
+                      any info;
+                  }
+                  time-format year millisecond;
+
+                  Syslog outputs in standard format unless the "structured-data" directive is configured. Verify the "structured-data" command for all files and external syslog servers requiring that format. For example:
+
+                  [edit system syslog]
+                  host <syslog address> {
+                      change-log info;
+                      interactive-commands info;
+                      structured-data;
+                  }
+                  file <file name> {
+                      any info;
+                      structured-data;
+                  }
+
+                  If the network device does not generate audit records showing starting and ending time for administrator access to the system, this is a finding.
+
+    Remediation:  Configure the network device to generate audit records showing starting and ending time for administrator access to the system.
+
+                  set system syslog file <file name> any info
+                  set system syslog host <external syslog address> any info
+                  set system syslog time-format year
+
+.

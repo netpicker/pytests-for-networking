@@ -1,0 +1,30 @@
+.rule_v_253910_only_store_cryptographic_representations:
+
+    STIG:         Juniper EX Series Switches NDM STIG V2R5 (01 Jul 2026)
+                  V-253910 / JUEX-NM-000330 / CAT I
+                  The Juniper EX switch must be configured to only store cryptographic representations of passwords.
+
+    Check:        Review the network device’s files using a text editor or a database tool that allows viewing data stored in database tables. Determine if password strings are readable/discernable.
+
+                  Determine if the network device, and any associated authentication servers, enforce only storing cryptographic representations of passwords. Verify that databases, configuration files, and log files have encrypted representations of all passwords, and that no password strings are readable/discernable. Potential locations include the local file system where configurations and events are stored, or in a network device related database table. Also identify if the network device uses the MD5 hashing algorithm to create password hashes.
+
+                  By default, Junos uses SHA-512 as the password hashing algorithm to save only hashed representations of passwords. Verify the hashing algorithm at [edit system login password] format.
+
+                  [edit system login password]
+                  :
+                  format sha512;
+
+                  If the network device, or any associated authentication servers, stores unencrypted (clear text) representations of passwords, this is a finding.
+
+                  If the network device uses MD5 hashing algorithm to create password hashes, this is a finding.
+
+    Remediation:  Configure the network device, and any associated authentication servers, to store all passwords using cryptographic representations.
+
+                  set system login password format <sha-256|sha-512>
+                  Note: Although Junos supports the SHA-1 hashing algorithm, it is included only for backwards compatibility when restoring a previous configuration from an older version.
+
+                  Configure all associated databases, configuration files, and log files to use only encrypted representations of passwords, and that no password strings are readable/discernable.
+
+                  Potential locations include the local file system where configurations and events are stored, or in a network device-related database table.
+
+.

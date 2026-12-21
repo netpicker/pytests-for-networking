@@ -1,0 +1,25 @@
+.rule_v_223226_securely_configure_snmpv3_with_privacy_options:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223226 / JUSX-DM-000149 / CAT I
+                  The Juniper SRX Services Gateway must securely configure SNMPv3 with privacy options to protect the confidentiality of nonlocal maintenance and diagnostic communications using SNMP.
+
+    Check:        Verify SNMPv3 is configured with privacy options.
+
+                  [edit]
+                  show snmp v3
+
+                  If SNMPv3 is not configured using AES, and other privacy options are not configured, this is a finding.
+
+    Remediation:  Configure SNMP to use version 3 with privacy options. The following is an example.
+
+                  [edit]
+                  set snmp location <NAME>
+                  set snmp v3 usm local-engine user <NAME> privacy-AES128
+                  set snmp v3 vacm security-to-group security-model usm security-name <NAME> group <NAMEGROUP>
+                  set snmp v3 vacm access group <NAME-GROUP> default-context-prefix security-model usm
+                  security-level privacy read-view all
+                  set snmp v3 vacm access group <NAME-GROUP> default-context-prefix security-model usm
+                  security-level privacy notify-view all
+
+.

@@ -1,0 +1,28 @@
+.rule_v_229023_continue_to_queue_log_records_locally:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-229023 / JUSX-DM-000061 / CAT II
+                  In the event that communications with the events server is lost, the Juniper SRX Services Gateway must continue to queue log records locally.
+
+    Check:        Verify logging has been enabled and configured to capture to local log files in case connection with the primary and secondary log servers is lost.
+
+                  [edit]
+                  show system syslog
+
+                  If local log files are not configured to capture events, this is a finding.
+
+    Remediation:  The following example commands configure local backup files to capture DOD-defined auditable events.
+
+                  [edit]
+                  set system syslog file messages any info
+                  set system syslog file messages authorization none
+                  set system syslog file messages interactive-commands none
+                  set system syslog file messages daemon none
+                  set system syslog file User-Auth authorization any
+                  set system syslog file interactive-commands interactive-commands any
+                  set system syslog file processes daemon any
+                  set system syslog file account-actions change-log any any
+                  set file account-actions match "system login user"
+                  set system syslog console any any
+
+.

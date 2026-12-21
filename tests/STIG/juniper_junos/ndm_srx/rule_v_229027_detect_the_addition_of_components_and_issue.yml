@@ -1,0 +1,246 @@
+defaults:
+  devices:
+    - platform: juniper_junos
+
+tests:
+  rule_v_229027_detect_the_addition_of_components_and_issue:
+    # notify with device-traps filter including jnxChassisTraps
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name SRX1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            max-configuration-rollbacks 10;
+        }
+        snmp {
+            location DC1-ROW4;
+            v3 {
+                usm {
+                    local-engine {
+                        user NMS {
+                            authentication-sha256 {
+                                authentication-key "$9$EXAMPLE5"; ## SECRET-DATA
+                            }
+                            privacy-aes128 {
+                                privacy-key "$9$EXAMPLE6"; ## SECRET-DATA
+                            }
+                        }
+                    }
+                }
+                target-address NMS1 {
+                    address 10.0.0.41;
+                    tag-list SNMP-TRAP-RECEIVER;
+                    target-parameters NMS-PARAMS;
+                }
+                target-parameters NMS-PARAMS {
+                    parameters {
+                        message-processing-model v3;
+                        security-model usm;
+                        security-level privacy;
+                        security-name NMS;
+                    }
+                    notify-filter device-traps;
+                }
+                notify SNMP-TRAPS {
+                    type trap;
+                    tag SNMP-TRAP-RECEIVER;
+                }
+                notify-filter device-traps {
+                    oid jnxChassisTraps include;
+                    oid jnxChassisOKTraps include;
+                }
+            }
+        }
+    # notify-filter includes .1
+    - outcome: OK
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name SRX1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            max-configuration-rollbacks 10;
+        }
+        snmp {
+            location DC1-ROW4;
+            v3 {
+                usm {
+                    local-engine {
+                        user NMS {
+                            authentication-sha256 {
+                                authentication-key "$9$EXAMPLE5"; ## SECRET-DATA
+                            }
+                            privacy-aes128 {
+                                privacy-key "$9$EXAMPLE6"; ## SECRET-DATA
+                            }
+                        }
+                    }
+                }
+                target-address NMS1 {
+                    address 10.0.0.41;
+                    tag-list SNMP-TRAP-RECEIVER;
+                    target-parameters NMS-PARAMS;
+                }
+                target-parameters NMS-PARAMS {
+                    parameters {
+                        message-processing-model v3;
+                        security-model usm;
+                        security-level privacy;
+                        security-name NMS;
+                    }
+                    notify-filter device-traps;
+                }
+                notify SNMP-TRAPS {
+                    type trap;
+                    tag SNMP-TRAP-RECEIVER;
+                }
+                notify-filter device-traps {
+                    oid .1 include;
+                }
+            }
+        }
+    # notify-filter without chassis traps
+    - outcome: TESTS_FAILED
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name SRX1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            max-configuration-rollbacks 10;
+        }
+        snmp {
+            location DC1-ROW4;
+            v3 {
+                usm {
+                    local-engine {
+                        user NMS {
+                            authentication-sha256 {
+                                authentication-key "$9$EXAMPLE5"; ## SECRET-DATA
+                            }
+                            privacy-aes128 {
+                                privacy-key "$9$EXAMPLE6"; ## SECRET-DATA
+                            }
+                        }
+                    }
+                }
+                target-address NMS1 {
+                    address 10.0.0.41;
+                    tag-list SNMP-TRAP-RECEIVER;
+                    target-parameters NMS-PARAMS;
+                }
+                target-parameters NMS-PARAMS {
+                    parameters {
+                        message-processing-model v3;
+                        security-model usm;
+                        security-level privacy;
+                        security-name NMS;
+                    }
+                    notify-filter device-traps;
+                }
+                notify SNMP-TRAPS {
+                    type trap;
+                    tag SNMP-TRAP-RECEIVER;
+                }
+                notify-filter device-traps {
+                    oid jnxChassisOKTraps include;
+                }
+            }
+        }
+    # no notify
+    - outcome: TESTS_FAILED
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name SRX1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            max-configuration-rollbacks 10;
+        }
+        snmp {
+            location DC1-ROW4;
+            v3 {
+                usm {
+                    local-engine {
+                        user NMS {
+                            authentication-sha256 {
+                                authentication-key "$9$EXAMPLE5"; ## SECRET-DATA
+                            }
+                            privacy-aes128 {
+                                privacy-key "$9$EXAMPLE6"; ## SECRET-DATA
+                            }
+                        }
+                    }
+                }
+                target-address NMS1 {
+                    address 10.0.0.41;
+                    tag-list SNMP-TRAP-RECEIVER;
+                    target-parameters NMS-PARAMS;
+                }
+                target-parameters NMS-PARAMS {
+                    parameters {
+                        message-processing-model v3;
+                        security-model usm;
+                        security-level privacy;
+                        security-name NMS;
+                    }
+                    notify-filter device-traps;
+                }
+                notify-filter device-traps {
+                    oid jnxChassisTraps include;
+                    oid jnxChassisOKTraps include;
+                }
+            }
+        }
+    # no snmp section
+    - outcome: TESTS_FAILED
+      configuration: |
+        ## Last commit: 2026-12-01 10:00:00 UTC by LAST_RESORT
+        version 21.4R3-S5;
+        system {
+            host-name SRX1-STIG;
+            time-zone UTC;
+            authentication-order radius;
+            root-authentication {
+                encrypted-password "$6$EXAMPLE$Root"; ## SECRET-DATA
+            }
+            radius-server {
+                10.0.0.11 secret "$9$EXAMPLE1"; ## SECRET-DATA
+                10.0.0.12 secret "$9$EXAMPLE2"; ## SECRET-DATA
+            }
+            max-configuration-rollbacks 10;
+        }

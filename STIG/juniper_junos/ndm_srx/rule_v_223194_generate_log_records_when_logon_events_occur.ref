@@ -1,0 +1,24 @@
+.rule_v_223194_generate_log_records_when_logon_events_occur:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223194 / JUSX-DM-000043 / CAT III
+                  The Juniper SRX Services Gateway must generate log records when logon events occur.
+
+    Check:        Verify the device generates a log when login events occur.
+
+                  [edit]
+                  show system syslog
+
+                  host <syslog server address> {
+                    any <info | any>;
+                    source-address <device address>;
+                  }
+
+                  If an external syslog host is not configured to log, or configured for facility any severity <info | any>, this is a finding.
+
+    Remediation:  Configure at least one external syslog host to log facility any and severity info or any.
+
+                  [edit system syslog]
+                  set host <syslog server address> any <info | any>
+
+.

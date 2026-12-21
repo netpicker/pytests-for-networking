@@ -1,0 +1,26 @@
+.rule_v_253944_send_log_data_to_at_least_two_central_log_servers:
+
+    STIG:         Juniper EX Series Switches NDM STIG V2R5 (01 Jul 2026)
+                  V-253944 / JUEX-NM-000670 / CAT I
+                  The Juniper EX switch must be configured to send log data to at least two central log servers for the purpose of forwarding alerts to the administrators and the information system security officer (ISSO).
+
+    Check:        1. Verify that the network device is configured to send log data to a redundant central log servers.
+                  2. Verify the external syslog server is configured. The lowest severity level, "any", is debug and will generate a significant number of messages.
+
+                  [edit system syslog]
+                  host <external syslog address> {
+                      any info;
+                      structured-format; << Only if structured formatting is required, otherwise events are recorded in standard format.
+                  }
+                  time-format year;
+
+                  If the network device is not configured to send log data to redundant log servers, this is a finding.
+
+    Remediation:  Add the following stanzas to the configuration.
+
+                  set system syslog host <external syslog host1 IPv4 or IPv6 address> any info
+                  set system syslog host <external syslog host2 IPv4 or IPv6 address> any info
+
+                  Note: The time-format command supports including the year and/or the time in milliseconds. The default format does not include the year and time is recorded in seconds.
+
+.

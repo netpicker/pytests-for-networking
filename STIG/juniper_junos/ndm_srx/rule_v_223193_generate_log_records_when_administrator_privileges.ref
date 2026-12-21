@@ -1,0 +1,36 @@
+.rule_v_223193_generate_log_records_when_administrator_privileges:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223193 / JUSX-DM-000042 / CAT III
+                  The Juniper SRX Services Gateway must generate log records when administrator privileges are deleted.
+
+    Check:        Verify the device logs change-log events of severity info or any to an external syslog server.
+
+                  [edit]
+                  show system syslog
+
+                  host <syslog server address> {
+                    any <info | any>;
+                    source-address <device address>;
+                  }
+
+                  -OR-
+
+                  host <syslog server address> {
+                    change-log <info | any>;
+                    source-address <device address>;
+                  }
+
+                  If an external syslog host is not configured to log facility change-log severity <info | any>, or configured for facility any severity <info | any>, this is a finding.
+
+    Remediation:  Configure at least one external syslog host is configured to log facility change-log or any, and severity info or any.
+
+                  [edit system syslog]
+                  set host <syslog server address> any <info | any>
+
+                   -OR-
+
+                  [edit]
+                  set host <syslog server address> change-log <info | any>
+
+.

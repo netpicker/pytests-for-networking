@@ -1,0 +1,23 @@
+.rule_v_223202_implement_logon_roles_to_ensure_only_authorized:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223202 / JUSX-DM-000077 / CAT II
+                  The Juniper SRX Services Gateway must implement logon roles to ensure only authorized roles are allowed to install software and updates.
+
+    Check:        To verify role-based access control has been configured, view the settings for each login class defined.
+
+                  [edit]
+                  show system login
+
+                  View all login classes to see which roles are assigned the "Maintenance" or "request system software add" permissions.
+
+                  If login classes for user roles that are not authorized to install and update software are configured, this is a finding.
+
+    Remediation:  Configure the Juniper SRX to allow only the information system security manager (ISSM) user account (or administrators/roles appointed by the ISSM) to select which auditable events are to be audited. To ensure this is the case, each ISSM-appointed role on the AAA must be configured for least privilege using the following stanzas for each role.
+
+                  [edit]
+                  show system login
+
+                  Use the delete command or retype the command to remove the permission "Maintenance" or "request system software add" from any class that is not authorized to upgrade software on the device. An explicitly Deny for the command "request system software add" can also be used if some Maintenance commands are permitted.
+
+.

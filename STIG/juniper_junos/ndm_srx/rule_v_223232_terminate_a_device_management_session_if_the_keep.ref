@@ -1,0 +1,20 @@
+.rule_v_223232_terminate_a_device_management_session_if_the_keep:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223232 / JUSX-DM-000157 / CAT II
+                  The Juniper SRX Services Gateway must terminate a device management session if the keep-alive count is exceeded.
+
+    Check:        Verify this setting by entering the following commands in configuration mode.
+
+                  [edit]
+                  show system services ssh
+
+                  If the keep-alive count and keep-alive interval is not set to an organization-defined value, this is a finding.
+
+    Remediation:  Configure this setting by entering the following commands in configuration mode.
+
+                  [edit]
+                  set system services ssh client-alive-count-max <organization-defined value>
+                  set system services ssh client-alive-interval <organization-defined value>
+
+.

@@ -1,0 +1,42 @@
+.rule_v_223215_only_one_local_user_account_to_be_used:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223215 / JUSX-DM-000115 / CAT II
+                  The Juniper SRX Services Gateway must be configured with only one local user account to be used as the account of last resort.
+
+    Check:        Verify only a single local account has an authentication stanza and that the name is the account of last resort.
+
+                  [edit]
+                  show system login
+
+                  user <account of last resort> {
+                    uid 2001;
+                    class <appropriate class name>;
+                    authentication { <--- This stanza permits local login
+                      encrypted-password "$sha2$22895$aVBPaRVa$o6xIqNSYg9D7yt8pI47etAjZV9uuwHrhAFT6R021HNsy"; ## SECRET-DATA
+                    }
+                  }
+
+                  OR
+
+                  user <template account> {
+                    uid 2001;
+                    class <appropriate class name>;
+                  }
+
+                  If accounts other than the account of last resort contain an authentication stanza, and that account is not documented, this is a finding.
+
+    Remediation:  If more than one account has an authentication stanza, and it is not documented, delete the authentication stanza (if the account is a template account) or the entire account (if the account is unauthorized or no longer needed).
+
+                  To delete a template account:
+
+                  [edit]
+                  delete system login user <account name> authentication
+                  commit
+
+                  To delete an unneeded or unauthorized account:
+
+                  [edit]
+                  delete system login user <account name>
+
+.

@@ -1,0 +1,20 @@
+.rule_v_223234_limit_the_number_of_sessions_per_minute:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223234 / JUSX-DM-000163 / CAT II
+                  The Juniper SRX Services Gateway must limit the number of sessions per minute to an organization-defined number for SSH to protect remote access management from unauthorized access.
+
+    Check:        Verify the Juniper SRX sets a connection-limit for the SSH protocol.
+
+                  Show system services ssh
+
+                  If the SSH connection-limit is not set to 4 or an organization-defined value, this is a finding.
+
+    Remediation:  Configure the SSH protocol with a rate limit.
+
+                  [edit]
+                  set system services ssh rate-limit 4
+
+                  Note: Juniper Networks recommends a best practice of 4 for the rate limit; however, the limit should be as restrictive as operationally practical.
+
+.

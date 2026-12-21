@@ -1,0 +1,22 @@
+.rule_v_253937_off_load_audit_records_onto_a_different_system:
+
+    STIG:         Juniper EX Series Switches NDM STIG V2R5 (01 Jul 2026)
+                  V-253937 / JUEX-NM-000600 / CAT II
+                  The Juniper EX switch must be configured to off-load audit records onto a different system than the system being audited.
+
+    Check:        Verify an external syslog server is configured. The lowest severity level, "any", is debug and will generate a significant number of messages.
+
+                  [edit system syslog]
+                  host <external syslog address> {
+                      any info;
+                      structured-format; << Only if structured formatting is required, otherwise events are recorded in standard format.
+                  }
+                  time-format year;
+
+                  If the device does not offload audit records to an external syslog server, this is a finding.
+
+    Remediation:  Configure syslog host
+
+                  set system syslog host <external syslog host IPv4 or IPv6 address> any info
+
+.

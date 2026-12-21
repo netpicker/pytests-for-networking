@@ -1,0 +1,32 @@
+.rule_v_223191_generate_log_records_when_successful_attempts:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223191 / JUSX-DM-000040 / CAT III
+                  The Juniper SRX Services Gateway must generate log records when successful attempts to configure the device and use commands occur.
+
+    Check:        Verify logging has been enabled and configured.
+
+                  [edit]
+                  show system syslog
+
+                  If a valid syslog host server and the syslog file names are not configured to capture "any" facility and "any" event, this is a finding.
+
+    Remediation:  The following example commands configure Syslog and local backup files to capture DoD-defined auditable events.
+
+                  [edit]
+                  set system syslog user * any emergency
+                  set system syslog host <IP-syslog-server> any any
+                  set system syslog host <IP-syslog-server> source-address <MGT-IP-Address>
+                  set system syslog host <IP-syslog-server> log-prefix <host-name>
+                  set system syslog file messages any info
+                  set system syslog file messages authorization none
+                  set system syslog file messages interactive-commands none
+                  set system syslog file messages daemon none
+                  set system syslog file User-Auth authorization any
+                  set system syslog file interactive-commands interactive-commands any
+                  set system syslog file processes daemon any
+                  set system syslog file account-actions change-log any any
+                  set file account-actions match “system login user”
+                  set system syslog console any any
+
+.

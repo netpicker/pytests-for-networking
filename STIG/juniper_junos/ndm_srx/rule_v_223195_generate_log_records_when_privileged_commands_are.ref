@@ -1,0 +1,24 @@
+.rule_v_223195_generate_log_records_when_privileged_commands_are:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223195 / JUSX-DM-000044 / CAT III
+                  The Juniper SRX Services Gateway must generate log records when privileged commands are executed.
+
+    Check:        Verify the device generates a log when login events occur.
+
+                  [edit]
+                  show system syslog
+
+                  host <syslog server address> {
+                    any any;
+                    source-address <device address>;
+                  }
+
+                  If an external syslog host is not configured to log, or configured for facility any severity any, this is a finding.
+
+    Remediation:  Configure at least one external syslog host to log facility any and severity info or any. There are multiple ways to accomplish this, the following is an example.
+
+                  [edit system syslog]
+                  set host <syslog server address> any any
+
+.

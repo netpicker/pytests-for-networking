@@ -1,0 +1,15 @@
+.rule_v_223236_use_junos_12_1_x46_or_later_to_meet_the_minimum:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223236 / JUSX-DM-000166 / CAT II
+                  The Juniper SRX Services Gateway must be configured to use Junos 12.1 X46 or later to meet the minimum required version for DoD.
+
+    Check:        Verify the version installed is Junos 12.1 X46 or later. In operational mode, type the following:
+
+                  show version
+
+                  If the Junos version installed is not 12.1 X46 or later, this is a finding.
+
+    Remediation:  Follow the manufacturer's instructions for upgrading the Junos version. Software updates must be from an approved site and follow approved DoD procedures and verification processes in accordance with site testing procedures.
+
+.

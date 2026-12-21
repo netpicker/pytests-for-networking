@@ -1,0 +1,50 @@
+.rule_v_253879_automatically_audit_account_creation:
+
+    STIG:         Juniper EX Series Switches NDM STIG V2R5 (01 Jul 2026)
+                  V-253879 / JUEX-NM-000020 / CAT II
+                  The Juniper EX switch must be configured to automatically audit account creation.
+
+    Check:        Review the network device configuration to determine if it automatically audits account creation or is configured to use an authentication server that would perform this function.
+
+                  Verify the system logs the facility "any", or minimally "change-log" and "interactive-commands", and the logging level is appropriate. Generally, the "all" (debug) logging level should be avoided because the number of logged messages is significant.
+
+                  [edit system syslog]
+                  host <IPv4 or IPv6 syslog address> {
+                      any info;
+                  }
+                  file <file name> {
+                      change-log info;
+                      interactive-commands info;
+                  }
+                  Note: If minimally logging only configuration changes, there will be other files receiving the events from the other logging facilities (e.g., "authorizations" or "firewall").
+
+                  Syslog outputs in standard format unless the "structured-data" directive is configured. Verify the "structured-data" command for all files and external syslog servers requiring that format. For example:
+
+                  [edit system syslog]
+                  host <IPv4 or IPv6 syslog address> {
+                      change-log info;
+                      interactive-commands info;
+                      structured-data;
+                  }
+                  file <file name> {
+                      any info;
+                      structured-data;
+                  }
+
+                  If account creation is not automatically audited, this is a finding.
+
+    Remediation:  Configure the network device or its associated authentication server to automatically audit the creation of accounts.
+
+                  set system syslog host <IPv4 or IPv6 syslog address> change-log info
+                  set system syslog host <IPv4 or IPv6 syslog address> interactive-commands info
+                  -or-
+                  set system syslog host <IPv4 or IPv6 syslog address> any info
+
+                  Also set the syslog file configuration as follows:
+
+                  set system syslog file <file name> change-log info
+                  set system syslog file <file name> interactive-commands info
+                  -or-
+                  set system syslog file <file name> any info
+
+.

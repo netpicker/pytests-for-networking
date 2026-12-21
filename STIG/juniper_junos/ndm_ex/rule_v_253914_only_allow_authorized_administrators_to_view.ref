@@ -1,0 +1,43 @@
+.rule_v_253914_only_allow_authorized_administrators_to_view:
+
+    STIG:         Juniper EX Series Switches NDM STIG V2R5 (01 Jul 2026)
+                  V-253914 / JUEX-NM-000370 / CAT I
+                  The Juniper device must be configured to only allow authorized administrators to view or change the device configuration, system files, and other files stored either in the device or on removable media (such as a flash drive).
+
+    Check:        The Junos operating system maintains file permissions for all files on the device and cannot be configured otherwise. Because Juniper digitally signs and used cryptographic hashes, modified system files (specifically binary files) will invalidate the signature/hash and will not be executed.
+
+                  The Junos OS enforces the permissions assigned to each user to restrict access to system, configuration, and audit files via login classes.  Every account must be assigned a login class by an authorized administrator.
+
+                  Verify each account is assigned a login class with appropriate permissions based on organizational requirements. Login classes support optional allow- and deny- directives as shown in the examples. Organizational requirements may require different allow- and deny- directives or no directives at all.
+
+                  [edit system login]
+                  class <name> {
+                  	idle-timeout 10;
+                  	permissions all;
+                  	deny-commands "^clear (log|security log)|^(clear|show) security alarms alarm-type idp|^request (security|system set-encryption-key|system firmware upgrade re|system decrypt)|^rollback";
+                  	deny-configuration-regexps [ "security alarms potential-violation idp" "security (ike|ipsec) (policy|proposal)" "security ipsec ^vpn$ .* manual (authentication|encryption|protocol|spi)" "security log" "system fips self-test after-key-generation" "system (archival|syslog|root-authentication|authentication-order|master-password)" "system services ssh (protocol-version|root-login)" "system login password" "system login user [a-zA-Z0-9_-]+ (authentication|class)" "system login class [a-zA-Z0-9_-]+ (permissions|deny-|allow-)" ];
+                  }
+                  class <name-1> {
+                  	idle-timeout 10;
+                  	permissions [ configure maintenance security system-control trace view-configuration ];
+                  	allow-commands "^clear (log|security log)|^show cli authorization";
+                  	deny-commands "^clear (security alarms|system login lockout)|^file (copy|delete|list|rename|show)|^request (security|system set-encryption-key|system firmware upgrade re)|^rollback|^set date|^show security (alarms|dynamic-policies|match-policies|policies)|^start shell|^request system (decrypt|halt|reboot|software|zeroize)";
+                  	deny-configuration-regexps [ "system (login|internet-options|scripts|services|time-zone|^[a-r]+)" "security services event-options" ];
+                  	security-role audit-administrator;
+                  }
+
+                  Verify "no-world-readable" for archived log files.
+                  [edit system syslog]
+                  archive size <file size> files <number of files> no-world-readable;
+
+                  If any files allow read or write access by accounts not specifically authorized access or by nonprivileged accounts, this is a finding.
+
+    Remediation:  Configure the device to enforce RBAC permissions so only authorized administrators can read or change file contents.
+
+                  set system login class <name> permissions <permission sets or 'all'>
+                  set system login class <name> deny-commands <appropriate commands to deny>
+                  set system login class <name> deny-configuration-regexps <appropriate configuration hierarchy to deny>
+
+                  set system syslog archive size <file size> files <number of files> no-world-readable
+
+.

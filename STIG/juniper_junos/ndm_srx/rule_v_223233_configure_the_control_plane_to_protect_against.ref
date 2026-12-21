@@ -1,0 +1,29 @@
+.rule_v_223233_configure_the_control_plane_to_protect_against:
+
+    STIG:         Juniper SRX Services Gateway NDM STIG V3R3 (30 Jan 2025)
+                  V-223233 / JUSX-DM-000162 / CAT II
+                  The Juniper SRX Services Gateway must configure the control plane to protect against or limit the effects of common types of Denial of Service (DoS) attacks on the device itself by configuring applicable system options and internet-options.
+
+    Check:        Verify the system options are configured to protect against DoS attacks.
+
+                  [edit]
+                  show system
+                  show system internet-options
+
+                  If the system and system-options which limit the effects of common types of DoS attacks are not configured in compliance with DoD requirements, this is a finding.
+
+    Remediation:  Configure the system and system-options to protect against DoS attacks.
+
+                  [edit]
+                  set system no-redirects
+                  set system no-ping-record-route
+                  set system no-ping-time-stamp
+                  set system internet-options icmpv4-rate-limit packet-rate 50
+                  set system internet-options icmpv6-rate-limit packet-rate 50
+                  set system internet-options no-ipip-path-mtu-discovery
+                  set system internet-options no-source-quench
+                  set system internet-options tcp-drop-synfin-set
+                  set system internet-options no-ipv6-path-mtu-discovery
+                  set system internet-options no-tcp-reset drop-all-tcp
+
+.
