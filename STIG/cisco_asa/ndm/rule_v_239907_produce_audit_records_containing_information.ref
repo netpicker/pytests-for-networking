@@ -1,0 +1,22 @@
+.rule_v_239907_produce_audit_records_containing_information:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239907 / CASA-ND-000280 / CAT II
+                  The Cisco ASA must be configured to produce audit records containing information to establish where the events occurred.
+
+    Check:        Review the Cisco ASA configuration to verify that it is compliant with this requirement. The configuration should look similar to the example below.
+
+                  logging enable
+                  logging buffered informational
+
+                  Note: The ASA will log location (IP address or console) from where configuration commands are entered.
+
+                  If the ASA is not configured to generate audit records containing information to establish where the events occurred, this is a finding.
+
+    Remediation:  Configure the Cisco ASA as shown in the example below.
+
+                  ASA(config)# logging enable
+                  ASA(config)# logging buffered informational
+                  ASA(config)# end
+
+.

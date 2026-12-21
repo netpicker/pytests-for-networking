@@ -1,0 +1,22 @@
+.rule_v_239936_generate_audit_records_for_privileged_activities:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239936 / CASA-ND-001230 / CAT II
+                  The Cisco ASA must be configured to generate audit records for privileged activities or other system-level access.
+
+    Check:        Review the Cisco ASA configuration to verify it is compliant with this requirement. The configuration should look similar to the example below.
+
+                  logging enable
+                  logging buffered informational
+
+                  Note: The ASA will log all EXEC-mode commands.
+
+                  If the Cisco ASA is not configured to generate log records for privileged activities, this is a finding.
+
+    Remediation:  Configure the Cisco ASA to generate log records for privileged activities as shown in the example below.
+
+                  ASA(config)# logging enable
+                  ASA(config)# logging buffered informational
+                  ASA(config)# end
+
+.

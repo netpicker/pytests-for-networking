@@ -1,0 +1,22 @@
+.rule_v_239928_encrypt_simple_network_management_protocol_snmp:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239928 / CASA-ND-001070 / CAT II
+                  The Cisco ASA must be configured to encrypt Simple Network Management Protocol (SNMP) messages using a FIPS 140-2 approved algorithm.
+
+    Check:        Review the Cisco ASA configuration to verify that it is compliant with this requirement as shown in the example below.
+
+                  snmp-server group NETOPS v3 priv
+                  snmp-server user FWADMIN NETOPS v3 engineID xxxxxxxxxxxx encrypted auth sha xxxxxxxxxxxx priv aes xxxxxxxxxxxx
+                  snmp-server host NDM_INTERFACE 10.1.48.10  version 3 FWADMIN
+
+                  If the Cisco ASA is not configured to encrypt SNMP messages using a FIPS 140-2 approved algorithm, this is a finding.
+
+    Remediation:  Configure the Cisco ASA to encrypt SNMP messages using a FIPS 140-2 approved algorithm as shown in the example below.
+
+                  ASA(config)# snmp-server group NETOPS v3 priv
+                  ASA(config)# snmp-server user FWADMIN NETOPS v3 auth sha xxxxxxxxxx priv aes xxxxxxxxxx
+                  ASA(config)# snmp-server host NDM_INTERFACE 10.1.48.10  version 3 FWADMIN
+                  ASA(config)# end
+
+.

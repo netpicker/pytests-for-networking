@@ -1,0 +1,28 @@
+.rule_v_239920_terminate_all_network_connections_associated:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239920 / CASA-ND-000690 / CAT I
+                  The Cisco ASA must be configured to terminate all network connections associated with a device management session at the end of the session, or the session must be terminated after five minutes of inactivity except to fulfill documented and validated mission requirements.
+
+    Check:        Review the Cisco ASA configuration to verify all network connections associated with a device management have an idle timeout value set to five minutes or less as shown in the following example:
+
+                  http server idle-timeout 5
+                  …
+                  …
+                  …
+                  ssh timeout 5
+                  …
+                  …
+                  …
+                  console timeout 5
+
+                  If the Cisco ASA is not configured to terminate all network connections associated with a device management after five minutes of inactivity, this is a finding.
+
+    Remediation:  Set the idle timeout value to five minutes or less for console, ssh, and http (if ASDM is used) access.
+
+                  SW1(config)# ssh timeout 5
+                  SW1(config)# console timeout 5
+                  ASA(config)# http server idle-timeout 5
+                  SW1(config)# end
+
+.

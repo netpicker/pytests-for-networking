@@ -1,0 +1,26 @@
+.rule_v_239942_obtain_its_public_key_certificates:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239942 / CASA-ND-001370 / CAT II
+                  The Cisco ASA must be configured to obtain its public key certificates from an appropriate certificate policy through an approved service provider.
+
+    Check:        If PKI certificates are not implemented on the ASA, this requirement is not applicable.
+
+                  Step 1: Review the ASA configuration to determine if a CA trust point has been configured as shown in the example below.
+
+                  Step 2: Verify the CA is a DOD or DOD-approved service provider by entering the following command.
+
+                  show crypto ca certificates
+
+                  The output will list the following information for each certificate:
+                  Associated Trustpoints: (will map to a configured trustpoint from Step 1)
+                  Common Name (CN) of the issuer
+                  Organization Unit (OU) of the issuer
+                  Organization (O) of the issuer
+                  Validity Date
+
+                  If the ASA is not configured to obtain its public key certificates from a DOD or DOD-approved service provider, this is a finding.
+
+    Remediation:  Ensure certificate requests are only sent to DOD or DOD-approved service providers.
+
+.

@@ -1,0 +1,22 @@
+.rule_v_239904_generate_audit_records_when_successful:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239904 / CASA-ND-000240 / CAT II
+                  The Cisco ASA must be configured to generate audit records when successful/unsuccessful attempts to access privileges occur.
+
+    Check:        Review the Cisco ASA configuration to verify that it is compliant with this requirement. The configuration should look similar to the example below:
+
+                  logging enable
+                  logging buffered informational
+
+                  Note: The ASA will log all login attempts as well as the name of the user entering the enable command.
+
+                  If the Cisco ASA is not configured to generate audit records when successful/unsuccessful attempts to logon, this is a finding.
+
+    Remediation:  Configure the Cisco ASA as shown in the example below.
+
+                  ASA(config)# logging enable
+                  ASA(config)# logging buffered informational
+                  ASA(config)# end
+
+.

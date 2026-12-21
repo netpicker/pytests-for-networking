@@ -1,0 +1,19 @@
+.rule_v_239896_limit_the_number_of_concurrent_management_sessions:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239896 / CASA-ND-000010 / CAT II
+                  The Cisco ASA must be configured to limit the number of concurrent management sessions to an organization-defined number.
+
+    Check:        Review the ASA configuration to determine if concurrent management sessions are limited as show in the example below:
+
+                  quota management-session 2
+
+                  Note: This requirement is not applicable to file transfer actions such as FTP, SCP, and SFTP. The default is 5 sessions, which would not be shown in the configuration unless the show run all command is used.
+
+                  If the ASA is not configured to limit the number of concurrent management sessions, this is a finding.
+
+    Remediation:  Configure the ASA to limit the number of concurrent management sessions to an organization-defined number as shown in the example below.
+
+                  ASA(config)# quota management-session 2
+
+.

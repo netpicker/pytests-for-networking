@@ -1,0 +1,19 @@
+.rule_v_239944_be_running_an_operating_system_release_that_is:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239944 / CASA-ND-001420 / CAT I
+                  The Cisco ASA must be running an operating system release that is currently supported by Cisco Systems.
+
+    Check:        Verify the ASA is in compliance with this requirement by having the ASA administrator enter the following command.
+
+                  show version
+
+                  Verify the release is still supported by Cisco. All releases supported by Cisco can be found at the following URL:
+
+                  https://www.cisco.com/c/en/us/products/security/asa-firepower-services/eos-eol-notice-listing.html
+
+                  If the ASA is not running a supported release, this is a finding.
+
+    Remediation:  Upgrade the ASA to a supported release.
+
+.

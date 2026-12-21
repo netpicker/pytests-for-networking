@@ -1,0 +1,22 @@
+.rule_v_239924_synchronize_its_clock_with_the_primary:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239924 / CASA-ND-000940 / CAT II
+                  The Cisco ASA must be configured to synchronize its clock with the primary and secondary time sources using redundant authoritative time sources.
+
+    Check:        Review the Cisco ASA configuration to verify it is compliant with this requirement as shown in the configuration example below.
+
+                  ntp server 10.1.22.2
+                  ntp server 10.1.48.8 prefer
+
+                  Note: For ASAs running on Firepower Chassis hardware, the NTP settings are visible in the FXOS web UI only (not in the ASA CLI or ASDM web UI).
+
+                  If the Cisco ASA is not configured to synchronize its clock with redundant authoritative time sources, this is a finding.
+
+    Remediation:  Configure the Cisco ASA to synchronize its clock with redundant authoritative time sources as shown in the example below.
+
+                  ASA(config)# ntp server 10.1.48.8 prefer
+                  ASA(config)# ntp server 10.1.22.2
+                  ASA(config)# end
+
+.

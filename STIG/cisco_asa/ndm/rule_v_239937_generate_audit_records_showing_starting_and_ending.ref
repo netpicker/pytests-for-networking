@@ -1,0 +1,24 @@
+.rule_v_239937_generate_audit_records_showing_starting_and_ending:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239937 / CASA-ND-001240 / CAT II
+                  The Cisco ASA must be configured to generate audit records showing starting and ending time for administrator access to the system.
+
+    Check:        Review the Cisco ASA configuration to verify it is compliant with this requirement. The configuration should look similar to the example below.
+
+                  logging enable
+                  logging timestamp
+                  logging buffered informational
+
+                  Note: The ASA will log all login attempts as well as log the administrator’s name and time executing the enable command. The ASA will also log the time when the administrator logs out.
+
+                  If the Cisco ASA is not configured to generate log records showing starting and ending time for administrator access to the system, this is a finding.
+
+    Remediation:  Configure the ASA to log session start and ending per admin session as shown in the example below.
+
+                  ASA(config)# logging enable
+                  ASA(config)# logging timestamp
+                  ASA(config)# logging buffered informational
+                  ASA(config)# end
+
+.

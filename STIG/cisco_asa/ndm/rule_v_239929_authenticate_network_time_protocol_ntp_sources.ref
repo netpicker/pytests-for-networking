@@ -1,0 +1,28 @@
+.rule_v_239929_authenticate_network_time_protocol_ntp_sources:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239929 / CASA-ND-001080 / CAT II
+                  The Cisco ASA must be configured to authenticate Network Time Protocol (NTP) sources using authentication with FIPS-compliant algorithms.
+
+    Check:        Review the Cisco ASA configuration to verify it authenticates NTP sources using authentication with FIPS-compliant algorithms as shown in the configuration example below:
+
+                  ntp authenticate
+                  ntp trusted-key 1
+                  ntp authentication-key 1 sha256 xxxxxx
+                  ntp server 10.1.12.2 key 1 prefer
+                  ntp server 10.1.48.10 key 1
+
+                  Note: For ASAs running on Firepower Chassis hardware, the NTP settings are visible in the FXOS web UI only (not in the ASA CLI or ASDM web UI).
+
+                  If the Cisco ASA is not configured to authenticate NTP sources using authentication with FIPS-compliant algorithms, this is a finding.
+
+    Remediation:  Configure the Cisco ASA to authenticate NTP sources using authentication with FIPS-compliant algorithms as shown in the example below:
+
+                  ASA(config)# ntp authenticate
+                  ASA(config)# ntp trusted-key 1
+                  ASA(config)# ntp authentication-key 1 sha256 xxxxxx
+                  ASA(config)# ntp server 10.1.12.2 key 1 prefer
+                  ASA(config)# ntp server 10.1.48.10 key 1
+                  ASA(config)# end
+
+.

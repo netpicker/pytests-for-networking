@@ -1,0 +1,20 @@
+.rule_v_239932_protect_against_known_types_of_denial_of_service:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239932 / CASA-ND-001180 / CAT II
+                  The Cisco ASA must be configured to protect against known types of denial-of-service (DoS) attacks by enabling the Threat Detection feature.
+
+    Check:        Note: When operating the ASA in multi-context mode with a separate IDPS, threat detection cannot be enabled, and this check is Not Applicable.
+
+                  Review the ASA configuration and verify the Threat Detection feature is enabled as shown in the example below.
+
+                  threat-detection basic-threat
+
+                  If the Cisco ASA does not have the Threat Detection feature enabled, this is a finding.
+
+    Remediation:  Configure the Cisco ASA to protect against known types of DoS attacks by enabling the Threat Detection feature.
+
+                  ASA(config)# threat-detection basic-threat
+                  ASA(config)# end
+
+.

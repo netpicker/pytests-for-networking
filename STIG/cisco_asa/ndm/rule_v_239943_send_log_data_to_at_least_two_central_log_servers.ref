@@ -1,0 +1,24 @@
+.rule_v_239943_send_log_data_to_at_least_two_central_log_servers:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239943 / CASA-ND-001410 / CAT I
+                  The Cisco ASA must be configured to send log data to at least two central log servers for the purpose of forwarding alerts to organization-defined personnel and/or the firewall administrator.
+
+    Check:        Verify the ASA is configured to send logs to at least two syslog servers. The configuration should look similar to the example below.
+
+                  logging trap notifications
+                  logging host NDM_INTERFACE 10.1.48.10 6/1514
+                  logging host NDM_INTERFACE 10.1.48.11 6/1514
+
+                  Note: A logging list can be used as an alternative to the severity level.
+
+                  If the ASA is not configured to send log data to at least two syslog servers, this is a finding.
+
+    Remediation:  Configure the ASA to send log messages to the syslog servers as shown in the example below.
+
+                  ASA(config)# logging host NDM_INTERFACE 10.1.48.10 6/1514
+                  ASA(config)# logging host NDM_INTERFACE 10.1.48.11 6/1514
+                  ASA(config)# logging trap notifications
+                  ASA(config)# end
+
+.

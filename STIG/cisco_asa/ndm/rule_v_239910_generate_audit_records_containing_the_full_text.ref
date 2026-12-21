@@ -1,0 +1,22 @@
+.rule_v_239910_generate_audit_records_containing_the_full_text:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239910 / CASA-ND-000320 / CAT II
+                  The Cisco ASA must be configured to generate audit records containing the full-text recording of privileged commands.
+
+    Check:        Review the Cisco ASA configuration to verify that it is compliant with this requirement. The configuration should look similar to the example below:
+
+                  logging enable
+                  logging buffered informational
+
+                  Note: The ASA will log full-text recording of privileged commands.
+
+                  If the Cisco ASA is not configured to generate audit records containing the full-text recording of privileged commands, this is a finding.
+
+    Remediation:  Configure the Cisco ASA as shown in the example below.
+
+                  ASA(config)# logging enable
+                  ASA(config)# logging buffered informational
+                  ASA(config)# end
+
+.

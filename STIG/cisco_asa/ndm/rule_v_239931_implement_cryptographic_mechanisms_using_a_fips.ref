@@ -1,0 +1,28 @@
+.rule_v_239931_implement_cryptographic_mechanisms_using_a_fips:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239931 / CASA-ND-001150 / CAT I
+                  The Cisco ASA must be configured to implement cryptographic mechanisms using a FIPS 140-2 approved algorithm to protect the confidentiality of remote maintenance sessions.
+
+    Check:        Step 1: Verify FIPS mode is enabled as shown in the example below.
+
+                  fips enable
+
+                  Step 2: Verify that only SSH is configured to only use FIPS-compliant ciphers and that Diffie-Hellman Group 14  is used for the key exchange as shown in the example below.
+
+                  ssh version 2
+                  ssh cipher encryption fips
+                  ssh key-exchange group dh-group14-sha1
+
+                  Note: The ASA only supports SSHv2.
+
+                  If the ASA is not configured to implement cryptographic mechanisms to protect the confidentiality of remote maintenance sessions using a FIPS 140-2 approved algorithm, this is a finding.
+
+    Remediation:  Step 1: Enable FIPS mode via the fips enable command.
+
+                  Step 2: Configure SSH to only use FIPS-compliant ciphers and Diffie-Hellman Group 14 for the key exchange.
+
+                  ASA(config)# ssh cipher encryption fips
+                  ASA(config)# ssh key-exchange group dh-group14-sha
+
+.

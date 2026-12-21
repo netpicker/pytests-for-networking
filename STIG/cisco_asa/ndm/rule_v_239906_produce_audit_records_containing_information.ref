@@ -1,0 +1,17 @@
+.rule_v_239906_produce_audit_records_containing_information:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239906 / CASA-ND-000270 / CAT II
+                  The Cisco ASA must be configured to produce audit records containing information to establish when (date and time) the events occurred.
+
+    Check:        Verify that the ASA is configured to include the date and time on all log records as shown in the configuration example below.
+
+                  logging timestamp
+
+                  If time stamp is not configured, this is a finding.
+
+    Remediation:  Configure the ASA to include the date and time on all log records as shown in the example below.
+
+                  ASA(config)# logging timestamp
+
+.

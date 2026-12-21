@@ -1,0 +1,17 @@
+.rule_v_239925_record_time_stamps_for_audit_records_that_meet:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239925 / CASA-ND-000970 / CAT II
+                  The Cisco ASA must be configured to record time stamps for audit records that meet a granularity of one second for a minimum degree of precision.
+
+    Check:        Verify the ASA is configured to include the  time on all log records as shown in the configuration example below.
+
+                  logging timestamp
+
+                  If time stamp is not configured, this is a finding.
+
+    Remediation:  Configure the ASA to include the time on all log records as shown in the example below.
+
+                  ASA(config)# logging timestamp
+
+.

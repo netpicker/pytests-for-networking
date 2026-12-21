@@ -1,0 +1,28 @@
+.rule_v_239913_implement_replay_resistant_authentication:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239913 / CASA-ND-000470 / CAT II
+                  The Cisco ASA must be configured to implement replay-resistant authentication mechanisms for network access to privileged accounts.
+
+    Check:        Step 1: Verify that FIPS mode is enabled as shown in the example.
+
+                  fips enable
+
+                  Step 2: Verify only SSH is configured to only use FIPS-compliant ciphers and that Diffie-Hellman Group 14  is used for the key exchange as shown in the example below.
+
+                  ssh version 2
+                  ssh cipher encryption fips
+                  ssh key-exchange group dh-group14-sha1
+
+                  Note: The ASA only supports SSHv2.
+
+                  If the ASA is not configured to implement replay-resistant authentication mechanisms for network access, this is a finding.
+
+    Remediation:  Step 1: Enable FIPS mode via the fips enable command.
+
+                  Step 2: Configure SSH to only use FIPS-compliant ciphers and Diffie-Hellman Group 14 for the key exchange.
+
+                  ASA(config)# ssh cipher encryption fips
+                  ASA(config)# ssh key-exchange group dh-group14-sha
+
+.

@@ -1,0 +1,722 @@
+defaults:
+  devices:
+    - platform: cisco_asa
+
+tests:
+  rule_v_239940_use_at_least_two_authentication_servers:
+    # ssh and console use RADIUS_GROUP with two servers
+    - outcome: OK
+      configuration: |
+        : Saved
+
+        :
+        : Serial Number: JAD2214XXXX
+        : Hardware:   ASA5516, 8192 MB RAM, CPU Atom C2000 series 2416 MHz, 1 CPU (8 cores)
+        :
+        ASA Version 9.18(4)
+        !
+        hostname ASA1-STIG
+        domain-name example.mil
+        enable password ***** pbkdf2
+        names
+        no mac-address auto
+
+        !
+        interface GigabitEthernet1/1
+         nameif OUTSIDE
+         security-level 0
+         ip address 203.0.113.2 255.255.255.252
+        !
+        interface GigabitEthernet1/2
+         nameif INSIDE
+         security-level 100
+         ip address 10.1.22.1 255.255.255.0
+        !
+        interface Management1/1
+         management-only
+         nameif NDM_INTERFACE
+         security-level 100
+         ip address 10.1.48.1 255.255.255.0
+        !
+        banner login You are accessing a U.S. Government (USG) Information System (IS) that is provided
+        banner login for USG-authorized use only.
+        banner login By using this IS (which includes any device attached to this IS), you consent to the
+        banner login following conditions:
+        banner login -The USG routinely intercepts and monitors communications on this IS for purposes
+        banner login including, but not limited to, penetration testing, COMSEC monitoring, network
+        banner login operations and defense, personnel misconduct (PM), law enforcement (LE), and
+        banner login counterintelligence (CI) investigations.
+        banner login -At any time, the USG may inspect and seize data stored on this IS.
+        ftp mode passive
+        dns server-group DefaultDNS
+         domain-name example.mil
+        object network MGMT_NET
+         subnet 10.1.48.0 255.255.255.0
+        access-list INSIDE_IN extended permit ip 10.1.22.0 255.255.255.0 any
+        pager lines 24
+        logging enable
+        logging timestamp
+        logging buffer-size 1048576
+        logging buffered informational
+        logging trap notifications
+        logging flash-bufferwrap
+        logging flash-minimum-free 4000
+        logging flash-maximum-allocation 4000
+        logging host NDM_INTERFACE 10.1.48.10 6/1514
+        logging host NDM_INTERFACE 10.1.48.11 6/1514
+        mtu OUTSIDE 1500
+        mtu INSIDE 1500
+        mtu NDM_INTERFACE 1500
+        no failover
+        no monitor-interface service-module
+        icmp unreachable rate-limit 1 burst-size 1
+        no asdm history enable
+        arp timeout 14400
+        no arp permit-nonconnected
+        arp rate-limit 16384
+        access-group INSIDE_IN in interface INSIDE
+        route OUTSIDE 0.0.0.0 0.0.0.0 203.0.113.1 1
+        timeout xlate 3:00:00
+        timeout pat-xlate 0:00:30
+        timeout conn 1:00:00 half-closed 0:10:00 udp 0:02:00 sctp 0:02:00 icmp 0:00:02
+        user-identity default-domain LOCAL
+        aaa-server RADIUS_GROUP protocol radius
+        aaa-server RADIUS_GROUP (NDM_INTERFACE) host 10.1.48.10
+         key *****
+        aaa-server RADIUS_GROUP (NDM_INTERFACE) host 10.1.48.11
+         key *****
+        aaa authentication serial console RADIUS_GROUP LOCAL
+        aaa authentication ssh console RADIUS_GROUP LOCAL
+        aaa authentication login-history
+        http server enable
+        http server idle-timeout 5
+        http 10.1.48.0 255.255.255.0 NDM_INTERFACE
+        snmp-server group NETOPS v3 priv
+        snmp-server user FWADMIN NETOPS v3 engineID 80000009fe1c6f7a1d3e5c4b2a encrypted auth sha 3c:9a:41:7e:0b:d2 priv aes 256 8f:12:6d:a4:57:e9
+        snmp-server host NDM_INTERFACE 10.1.48.10 version 3 FWADMIN
+        no snmp-server location
+        no snmp-server contact
+        snmp-server enable traps snmp authentication linkup linkdown coldstart warmstart
+        crypto ipsec security-association pmtu-aging infinite
+        crypto ca trustpoint _SmartCallHome_ServerCA
+         no validation-usage
+         crl configure
+        crypto ca trustpool policy
+        telnet timeout 5
+        ssh stricthostkeycheck
+        ssh cipher encryption fips
+        ssh cipher integrity high
+        ssh 10.1.48.0 255.255.255.0 NDM_INTERFACE
+        ssh timeout 5
+        ssh version 2
+        ssh key-exchange group dh-group14-sha256
+        console timeout 5
+        quota management-session 2
+        threat-detection basic-threat
+        threat-detection statistics access-list
+        no threat-detection statistics tcp-intercept
+        ntp authentication-key 1 sha256 *****
+        ntp authenticate
+        ntp trusted-key 1
+        ntp server 10.1.12.2 key 1 source NDM_INTERFACE prefer
+        ntp server 10.1.48.10 key 1 source NDM_INTERFACE
+        dynamic-access-policy-record DfltAccessPolicy
+        username LAST_RESORT password ***** pbkdf2 privilege 15
+        password-policy minimum-length 15
+        password-policy minimum-changes 8
+        password-policy minimum-uppercase 1
+        password-policy minimum-lowercase 1
+        password-policy minimum-numeric 1
+        password-policy minimum-special 1
+        fips enable
+        !
+        class-map inspection_default
+         match default-inspection-traffic
+        !
+        policy-map global_policy
+         class inspection_default
+          inspect ftp
+          inspect icmp
+        !
+        service-policy global_policy global
+        event manager applet BACKUP_CONFIG
+         event syslog id 111010
+         action 1 cli command "copy startup-config scp://backup@10.1.48.30//opt/config_backup"
+         action 2 syslog priority informational msg "Configuration backup was executed"
+        prompt hostname context
+        no call-home reporting anonymous
+        Cryptochecksum:5e1d9a1c7f0b4a2e8d6c3b9f1a2e4d7c
+        : end
+    # one RADIUS server
+    - outcome: TESTS_FAILED
+      configuration: |
+        : Saved
+
+        :
+        : Serial Number: JAD2214XXXX
+        : Hardware:   ASA5516, 8192 MB RAM, CPU Atom C2000 series 2416 MHz, 1 CPU (8 cores)
+        :
+        ASA Version 9.18(4)
+        !
+        hostname ASA1-STIG
+        domain-name example.mil
+        enable password ***** pbkdf2
+        names
+        no mac-address auto
+
+        !
+        interface GigabitEthernet1/1
+         nameif OUTSIDE
+         security-level 0
+         ip address 203.0.113.2 255.255.255.252
+        !
+        interface GigabitEthernet1/2
+         nameif INSIDE
+         security-level 100
+         ip address 10.1.22.1 255.255.255.0
+        !
+        interface Management1/1
+         management-only
+         nameif NDM_INTERFACE
+         security-level 100
+         ip address 10.1.48.1 255.255.255.0
+        !
+        banner login You are accessing a U.S. Government (USG) Information System (IS) that is provided
+        banner login for USG-authorized use only.
+        banner login By using this IS (which includes any device attached to this IS), you consent to the
+        banner login following conditions:
+        banner login -The USG routinely intercepts and monitors communications on this IS for purposes
+        banner login including, but not limited to, penetration testing, COMSEC monitoring, network
+        banner login operations and defense, personnel misconduct (PM), law enforcement (LE), and
+        banner login counterintelligence (CI) investigations.
+        banner login -At any time, the USG may inspect and seize data stored on this IS.
+        ftp mode passive
+        dns server-group DefaultDNS
+         domain-name example.mil
+        object network MGMT_NET
+         subnet 10.1.48.0 255.255.255.0
+        access-list INSIDE_IN extended permit ip 10.1.22.0 255.255.255.0 any
+        pager lines 24
+        logging enable
+        logging timestamp
+        logging buffer-size 1048576
+        logging buffered informational
+        logging trap notifications
+        logging flash-bufferwrap
+        logging flash-minimum-free 4000
+        logging flash-maximum-allocation 4000
+        logging host NDM_INTERFACE 10.1.48.10 6/1514
+        logging host NDM_INTERFACE 10.1.48.11 6/1514
+        mtu OUTSIDE 1500
+        mtu INSIDE 1500
+        mtu NDM_INTERFACE 1500
+        no failover
+        no monitor-interface service-module
+        icmp unreachable rate-limit 1 burst-size 1
+        no asdm history enable
+        arp timeout 14400
+        no arp permit-nonconnected
+        arp rate-limit 16384
+        access-group INSIDE_IN in interface INSIDE
+        route OUTSIDE 0.0.0.0 0.0.0.0 203.0.113.1 1
+        timeout xlate 3:00:00
+        timeout pat-xlate 0:00:30
+        timeout conn 1:00:00 half-closed 0:10:00 udp 0:02:00 sctp 0:02:00 icmp 0:00:02
+        user-identity default-domain LOCAL
+        aaa-server RADIUS_GROUP protocol radius
+        aaa-server RADIUS_GROUP (NDM_INTERFACE) host 10.1.48.10
+         key *****
+        aaa authentication serial console RADIUS_GROUP LOCAL
+        aaa authentication ssh console RADIUS_GROUP LOCAL
+        aaa authentication login-history
+        http server enable
+        http server idle-timeout 5
+        http 10.1.48.0 255.255.255.0 NDM_INTERFACE
+        snmp-server group NETOPS v3 priv
+        snmp-server user FWADMIN NETOPS v3 engineID 80000009fe1c6f7a1d3e5c4b2a encrypted auth sha 3c:9a:41:7e:0b:d2 priv aes 256 8f:12:6d:a4:57:e9
+        snmp-server host NDM_INTERFACE 10.1.48.10 version 3 FWADMIN
+        no snmp-server location
+        no snmp-server contact
+        snmp-server enable traps snmp authentication linkup linkdown coldstart warmstart
+        crypto ipsec security-association pmtu-aging infinite
+        crypto ca trustpoint _SmartCallHome_ServerCA
+         no validation-usage
+         crl configure
+        crypto ca trustpool policy
+        telnet timeout 5
+        ssh stricthostkeycheck
+        ssh cipher encryption fips
+        ssh cipher integrity high
+        ssh 10.1.48.0 255.255.255.0 NDM_INTERFACE
+        ssh timeout 5
+        ssh version 2
+        ssh key-exchange group dh-group14-sha256
+        console timeout 5
+        quota management-session 2
+        threat-detection basic-threat
+        threat-detection statistics access-list
+        no threat-detection statistics tcp-intercept
+        ntp authentication-key 1 sha256 *****
+        ntp authenticate
+        ntp trusted-key 1
+        ntp server 10.1.12.2 key 1 source NDM_INTERFACE prefer
+        ntp server 10.1.48.10 key 1 source NDM_INTERFACE
+        dynamic-access-policy-record DfltAccessPolicy
+        username LAST_RESORT password ***** pbkdf2 privilege 15
+        password-policy minimum-length 15
+        password-policy minimum-changes 8
+        password-policy minimum-uppercase 1
+        password-policy minimum-lowercase 1
+        password-policy minimum-numeric 1
+        password-policy minimum-special 1
+        fips enable
+        !
+        class-map inspection_default
+         match default-inspection-traffic
+        !
+        policy-map global_policy
+         class inspection_default
+          inspect ftp
+          inspect icmp
+        !
+        service-policy global_policy global
+        event manager applet BACKUP_CONFIG
+         event syslog id 111010
+         action 1 cli command "copy startup-config scp://backup@10.1.48.30//opt/config_backup"
+         action 2 syslog priority informational msg "Configuration backup was executed"
+        prompt hostname context
+        no call-home reporting anonymous
+        Cryptochecksum:5e1d9a1c7f0b4a2e8d6c3b9f1a2e4d7c
+        : end
+    # console uses LOCAL only
+    - outcome: TESTS_FAILED
+      configuration: |
+        : Saved
+
+        :
+        : Serial Number: JAD2214XXXX
+        : Hardware:   ASA5516, 8192 MB RAM, CPU Atom C2000 series 2416 MHz, 1 CPU (8 cores)
+        :
+        ASA Version 9.18(4)
+        !
+        hostname ASA1-STIG
+        domain-name example.mil
+        enable password ***** pbkdf2
+        names
+        no mac-address auto
+
+        !
+        interface GigabitEthernet1/1
+         nameif OUTSIDE
+         security-level 0
+         ip address 203.0.113.2 255.255.255.252
+        !
+        interface GigabitEthernet1/2
+         nameif INSIDE
+         security-level 100
+         ip address 10.1.22.1 255.255.255.0
+        !
+        interface Management1/1
+         management-only
+         nameif NDM_INTERFACE
+         security-level 100
+         ip address 10.1.48.1 255.255.255.0
+        !
+        banner login You are accessing a U.S. Government (USG) Information System (IS) that is provided
+        banner login for USG-authorized use only.
+        banner login By using this IS (which includes any device attached to this IS), you consent to the
+        banner login following conditions:
+        banner login -The USG routinely intercepts and monitors communications on this IS for purposes
+        banner login including, but not limited to, penetration testing, COMSEC monitoring, network
+        banner login operations and defense, personnel misconduct (PM), law enforcement (LE), and
+        banner login counterintelligence (CI) investigations.
+        banner login -At any time, the USG may inspect and seize data stored on this IS.
+        ftp mode passive
+        dns server-group DefaultDNS
+         domain-name example.mil
+        object network MGMT_NET
+         subnet 10.1.48.0 255.255.255.0
+        access-list INSIDE_IN extended permit ip 10.1.22.0 255.255.255.0 any
+        pager lines 24
+        logging enable
+        logging timestamp
+        logging buffer-size 1048576
+        logging buffered informational
+        logging trap notifications
+        logging flash-bufferwrap
+        logging flash-minimum-free 4000
+        logging flash-maximum-allocation 4000
+        logging host NDM_INTERFACE 10.1.48.10 6/1514
+        logging host NDM_INTERFACE 10.1.48.11 6/1514
+        mtu OUTSIDE 1500
+        mtu INSIDE 1500
+        mtu NDM_INTERFACE 1500
+        no failover
+        no monitor-interface service-module
+        icmp unreachable rate-limit 1 burst-size 1
+        no asdm history enable
+        arp timeout 14400
+        no arp permit-nonconnected
+        arp rate-limit 16384
+        access-group INSIDE_IN in interface INSIDE
+        route OUTSIDE 0.0.0.0 0.0.0.0 203.0.113.1 1
+        timeout xlate 3:00:00
+        timeout pat-xlate 0:00:30
+        timeout conn 1:00:00 half-closed 0:10:00 udp 0:02:00 sctp 0:02:00 icmp 0:00:02
+        user-identity default-domain LOCAL
+        aaa-server RADIUS_GROUP protocol radius
+        aaa-server RADIUS_GROUP (NDM_INTERFACE) host 10.1.48.10
+         key *****
+        aaa-server RADIUS_GROUP (NDM_INTERFACE) host 10.1.48.11
+         key *****
+        aaa authentication serial console LOCAL
+        aaa authentication ssh console RADIUS_GROUP LOCAL
+        aaa authentication login-history
+        http server enable
+        http server idle-timeout 5
+        http 10.1.48.0 255.255.255.0 NDM_INTERFACE
+        snmp-server group NETOPS v3 priv
+        snmp-server user FWADMIN NETOPS v3 engineID 80000009fe1c6f7a1d3e5c4b2a encrypted auth sha 3c:9a:41:7e:0b:d2 priv aes 256 8f:12:6d:a4:57:e9
+        snmp-server host NDM_INTERFACE 10.1.48.10 version 3 FWADMIN
+        no snmp-server location
+        no snmp-server contact
+        snmp-server enable traps snmp authentication linkup linkdown coldstart warmstart
+        crypto ipsec security-association pmtu-aging infinite
+        crypto ca trustpoint _SmartCallHome_ServerCA
+         no validation-usage
+         crl configure
+        crypto ca trustpool policy
+        telnet timeout 5
+        ssh stricthostkeycheck
+        ssh cipher encryption fips
+        ssh cipher integrity high
+        ssh 10.1.48.0 255.255.255.0 NDM_INTERFACE
+        ssh timeout 5
+        ssh version 2
+        ssh key-exchange group dh-group14-sha256
+        console timeout 5
+        quota management-session 2
+        threat-detection basic-threat
+        threat-detection statistics access-list
+        no threat-detection statistics tcp-intercept
+        ntp authentication-key 1 sha256 *****
+        ntp authenticate
+        ntp trusted-key 1
+        ntp server 10.1.12.2 key 1 source NDM_INTERFACE prefer
+        ntp server 10.1.48.10 key 1 source NDM_INTERFACE
+        dynamic-access-policy-record DfltAccessPolicy
+        username LAST_RESORT password ***** pbkdf2 privilege 15
+        password-policy minimum-length 15
+        password-policy minimum-changes 8
+        password-policy minimum-uppercase 1
+        password-policy minimum-lowercase 1
+        password-policy minimum-numeric 1
+        password-policy minimum-special 1
+        fips enable
+        !
+        class-map inspection_default
+         match default-inspection-traffic
+        !
+        policy-map global_policy
+         class inspection_default
+          inspect ftp
+          inspect icmp
+        !
+        service-policy global_policy global
+        event manager applet BACKUP_CONFIG
+         event syslog id 111010
+         action 1 cli command "copy startup-config scp://backup@10.1.48.30//opt/config_backup"
+         action 2 syslog priority informational msg "Configuration backup was executed"
+        prompt hostname context
+        no call-home reporting anonymous
+        Cryptochecksum:5e1d9a1c7f0b4a2e8d6c3b9f1a2e4d7c
+        : end
+    # no aaa authentication serial console
+    - outcome: TESTS_FAILED
+      configuration: |
+        : Saved
+
+        :
+        : Serial Number: JAD2214XXXX
+        : Hardware:   ASA5516, 8192 MB RAM, CPU Atom C2000 series 2416 MHz, 1 CPU (8 cores)
+        :
+        ASA Version 9.18(4)
+        !
+        hostname ASA1-STIG
+        domain-name example.mil
+        enable password ***** pbkdf2
+        names
+        no mac-address auto
+
+        !
+        interface GigabitEthernet1/1
+         nameif OUTSIDE
+         security-level 0
+         ip address 203.0.113.2 255.255.255.252
+        !
+        interface GigabitEthernet1/2
+         nameif INSIDE
+         security-level 100
+         ip address 10.1.22.1 255.255.255.0
+        !
+        interface Management1/1
+         management-only
+         nameif NDM_INTERFACE
+         security-level 100
+         ip address 10.1.48.1 255.255.255.0
+        !
+        banner login You are accessing a U.S. Government (USG) Information System (IS) that is provided
+        banner login for USG-authorized use only.
+        banner login By using this IS (which includes any device attached to this IS), you consent to the
+        banner login following conditions:
+        banner login -The USG routinely intercepts and monitors communications on this IS for purposes
+        banner login including, but not limited to, penetration testing, COMSEC monitoring, network
+        banner login operations and defense, personnel misconduct (PM), law enforcement (LE), and
+        banner login counterintelligence (CI) investigations.
+        banner login -At any time, the USG may inspect and seize data stored on this IS.
+        ftp mode passive
+        dns server-group DefaultDNS
+         domain-name example.mil
+        object network MGMT_NET
+         subnet 10.1.48.0 255.255.255.0
+        access-list INSIDE_IN extended permit ip 10.1.22.0 255.255.255.0 any
+        pager lines 24
+        logging enable
+        logging timestamp
+        logging buffer-size 1048576
+        logging buffered informational
+        logging trap notifications
+        logging flash-bufferwrap
+        logging flash-minimum-free 4000
+        logging flash-maximum-allocation 4000
+        logging host NDM_INTERFACE 10.1.48.10 6/1514
+        logging host NDM_INTERFACE 10.1.48.11 6/1514
+        mtu OUTSIDE 1500
+        mtu INSIDE 1500
+        mtu NDM_INTERFACE 1500
+        no failover
+        no monitor-interface service-module
+        icmp unreachable rate-limit 1 burst-size 1
+        no asdm history enable
+        arp timeout 14400
+        no arp permit-nonconnected
+        arp rate-limit 16384
+        access-group INSIDE_IN in interface INSIDE
+        route OUTSIDE 0.0.0.0 0.0.0.0 203.0.113.1 1
+        timeout xlate 3:00:00
+        timeout pat-xlate 0:00:30
+        timeout conn 1:00:00 half-closed 0:10:00 udp 0:02:00 sctp 0:02:00 icmp 0:00:02
+        user-identity default-domain LOCAL
+        aaa-server RADIUS_GROUP protocol radius
+        aaa-server RADIUS_GROUP (NDM_INTERFACE) host 10.1.48.10
+         key *****
+        aaa-server RADIUS_GROUP (NDM_INTERFACE) host 10.1.48.11
+         key *****
+        aaa authentication ssh console RADIUS_GROUP LOCAL
+        aaa authentication login-history
+        http server enable
+        http server idle-timeout 5
+        http 10.1.48.0 255.255.255.0 NDM_INTERFACE
+        snmp-server group NETOPS v3 priv
+        snmp-server user FWADMIN NETOPS v3 engineID 80000009fe1c6f7a1d3e5c4b2a encrypted auth sha 3c:9a:41:7e:0b:d2 priv aes 256 8f:12:6d:a4:57:e9
+        snmp-server host NDM_INTERFACE 10.1.48.10 version 3 FWADMIN
+        no snmp-server location
+        no snmp-server contact
+        snmp-server enable traps snmp authentication linkup linkdown coldstart warmstart
+        crypto ipsec security-association pmtu-aging infinite
+        crypto ca trustpoint _SmartCallHome_ServerCA
+         no validation-usage
+         crl configure
+        crypto ca trustpool policy
+        telnet timeout 5
+        ssh stricthostkeycheck
+        ssh cipher encryption fips
+        ssh cipher integrity high
+        ssh 10.1.48.0 255.255.255.0 NDM_INTERFACE
+        ssh timeout 5
+        ssh version 2
+        ssh key-exchange group dh-group14-sha256
+        console timeout 5
+        quota management-session 2
+        threat-detection basic-threat
+        threat-detection statistics access-list
+        no threat-detection statistics tcp-intercept
+        ntp authentication-key 1 sha256 *****
+        ntp authenticate
+        ntp trusted-key 1
+        ntp server 10.1.12.2 key 1 source NDM_INTERFACE prefer
+        ntp server 10.1.48.10 key 1 source NDM_INTERFACE
+        dynamic-access-policy-record DfltAccessPolicy
+        username LAST_RESORT password ***** pbkdf2 privilege 15
+        password-policy minimum-length 15
+        password-policy minimum-changes 8
+        password-policy minimum-uppercase 1
+        password-policy minimum-lowercase 1
+        password-policy minimum-numeric 1
+        password-policy minimum-special 1
+        fips enable
+        !
+        class-map inspection_default
+         match default-inspection-traffic
+        !
+        policy-map global_policy
+         class inspection_default
+          inspect ftp
+          inspect icmp
+        !
+        service-policy global_policy global
+        event manager applet BACKUP_CONFIG
+         event syslog id 111010
+         action 1 cli command "copy startup-config scp://backup@10.1.48.30//opt/config_backup"
+         action 2 syslog priority informational msg "Configuration backup was executed"
+        prompt hostname context
+        no call-home reporting anonymous
+        Cryptochecksum:5e1d9a1c7f0b4a2e8d6c3b9f1a2e4d7c
+        : end
+    # group without servers
+    - outcome: TESTS_FAILED
+      configuration: |
+        : Saved
+
+        :
+        : Serial Number: JAD2214XXXX
+        : Hardware:   ASA5516, 8192 MB RAM, CPU Atom C2000 series 2416 MHz, 1 CPU (8 cores)
+        :
+        ASA Version 9.18(4)
+        !
+        hostname ASA1-STIG
+        domain-name example.mil
+        enable password ***** pbkdf2
+        names
+        no mac-address auto
+
+        !
+        interface GigabitEthernet1/1
+         nameif OUTSIDE
+         security-level 0
+         ip address 203.0.113.2 255.255.255.252
+        !
+        interface GigabitEthernet1/2
+         nameif INSIDE
+         security-level 100
+         ip address 10.1.22.1 255.255.255.0
+        !
+        interface Management1/1
+         management-only
+         nameif NDM_INTERFACE
+         security-level 100
+         ip address 10.1.48.1 255.255.255.0
+        !
+        banner login You are accessing a U.S. Government (USG) Information System (IS) that is provided
+        banner login for USG-authorized use only.
+        banner login By using this IS (which includes any device attached to this IS), you consent to the
+        banner login following conditions:
+        banner login -The USG routinely intercepts and monitors communications on this IS for purposes
+        banner login including, but not limited to, penetration testing, COMSEC monitoring, network
+        banner login operations and defense, personnel misconduct (PM), law enforcement (LE), and
+        banner login counterintelligence (CI) investigations.
+        banner login -At any time, the USG may inspect and seize data stored on this IS.
+        ftp mode passive
+        dns server-group DefaultDNS
+         domain-name example.mil
+        object network MGMT_NET
+         subnet 10.1.48.0 255.255.255.0
+        access-list INSIDE_IN extended permit ip 10.1.22.0 255.255.255.0 any
+        pager lines 24
+        logging enable
+        logging timestamp
+        logging buffer-size 1048576
+        logging buffered informational
+        logging trap notifications
+        logging flash-bufferwrap
+        logging flash-minimum-free 4000
+        logging flash-maximum-allocation 4000
+        logging host NDM_INTERFACE 10.1.48.10 6/1514
+        logging host NDM_INTERFACE 10.1.48.11 6/1514
+        mtu OUTSIDE 1500
+        mtu INSIDE 1500
+        mtu NDM_INTERFACE 1500
+        no failover
+        no monitor-interface service-module
+        icmp unreachable rate-limit 1 burst-size 1
+        no asdm history enable
+        arp timeout 14400
+        no arp permit-nonconnected
+        arp rate-limit 16384
+        access-group INSIDE_IN in interface INSIDE
+        route OUTSIDE 0.0.0.0 0.0.0.0 203.0.113.1 1
+        timeout xlate 3:00:00
+        timeout pat-xlate 0:00:30
+        timeout conn 1:00:00 half-closed 0:10:00 udp 0:02:00 sctp 0:02:00 icmp 0:00:02
+        user-identity default-domain LOCAL
+        aaa-server RADIUS_GROUP protocol radius
+        aaa-server RADIUS_GROUP (NDM_INTERFACE) host 10.1.48.10
+         key *****
+        aaa-server RADIUS_GROUP (NDM_INTERFACE) host 10.1.48.11
+         key *****
+        aaa authentication serial console RADIUS_GROUP LOCAL
+        aaa authentication ssh console TACACS_GROUP LOCAL
+        aaa authentication login-history
+        http server enable
+        http server idle-timeout 5
+        http 10.1.48.0 255.255.255.0 NDM_INTERFACE
+        snmp-server group NETOPS v3 priv
+        snmp-server user FWADMIN NETOPS v3 engineID 80000009fe1c6f7a1d3e5c4b2a encrypted auth sha 3c:9a:41:7e:0b:d2 priv aes 256 8f:12:6d:a4:57:e9
+        snmp-server host NDM_INTERFACE 10.1.48.10 version 3 FWADMIN
+        no snmp-server location
+        no snmp-server contact
+        snmp-server enable traps snmp authentication linkup linkdown coldstart warmstart
+        crypto ipsec security-association pmtu-aging infinite
+        crypto ca trustpoint _SmartCallHome_ServerCA
+         no validation-usage
+         crl configure
+        crypto ca trustpool policy
+        telnet timeout 5
+        ssh stricthostkeycheck
+        ssh cipher encryption fips
+        ssh cipher integrity high
+        ssh 10.1.48.0 255.255.255.0 NDM_INTERFACE
+        ssh timeout 5
+        ssh version 2
+        ssh key-exchange group dh-group14-sha256
+        console timeout 5
+        quota management-session 2
+        threat-detection basic-threat
+        threat-detection statistics access-list
+        no threat-detection statistics tcp-intercept
+        ntp authentication-key 1 sha256 *****
+        ntp authenticate
+        ntp trusted-key 1
+        ntp server 10.1.12.2 key 1 source NDM_INTERFACE prefer
+        ntp server 10.1.48.10 key 1 source NDM_INTERFACE
+        dynamic-access-policy-record DfltAccessPolicy
+        username LAST_RESORT password ***** pbkdf2 privilege 15
+        password-policy minimum-length 15
+        password-policy minimum-changes 8
+        password-policy minimum-uppercase 1
+        password-policy minimum-lowercase 1
+        password-policy minimum-numeric 1
+        password-policy minimum-special 1
+        fips enable
+        !
+        class-map inspection_default
+         match default-inspection-traffic
+        !
+        policy-map global_policy
+         class inspection_default
+          inspect ftp
+          inspect icmp
+        !
+        service-policy global_policy global
+        event manager applet BACKUP_CONFIG
+         event syslog id 111010
+         action 1 cli command "copy startup-config scp://backup@10.1.48.30//opt/config_backup"
+         action 2 syslog priority informational msg "Configuration backup was executed"
+        prompt hostname context
+        no call-home reporting anonymous
+        Cryptochecksum:5e1d9a1c7f0b4a2e8d6c3b9f1a2e4d7c
+        : end
+    # no ASA configuration in the backup
+    - outcome: OK
+      configuration: |
+        ERROR: % Invalid input detected at '^' marker.

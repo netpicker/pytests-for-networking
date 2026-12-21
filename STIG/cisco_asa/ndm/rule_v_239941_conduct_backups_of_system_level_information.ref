@@ -1,0 +1,26 @@
+.rule_v_239941_conduct_backups_of_system_level_information:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239941 / CASA-ND-001350 / CAT II
+                  The Cisco ASA must be configured to conduct backups of system-level information contained in the information system when changes occur.
+
+    Check:        Review the Cisco ASA configuration to verify it is compliant with this requirement. The example configuration below will send the configuration to an SCP server when a configuration change occurs.
+
+                  event manager applet BACKUP_CONFIG
+                    event syslog id 111010
+                    action 1 cli command "copy startup-config scp://userx:xxxxxxx@10.1.48.10//opt/config_backup"
+                    action 2 syslog priority informational msg "Configuration backup was executed"
+
+                  Note: Tools such as Cisco Security Manager, Cisco Prime Infrastructure, Firemon, or Tripwire can be used to back up the configuration.
+
+                  If the Cisco ASA is not configured to conduct backups of the configuration when changes occur, this is a finding.
+
+    Remediation:  Configure the Cisco ASA to send the configuration to an SCP server when a configuration change occurs as shown in the example below.
+
+                  ASA(config)# event manager applet BACKUP_CONFIG
+                  ASA(config-applet)# event syslog id 111010
+                  ASA(config-applet)# action 1 cli command " copy startup-config scp://userx:xxxxxxx@10.1.48.10//opt/config_backup”
+                  ASA(config-applet)# action 2 syslog priority informational msg "Configuration backup was executed"
+                  ASA(config-applet)# end
+
+.

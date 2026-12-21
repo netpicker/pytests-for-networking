@@ -1,0 +1,18 @@
+.rule_v_239901_enforce_approved_authorizations_for_controlling:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239901 / CASA-ND-000140 / CAT II
+                  The Cisco ASA must be configured to enforce approved authorizations for controlling the flow of management information within the Cisco ASA based on information flow control policies.
+
+    Check:        Review the Cisco ASA configuration to verify that management access is restricted to specific IP address space as shown in the example below.
+
+                  ssh x.x.x.0 255.255.255.0 INSIDE
+
+                  If the Cisco ASA is not configured to enforce approved authorizations for controlling the flow of management information within the device based on control policies, this is a finding.
+
+    Remediation:  Configure the Cisco ASA to restrict management access to specific IP addresses via SSH as shown in the example below.
+
+                  ASA(config)# ssh x.x.x.0 255.255.255.0 INSIDE
+                  ASA(config)# end
+
+.

@@ -1,0 +1,22 @@
+.rule_v_239927_authenticate_simple_network_management_protocol:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239927 / CASA-ND-001050 / CAT II
+                  The Cisco ASA must be configured to authenticate Simple Network Management Protocol (SNMP) messages using a FIPS-validated Keyed-Hash Message Authentication Code (HMAC).
+
+    Check:        Review the Cisco ASA configuration to verify that it is compliant with this requirement as shown in the example below.
+
+                  snmp-server group NETOPS v3 priv
+                  snmp-server user FWADMIN NETOPS v3 engineID xxxxxxxxxxxx encrypted auth sha xxxxxxxxxxxxxxxx
+                  snmp-server host NDM_INTERFACE 10.1.48.10  version 3 FWADMIN
+
+                  If the Cisco ASA is not configured to authenticate SNMP messages using a FIPS-validated HMAC, this is a finding.
+
+    Remediation:  Configure the Cisco ASA to authenticate SNMP messages as shown in the example below.
+
+                  ASA(config)# snmp-server group NETOPS v3 priv
+                  ASA(config)# snmp-server user FWADMIN NETOPS v3 auth sha xxxxxxxxxxxxxxx
+                  ASA(config)# snmp-server host NDM_INTERFACE 10.1.48.10  version 3 FWADMIN
+                  ASA(config)# end
+
+.

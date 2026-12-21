@@ -1,0 +1,22 @@
+.rule_v_239921_audit_the_execution_of_privileged_functions:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239921 / CASA-ND-000910 / CAT II
+                  The Cisco ASA must be configured to audit the execution of privileged functions.
+
+    Check:        Review the Cisco ASA configuration to verify that it is compliant with this requirement. The configuration example below will log all configuration changes.
+
+                  logging enable
+                  logging buffered informational
+
+                  Note: The ASA will log all EXEC-mode commands.
+
+                  If the Cisco ASA is not configured to log all configuration changes, this is a finding.
+
+    Remediation:  Configure the Cisco ASA to log all configuration changes as shown in the following example.
+
+                  ASA(config)# logging enable
+                  ASA(config)# logging buffered informational
+                  ASA(config)# end
+
+.

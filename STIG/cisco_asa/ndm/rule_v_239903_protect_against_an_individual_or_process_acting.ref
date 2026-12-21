@@ -1,0 +1,22 @@
+.rule_v_239903_protect_against_an_individual_or_process_acting:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239903 / CASA-ND-000210 / CAT II
+                  The Cisco ASA must be configured to protect against an individual (or process acting on behalf of an individual) falsely denying having performed organization-defined actions to be covered by non-repudiation.
+
+    Check:        Review the Cisco ASA configuration to verify that it is compliant with this requirement. The configuration should look similar to the example below:
+
+                  logging enable
+                  logging buffered informational
+
+                  Note: The ASA will log all EXEC-mode commands that include the name of the user. The ASA also logs the name of the user entering the enable command.
+
+                  If logging of administrator activity is not configured, this is a finding.
+
+    Remediation:  Configure the ASA to log administrator activity as shown below.
+
+                  ASA(config)# logging enable
+                  ASA(config)# logging buffered informational
+                  ASA(config)# end
+
+.

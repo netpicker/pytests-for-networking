@@ -1,0 +1,22 @@
+.rule_v_239938_generate_audit_records_when_concurrent_logons:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239938 / CASA-ND-001250 / CAT II
+                  The Cisco ASA must be configured to generate audit records when concurrent logons from different workstations occur.
+
+    Check:        Review the Cisco ASA configuration to verify it is compliant with this requirement. The configuration should look similar to the example below.
+
+                  logging enable
+                  logging buffered informational
+
+                  Note: The ASA will log all login attempts including the IP address of the workstation.
+
+                  If the Cisco ASA is not configured to generate log records when concurrent logons from different workstations occur, this is a finding.
+
+    Remediation:  Configure the Cisco ASA to log all logon attempts as shown in the example below.
+
+                  ASA(config)# logging enable
+                  ASA(config)# logging buffered informational
+                  ASA(config)# end
+
+.

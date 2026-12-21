@@ -1,0 +1,24 @@
+.rule_v_239923_generate_an_immediate_real_time_alert_of_all_audit:
+
+    STIG:         Cisco ASA NDM STIG V2R5 (01 Jul 2026)
+                  V-239923 / CASA-ND-000930 / CAT II
+                  The Cisco ASA must be configured to generate an immediate real-time alert of all audit failure events requiring real-time alerts.
+
+    Check:        Review the Cisco ASA configuration to verify it is compliant with this requirement as shown in the example below.
+
+                  logging trap critical
+                  logging host NDM_INTERFACE 10.1.48.10
+
+                  Note: The parameter critical can replaced with a lesser severity (i.e., error, warning, notice, informational). A logging list can be used as an alternative to the severity level.
+
+                  If the Cisco ASA is not configured to generate an alert for all audit failure events, this is a finding.
+
+    Remediation:  Configure the Cisco ASA to send critical to emergency log messages to the syslog server as shown in the example below.
+
+                  ASA(config)# logging host NDM_INTERFACE 10.1.48.10
+                  ASA(config)# logging trap critical
+                  ASA(config)# end
+
+                  Note: The parameter critical can replaced with a lesser severity (i.e., error, warning, notice, informational).
+
+.
