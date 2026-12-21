@@ -9,6 +9,15 @@ Netpicker rules for the DISA [Security Technical Implementation Guides](https://
 | `juniper_junos` | [Juniper Router NDM V3R2](juniper_junos/README.md) | 49 | 44 |
 | `paloalto_panos` | [Palo Alto Networks NDM V3R4](paloalto_panos/README.md) (sunset by DISA) | 35 | 30 |
 | `cisco_nxos` | [Cisco NX-OS Switch NDM V3R6](cisco_nxos/README.md) | 42 | 39 |
+| `cisco_xe` | [Cisco IOS XE Router NDM V3R5](cisco_xe/README.md) | 42 | 39 |
+| `cisco_xe` | [Cisco IOS XE Switch NDM V3R4](cisco_xe/README.md) | 42 | 39 |
+| `cisco_xr` | [Cisco IOS XR Router NDM V3R6](cisco_xr/README.md) | 27 | 24 |
+| `cisco_asa` | [Cisco ASA NDM V2R5](cisco_asa/README.md) | 47 | 44 |
+| `arista_eos` | [Arista MLS EOS 4.X NDM V2R2](arista_eos/README.md) | 21 | 17 |
+| `juniper_junos` | [Juniper EX Series Switches NDM V2R5](juniper_junos/README.md#juniper-ex-series-switches-ndm-stig) | 55 | 50 |
+| `juniper_junos` | [Juniper SRX Services Gateway NDM V3R3](juniper_junos/README.md#juniper-srx-services-gateway-ndm-stig) | 68 | 64 |
+| `f5_bigip` | [F5 BIG-IP TMOS NDM V1R3](f5_bigip/README.md) | 29 | 22 |
+| `aruba_os` | [HPE Aruba Networking AOS NDM V1R2](aruba_os/README.md) | 37 | 34 |
 
 ## Layout
 
@@ -19,7 +28,9 @@ tests/STIG/<platform>/<module>/rule_v_<vid>_<slug>.yml   YAML rule tests: compli
 ```
 
 `<module>` is the STIG of the device role: `ndm` (Network Device Management: AAA, logging, NTP, banners,
-crypto), and later `alg` (firewall), `rtr` (router), `l2s` (switch) and `idps`.
+crypto), and later `alg` (firewall), `rtr` (router), `l2s` (switch) and `idps`. When a platform has several NDM
+STIGs, the module names the product: `ndm_router` / `ndm_switch` (IOS XE), `ndm_ex` / `ndm_srx` (Junos; `ndm` is
+the Juniper Router NDM STIG).
 
 ## Conventions
 
