@@ -1,0 +1,21 @@
+defaults:
+  devices:
+    - platform: fortinet
+
+tests:
+  rule_v_234194_generate_log_records_for_a_locally_developed_list:
+    # manual check: skipped
+    - outcome: OK
+      configuration: |
+        config system global
+            set admin-concurrent disable
+            set admin-https-ssl-versions tlsv1-2 tlsv1-3
+            set admin-lockout-duration 900
+            set admin-lockout-threshold 3
+            set admin-login-max 100
+            set admintimeout 10
+            set cli-audit-log enable
+            set hostname "FGT-STIG"
+            set pre-login-banner enable
+            set timezone "US/Eastern"
+        end

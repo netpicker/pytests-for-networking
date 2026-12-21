@@ -1,0 +1,60 @@
+defaults:
+  devices:
+    - platform: fortinet
+
+tests:
+  rule_v_234217_protect_against_known_types_of_denial_of_service:
+    # enabled DoS policy
+    - outcome: OK
+      configuration: |
+        config firewall DoS-policy
+            edit 1
+                set name "mgmt-dos"
+                set interface "mgmt"
+                set srcaddr "all"
+                set dstaddr "all"
+                set service "ALL"
+                config anomaly
+                    edit "tcp_syn_flood"
+                        set status enable
+                        set action block
+                        set threshold 2000
+                    next
+                end
+            next
+        end
+    # disabled DoS policy
+    - outcome: TESTS_FAILED
+      configuration: |
+        config firewall DoS-policy
+            edit 1
+                set name "mgmt-dos"
+                set status disable
+                set interface "mgmt"
+                set srcaddr "all"
+                set dstaddr "all"
+                set service "ALL"
+                config anomaly
+                    edit "tcp_syn_flood"
+                        set status enable
+                        set action block
+                        set threshold 2000
+                    next
+                end
+            next
+        end
+    # no DoS policy
+    - outcome: TESTS_FAILED
+      configuration: |
+        config system global
+            set admin-concurrent disable
+            set admin-https-ssl-versions tlsv1-2 tlsv1-3
+            set admin-lockout-duration 900
+            set admin-lockout-threshold 3
+            set admin-login-max 100
+            set admintimeout 10
+            set cli-audit-log enable
+            set hostname "FGT-STIG"
+            set pre-login-banner enable
+            set timezone "US/Eastern"
+        end

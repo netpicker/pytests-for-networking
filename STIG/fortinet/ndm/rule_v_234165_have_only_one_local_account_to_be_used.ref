@@ -1,0 +1,27 @@
+.rule_v_234165_have_only_one_local_account_to_be_used:
+
+    STIG:         Fortinet FortiGate Firewall NDM STIG V1R6 (30 Sep 2026)
+                  V-234165 / FGFW-ND-000030 / CAT II
+                  The FortiGate device must have only one local account to be used as the account of last resort in the event the authentication server is unavailable.
+
+    Check:        Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Click System.
+                  2. Click Administrators.
+                  3. Verify the admin account is the only account configured as Type Local.
+
+                  If more than one local user account exists, this is a finding.
+
+    Remediation:  Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Click System.
+                  2. Click Administrators.
+                  3. Review list of administrators and determine if any besides admin have Type listed as Local
+                  4. For any with type Local, click Administrator, and then click Edit to change to remote authentication, or Delete to remove the administrator
+                  5. To change the administrator to remote authentication, in Type select "Match a user on a remote server group".
+                  6. In Remote User Group, select the appropriate configured remote user group.
+                  7. Click OK.
+                  8. Repeat for all administrators, besides admin that have local authentication listed.
+                  9. Click OK.
+
+.

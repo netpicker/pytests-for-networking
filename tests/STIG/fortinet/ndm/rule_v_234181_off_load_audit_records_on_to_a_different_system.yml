@@ -1,0 +1,45 @@
+defaults:
+  devices:
+    - platform: fortinet
+
+tests:
+  rule_v_234181_off_load_audit_records_on_to_a_different_system:
+    # syslog server enabled
+    - outcome: OK
+      configuration: |
+        config log syslogd setting
+            set status enable
+            set server "10.0.0.50"
+            set mode reliable
+        end
+        config log syslogd2 setting
+            set status disable
+        end
+    # FortiAnalyzer enabled
+    - outcome: OK
+      configuration: |
+        config log fortianalyzer setting
+            set status enable
+            set server "10.0.0.70"
+        end
+    # remote logging disabled
+    - outcome: TESTS_FAILED
+      configuration: |
+        config log syslogd setting
+            set status disable
+            set server "10.0.0.50"
+            set mode reliable
+        end
+        config log syslogd2 setting
+            set status disable
+        end
+    # enabled without a server
+    - outcome: TESTS_FAILED
+      configuration: |
+        config log syslogd setting
+            set status enable
+            set mode reliable
+        end
+        config log syslogd2 setting
+            set status disable
+        end

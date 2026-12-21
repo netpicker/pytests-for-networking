@@ -1,0 +1,28 @@
+.rule_v_234217_protect_against_known_types_of_denial_of_service:
+
+    STIG:         Fortinet FortiGate Firewall NDM STIG V1R6 (30 Sep 2026)
+                  V-234217 / FGFW-ND-000290 / CAT II
+                  The FortiGate device must protect against known types of denial-of-service (DoS) attacks by employing organization-defined security safeguards.
+
+    Check:        Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Click "Policy and Objects".
+                  2. Click" IPv4 DoS Policy" or "IPv6 DoS Policy".
+                  3. Identify the port designated for FortiGate device management.
+                  4. Select the policy and click "Edit".
+                  5. Verify appropriate L3 Anomalies and L4 Anomalies are configured to meet the organization requirement.
+                  6. Verify the policy is Enabled.
+
+                  If appropriate DoS policies are not defined or are disabled, this is a finding.
+
+    Remediation:  Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Click "Policy and Objects".
+                  2. Click "IPv4 DoS Policy" or "IPv6 DoS Policy".
+                  3. Identify the port designated for FortiGate device management.
+                  4. Click "+Create New".
+                  5. Define the Incoming Interface, Source Address, Destination Address, and Services.
+                  6. Configure L3 Anomalies, and L4 Anomalies to meet the organization requirement.
+                  7. Click "OK".
+
+.

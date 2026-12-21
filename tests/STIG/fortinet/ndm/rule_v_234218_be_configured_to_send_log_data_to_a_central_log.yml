@@ -1,0 +1,45 @@
+defaults:
+  devices:
+    - platform: fortinet
+
+tests:
+  rule_v_234218_be_configured_to_send_log_data_to_a_central_log:
+    # syslog server enabled
+    - outcome: OK
+      configuration: |
+        config log syslogd setting
+            set status enable
+            set server "10.0.0.50"
+            set mode reliable
+        end
+        config log syslogd2 setting
+            set status disable
+        end
+    # FortiAnalyzer enabled
+    - outcome: OK
+      configuration: |
+        config log fortianalyzer setting
+            set status enable
+            set server "10.0.0.70"
+        end
+    # remote logging disabled
+    - outcome: TESTS_FAILED
+      configuration: |
+        config log syslogd setting
+            set status disable
+            set server "10.0.0.50"
+            set mode reliable
+        end
+        config log syslogd2 setting
+            set status disable
+        end
+    # enabled without a server
+    - outcome: TESTS_FAILED
+      configuration: |
+        config log syslogd setting
+            set status enable
+            set mode reliable
+        end
+        config log syslogd2 setting
+            set status disable
+        end

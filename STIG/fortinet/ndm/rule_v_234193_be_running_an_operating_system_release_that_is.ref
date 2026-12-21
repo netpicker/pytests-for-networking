@@ -1,0 +1,21 @@
+.rule_v_234193_be_running_an_operating_system_release_that_is:
+
+    STIG:         Fortinet FortiGate Firewall NDM STIG V1R6 (30 Sep 2026)
+                  V-234193 / FGFW-ND-000170 / CAT I
+                  The FortiGate device must be running an operating system release that is currently supported by the vendor.
+
+    Check:        Log in to the Fortinet Support Portal and review the Product Life Cycle Software "End of Support Date".
+
+                  Log in to the FortiGate with Super-Admin privilege in the GUI and review the Dashboard >> Status >> System Information widget for Firmware version.
+
+                  If the firmware listed in the FortiGate is not supported based on the Product Life Cycle page, this is a finding.
+
+    Remediation:  Go to the Fortinet Upgrade Path Tool and select the platform that is being upgraded, the current FortiOS version, and the desired FortiOS version, and then click "Go".
+
+                  Log in to the Fortinet Support Portal and go to Download >> Firmware Images and download the listed firmware versions from the Upgrade Path Tool.
+
+                  Log in to the FortiGate GUI with Super-Admin privilege and go to System >> Firmware. Upload the target firmware file under "Upload Firmware >> Browse" and then click "Backup config and upgrade”.
+
+                  Repeat as necessary as defined by the Upgrade Path Tool.
+
+.

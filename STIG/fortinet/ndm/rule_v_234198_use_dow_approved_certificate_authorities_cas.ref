@@ -1,0 +1,25 @@
+.rule_v_234198_use_dow_approved_certificate_authorities_cas:
+
+    STIG:         Fortinet FortiGate Firewall NDM STIG V1R6 (30 Sep 2026)
+                  V-234198 / FGFW-ND-000195 / CAT II
+                  The FortiGate device must use DoW-approved Certificate Authorities (CAs) for public key certificates.
+
+    Check:        Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Click "System".
+                  2. Click "Certificates".
+                  3. Verify CAs are approved providers.
+
+                  If the public key certificates are not from an approved service provider, this is a finding.
+
+    Remediation:  1. Obtain CA certificate from a DoW-approved provider.
+                  2. Log in to the FortiGate GUI with Super-Admin privilege.
+                  3. Click "System".
+                  4. Click "Certificates".
+                  5. Click "Import" in the toolbar.
+                  6. Click CA Certificate.
+                  7. On the Import CA Certificate page, select "Type File".
+                  8. Locate the certificate file and upload the certificate file.
+                  9. Click "OK" to import the certificate.
+
+.

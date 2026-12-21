@@ -1,0 +1,70 @@
+defaults:
+  devices:
+    - platform: fortinet
+
+tests:
+  rule_v_234202_authenticate_network_time_protocol_ntp_sources:
+    # authenticated servers
+    - outcome: OK
+      configuration: |
+        config system ntp
+            set ntpsync enable
+            set type custom
+            set syncinterval 60
+            config ntpserver
+                edit 1
+                    set server "10.0.0.1"
+                    set authentication enable
+                    set key-id 1
+                    set key ENC W3ExAmPlE=
+                next
+                edit 2
+                    set server "10.0.0.2"
+                    set authentication enable
+                    set key-id 2
+                    set key ENC W3ExAmPlE=
+                next
+            end
+        end
+    # one server without authentication
+    - outcome: TESTS_FAILED
+      configuration: |
+        config system ntp
+            set ntpsync enable
+            set type custom
+            set syncinterval 60
+            config ntpserver
+                edit 1
+                    set server "10.0.0.1"
+                    set authentication enable
+                    set key-id 1
+                    set key ENC W3ExAmPlE=
+                next
+                edit 2
+                    set server "10.0.0.2"
+                    set key ENC W3ExAmPlE=
+                next
+            end
+        end
+    # FortiGuard NTP
+    - outcome: TESTS_FAILED
+      configuration: |
+        config system ntp
+            set ntpsync enable
+            set type fortiguard
+            set syncinterval 60
+            config ntpserver
+                edit 1
+                    set server "10.0.0.1"
+                    set authentication enable
+                    set key-id 1
+                    set key ENC W3ExAmPlE=
+                next
+                edit 2
+                    set server "10.0.0.2"
+                    set authentication enable
+                    set key-id 2
+                    set key ENC W3ExAmPlE=
+                next
+            end
+        end

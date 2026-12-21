@@ -1,0 +1,19 @@
+.rule_v_234220_only_install_patches_or_updates_that_are_validated:
+
+    STIG:         Fortinet FortiGate Firewall NDM STIG V1R6 (30 Sep 2026)
+                  V-234220 / FGFW-ND-000305 / CAT II
+                  The FortiGate device must only install patches or updates that are validated by the vendor via digital signature or hash.
+
+    Check:        Verify the process used to apply updates and patches to the system.
+
+                  If the system is updated via a FortiGuard or FortiManager server, those solutions meet the requirement and this is NOT a finding.
+
+                  If the system is not using a FortiGuard or FortiManager server, and a process is not defined to manually verify the update hash value with the vendor site, this is a finding.
+
+    Remediation:  Administrators can download software directly from a FortiGuard or FortiManager server. These servers are authenticated using digital certificates that ensure identity and non-repudiation of the source packages. This is a preferred method of applying updates.
+
+                   The Administrator can also download the software from Fortinet's support website portal. The website includes a file checksum to verify file integrity prior to uploading.
+
+                  Develop a process to download the update files from the Fortinet website, and manually compare the download hash to the hash value provided on the vendor site before applying the update files to the system.
+
+.

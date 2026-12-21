@@ -1,0 +1,33 @@
+.rule_v_234219_limit_the_number_of_logon_and_user_sessions:
+
+    STIG:         Fortinet FortiGate Firewall NDM STIG V1R6 (30 Sep 2026)
+                  V-234219 / FGFW-ND-000300 / CAT II
+                  The FortiGate device must limit the number of logon and user sessions.
+
+    Check:        Log in to the FortiGate GUI with Super-Admin privilege and open a CLI console available from the GUI.
+                  or
+                  Connect via SSH.
+
+                  Run the following command:
+                  show full-configuration sys global | grep -i admin
+
+                  Check the output of the following lines:
+                  set admin-concurrent disable
+                  set admin-login-max <number as defined by the organization>
+
+                  If set admin-concurrent is not set to disable, this is a finding.
+                  If set admin-login-max is not set to a number defined by the organization, this is a finding. The default setting is 100.
+
+    Remediation:  Log in to the FortiGate GUI with Super-Admin privilege and open a CLI console available from the GUI.
+                  or
+                  Connect via SSH.
+
+                  Execute the following commands:
+                  config system global
+                  set admin-concurrent disable
+                  set admin-login-max <number defined by the organization>
+                  end
+
+                  With the implementation of this requirement, the organization can limit each administrator to one active session and limit the total number of concurrent administrator sessions to a value deemed appropriate.
+
+.

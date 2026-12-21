@@ -9,7 +9,7 @@ Applies to the folders in RULE_DIRS. Enabled in .flake8 under [flake8:local-plug
 import ast
 from pathlib import PurePath
 
-RULE_DIRS = ('ANTA',)
+RULE_DIRS = ('ANTA', 'STIG')
 
 
 def _describe(node: ast.stmt) -> str:

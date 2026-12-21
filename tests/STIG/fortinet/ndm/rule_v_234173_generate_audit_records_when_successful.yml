@@ -1,0 +1,58 @@
+defaults:
+  devices:
+    - platform: fortinet
+
+tests:
+  rule_v_234173_generate_audit_records_when_successful:
+    # event and system logging enabled
+    - outcome: OK
+      configuration: |
+        config log eventfilter
+            set event enable
+            set system enable
+            set vpn enable
+            set user enable
+            set router enable
+        end
+    # not shown: FortiOS defaults to enable
+    - outcome: OK
+      configuration: |
+        config log eventfilter
+        end
+    # VDOM device
+    - outcome: OK
+      configuration: |
+        config vdom
+        edit root
+        config log eventfilter
+            set event enable
+            set system enable
+            set vpn enable
+            set user enable
+            set router enable
+        end
+        next
+        end
+    # system event logging disabled
+    - outcome: TESTS_FAILED
+      configuration: |
+        config log eventfilter
+            set event enable
+            set system disable
+            set vpn enable
+            set user enable
+            set router enable
+        end
+    # all event logging disabled
+    - outcome: TESTS_FAILED
+      configuration: |
+        config log eventfilter
+            set event disable
+            set system enable
+            set vpn enable
+            set user enable
+            set router enable
+        end
+    # no backup yet: skipped
+    - outcome: OK
+      configuration: ""

@@ -1,0 +1,67 @@
+defaults:
+  devices:
+    - platform: fortinet
+
+tests:
+  rule_v_234165_have_only_one_local_account_to_be_used:
+    # only admin is local
+    - outcome: OK
+      configuration: |
+        config system accprofile
+            edit "prof_admin"
+                set sysgrp read
+                set loggrp read
+            next
+            edit "netops"
+                set sysgrp read-write
+                set loggrp read-write
+            next
+            edit "auditor"
+                set sysgrp none
+                set loggrp none
+                set fwgrp read
+            next
+        end
+        config system admin
+            edit "admin"
+                set accprofile "super_admin"
+                set vdom "root"
+                set password ENC SH2ExAmPlE=
+            next
+            edit "jdoe"
+                set remote-auth enable
+                set accprofile "auditor"
+                set vdom "root"
+                set remote-group "LDAP-Admins"
+            next
+        end
+    # a second local account
+    - outcome: TESTS_FAILED
+      configuration: |
+        config system accprofile
+            edit "prof_admin"
+                set sysgrp read
+                set loggrp read
+            next
+            edit "netops"
+                set sysgrp read-write
+                set loggrp read-write
+            next
+            edit "auditor"
+                set sysgrp none
+                set loggrp none
+                set fwgrp read
+            next
+        end
+        config system admin
+            edit "admin"
+                set accprofile "super_admin"
+                set vdom "root"
+                set password ENC SH2ExAmPlE=
+            next
+            edit "jdoe"
+                set accprofile "auditor"
+                set vdom "root"
+                set remote-group "LDAP-Admins"
+            next
+        end

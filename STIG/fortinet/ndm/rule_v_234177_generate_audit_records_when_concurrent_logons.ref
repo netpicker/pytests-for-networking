@@ -1,0 +1,29 @@
+.rule_v_234177_generate_audit_records_when_concurrent_logons:
+
+    STIG:         Fortinet FortiGate Firewall NDM STIG V1R6 (30 Sep 2026)
+                  V-234177 / FGFW-ND-000090 / CAT II
+                  The FortiGate device must generate audit records when concurrent logons from different workstations occur.
+
+    Check:        Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Open a CLI console, via SSH or available from the GUI.
+                  2. Run the following command:
+                       # show full-configuration log eventfilter | grep -i 'event\|system'
+
+                  The output should be:
+                            set event enable
+                            set system enable
+
+                  If the event and system parameters are set to disable, this is a finding.
+
+    Remediation:  When Event Logging is enabled, the device will audit concurrent logons from different workstations. To enable event logging, log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Open a CLI console, via SSH or available from the GUI.
+                  2. Run the following command:
+
+                       # config log eventfilter
+                       #    set event enable
+                       #    set system enable
+                       # end
+
+.

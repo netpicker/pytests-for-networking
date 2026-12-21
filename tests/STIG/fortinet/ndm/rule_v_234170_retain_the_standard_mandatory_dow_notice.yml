@@ -1,0 +1,69 @@
+defaults:
+  devices:
+    - platform: fortinet
+
+tests:
+  rule_v_234170_retain_the_standard_mandatory_dow_notice:
+    # banner enabled with DoW text
+    - outcome: OK
+      configuration: |
+        config system global
+            set admin-concurrent disable
+            set admin-https-ssl-versions tlsv1-2 tlsv1-3
+            set admin-lockout-duration 900
+            set admin-lockout-threshold 3
+            set admin-login-max 100
+            set admintimeout 10
+            set cli-audit-log enable
+            set hostname "FGT-STIG"
+            set pre-login-banner enable
+            set timezone "US/Eastern"
+        end
+        config system replacemsg admin "pre_admin-disclaimer-text"
+            set buffer "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized
+        use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+        -The USG routinely intercepts and monitors communications on this IS."
+        end
+    # banner disabled
+    - outcome: TESTS_FAILED
+      configuration: |
+        config system global
+            set admin-concurrent disable
+            set admin-https-ssl-versions tlsv1-2 tlsv1-3
+            set admin-lockout-duration 900
+            set admin-lockout-threshold 3
+            set admin-login-max 100
+            set admintimeout 10
+            set cli-audit-log enable
+            set hostname "FGT-STIG"
+            set pre-login-banner disable
+            set timezone "US/Eastern"
+        end
+        config system replacemsg admin "pre_admin-disclaimer-text"
+            set buffer "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized
+        use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+        -The USG routinely intercepts and monitors communications on this IS."
+        end
+    # default banner text
+    - outcome: TESTS_FAILED
+      configuration: |
+        config system global
+            set admin-concurrent disable
+            set admin-https-ssl-versions tlsv1-2 tlsv1-3
+            set admin-lockout-duration 900
+            set admin-lockout-threshold 3
+            set admin-login-max 100
+            set admintimeout 10
+            set cli-audit-log enable
+            set hostname "FGT-STIG"
+            set pre-login-banner enable
+            set timezone "US/Eastern"
+        end
+        config system replacemsg admin "pre_admin-disclaimer-text"
+            set buffer "Welcome to the Government (USG) Information System (IS) that is provided for USG-authorized
+        use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:
+        -The USG routinely intercepts and monitors communications on this IS."
+        end
