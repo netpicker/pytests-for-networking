@@ -1,0 +1,27 @@
+.rule_v_234168_enforce_the_limit_of_three_consecutive_invalid:
+
+    STIG:         Fortinet FortiGate Firewall NDM STIG V1R6 (30 Sep 2026)
+                  V-234168 / FGFW-ND-000045 / CAT II
+                  The FortiGate device must enforce the limit of three consecutive invalid logon attempts, after which time it must lock out the user account from accessing the device for 15 minutes.
+
+    Check:        Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Open a CLI console, via SSH or available from the GUI.
+                  2. Confirm the output from the following command:
+                       # show full-configuration system global | grep -i admin-lockout
+                  The output should be:
+                            set admin-lockout-duration 900
+                            set admin-lockout-threshold 3
+
+                  If the admin-lockout-duration is not set to 900 and admin-lockout-threshold is not set to 3, this is a finding.
+
+    Remediation:  Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Open a CLI console, via SSH or available from the GUI.
+                  2. Run the following commands:
+                       # config system global
+                       # set admin-lockout-duration 900
+                       # set admin-lockout-threshold 3
+                       # end
+
+.

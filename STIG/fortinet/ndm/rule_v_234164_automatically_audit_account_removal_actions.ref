@@ -1,0 +1,48 @@
+.rule_v_234164_automatically_audit_account_removal_actions:
+
+    STIG:         Fortinet FortiGate Firewall NDM STIG V1R6 (30 Sep 2026)
+                  V-234164 / FGFW-ND-000020 / CAT II
+                  The FortiGate device must automatically audit account removal actions.
+
+    Check:        If the System category of Event Logging is enabled, then account removal is audited. To check that System and Event Logging is configured, log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Click Log and Report.
+                  2. Click Log Settings.
+                  3. Scroll down to Log Settings.
+                  4. Verify Event Logging is set to "All" (for most verbose logging) or "Customize" and include at least the System activity event.
+
+                  If the Event Logging is not set to "All" or "Customize" with System enabled, then account removal is not audited, and this is a finding.
+
+                  or
+
+                  1. Open a CLI console, via SSH or available from the GUI.
+                  2. Run the following command:
+
+                       # show full-configuration log eventfilter | grep -i 'event\|system'
+                  The output should be:
+                       set event enable
+                       set system enable
+
+                  If event and system parameters are set to disable, then account removal is not audited, and this is a finding.
+
+    Remediation:  This fix can be performed on the FortiGate GUI or on the CLI.
+                  Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Click Log and Report.
+                  2. Click Log Settings.
+                  3. Scroll down to Log Settings.
+                  4. For Event Logging options, click "All" (for most verbose logging) or "Customize" and include at least System activity event.
+                  5. Click Apply.
+
+                  or
+
+                  1. Open a CLI console, via SSH or available from the GUI.
+                  2. Run the following command:
+                       # config log eventfilter
+                       #    set event enable
+                       #    set system enable
+                       #    set endpoint enable
+                       #    set user enable
+                       # end
+
+.

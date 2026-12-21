@@ -1,0 +1,27 @@
+.rule_v_234195_conduct_backups_of_system_level_information:
+
+    STIG:         Fortinet FortiGate Firewall NDM STIG V1R6 (30 Sep 2026)
+                  V-234195 / FGFW-ND-000180 / CAT II
+                  The FortiGate device must conduct backups of system-level information contained in the information system when changes occur.
+
+    Check:        Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Click the admin menu available on the upper right-hand corner of the screen.
+                  2. Click Configuration.
+                  3. Click Revisions.
+                  4. Verify a list of saved backed-up configurations are available.
+
+                  If saved backups of system configuration do not exist, this is a finding.
+
+    Remediation:  Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Open a CLI console, via SSH or available from the GUI.
+                  2. Run the following command:
+                  # config system global
+                  #   set revision-backup-on-logout enable
+                  # end
+                  3. Integrate FortiGate with FortiManager or the organization’s central backup server using SSH to pull saved backups.
+
+                  Note: All backups performed by super admin contain global setting and settings for any VDOMs.
+
+.

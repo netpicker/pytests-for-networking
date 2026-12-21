@@ -1,0 +1,27 @@
+.rule_v_234180_allocate_audit_record_storage_capacity:
+
+    STIG:         Fortinet FortiGate Firewall NDM STIG V1R6 (30 Sep 2026)
+                  V-234180 / FGFW-ND-000105 / CAT II
+                  The FortiGate device must allocate audit record storage capacity in accordance with organization-defined audit record storage requirements.
+
+    Check:        Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Open a CLI console, via SSH or available from the GUI.
+                  2. Run the following command:
+                       # show full-configuration log disk setting | grep -i max-log-file-size
+
+                  The output should be:
+                            set max-log-file-size {INTEGER}
+
+                  If max-log-file-size for local disk storage is not set to the organization-defined audit record storage, this is a finding.
+
+    Remediation:  Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Open a CLI console, via SSH or available from the GUI.
+                  2. Run the following command:
+                       # config log disk setting
+                       #    set max-log-file-size {INTEGER 1 - 100 MB}
+                       #    set diskfull overwrite
+                       # end
+
+.

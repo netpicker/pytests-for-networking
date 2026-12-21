@@ -1,0 +1,66 @@
+defaults:
+  devices:
+    - platform: fortinet
+
+tests:
+  rule_v_234212_implement_cryptographic_mechanisms_using_a_fips:
+    # HTTPS and SSH
+    - outcome: OK
+      configuration: |
+        config system interface
+            edit "mgmt"
+                set ip 10.0.0.99 255.255.255.0
+                set allowaccess ping https ssh
+                set type physical
+            next
+            edit "port1"
+                set ip 192.0.2.1 255.255.255.0
+                set allowaccess ping
+                set type physical
+            next
+        end
+    # HTTP allowed
+    - outcome: TESTS_FAILED
+      configuration: |
+        config system interface
+            edit "mgmt"
+                set ip 10.0.0.99 255.255.255.0
+                set allowaccess ping http https ssh
+                set type physical
+            next
+            edit "port1"
+                set ip 192.0.2.1 255.255.255.0
+                set allowaccess ping
+                set type physical
+            next
+        end
+    # Telnet allowed
+    - outcome: TESTS_FAILED
+      configuration: |
+        config system interface
+            edit "mgmt"
+                set ip 10.0.0.99 255.255.255.0
+                set allowaccess ping https ssh
+                set type physical
+            next
+            edit "port1"
+                set ip 192.0.2.1 255.255.255.0
+                set allowaccess ping telnet
+                set type physical
+            next
+        end
+    # no SSH
+    - outcome: TESTS_FAILED
+      configuration: |
+        config system interface
+            edit "mgmt"
+                set ip 10.0.0.99 255.255.255.0
+                set allowaccess ping https
+                set type physical
+            next
+            edit "port1"
+                set ip 192.0.2.1 255.255.255.0
+                set allowaccess ping
+                set type physical
+            next
+        end

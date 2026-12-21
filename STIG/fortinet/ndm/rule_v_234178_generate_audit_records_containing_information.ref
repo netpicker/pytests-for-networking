@@ -1,0 +1,25 @@
+.rule_v_234178_generate_audit_records_containing_information:
+
+    STIG:         Fortinet FortiGate Firewall NDM STIG V1R6 (30 Sep 2026)
+                  V-234178 / FGFW-ND-000095 / CAT II
+                  The FortiGate device must generate audit records containing information that establishes the identity of any individual or process associated with the event.
+
+    Check:        Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Open a CLI console, via SSH or available from the GUI.
+                  2. Run the following commands:
+                       # show full-configuration log setting | grep -i anonymize
+                  The output should be:
+                            set user-anonymize disable
+
+                  If the log setting user-anonymize is set to enable, this is a finding.
+
+    Remediation:  Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Open a CLI console, via SSH or available from the GUI.
+                  2. Run the following commands:
+                       # config log setting
+                       # set user-anonymize disable
+                       # end
+
+.

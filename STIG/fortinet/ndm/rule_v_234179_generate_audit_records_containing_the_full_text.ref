@@ -1,0 +1,25 @@
+.rule_v_234179_generate_audit_records_containing_the_full_text:
+
+    STIG:         Fortinet FortiGate Firewall NDM STIG V1R6 (30 Sep 2026)
+                  V-234179 / FGFW-ND-000100 / CAT II
+                  The FortiGate device must generate audit records containing the full-text recording of privileged commands.
+
+    Check:        Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Open a CLI console, via SSH or available from the GUI.
+                  2. Run the following command:
+                       #  show full-configuration system global | grep -i cli-audit
+                  The output should be:
+                            set cli-audit-log enable
+
+                  If cli-audit-log is set to disable, this is a finding.
+
+    Remediation:  Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Open a CLI console, via SSH or available from the GUI.
+                  2. Run the following command:
+                     # config system global
+                     #      set cli-audit-log enable
+                     # end
+
+.

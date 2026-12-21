@@ -1,0 +1,30 @@
+.rule_v_234167_audit_the_execution_of_privileged_functions:
+
+    STIG:         Fortinet FortiGate Firewall NDM STIG V1R6 (30 Sep 2026)
+                  V-234167 / FGFW-ND-000040 / CAT II
+                  The FortiGate device must audit the execution of privileged functions.
+
+    Check:        Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Open a CLI console, via SSH or available from the GUI.
+                  2. Run the following command:
+                       # show full-configuration log eventfilter | grep -i 'event\|system'
+
+                  The output should be:
+                            set event enable
+                            set system enable
+
+                  If the event and system parameters are set to disable, this is a finding.
+
+    Remediation:  This fix can be performed on the FortiGate GUI or on the CLI.
+                  Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Open a CLI console, via SSH or available from the GUI.
+                  2. Run the following command:
+
+                       # config log eventfilter
+                       #    set event enable
+                       #    set system enable
+                       # end
+
+.

@@ -1,0 +1,80 @@
+defaults:
+  devices:
+    - platform: fortinet
+
+tests:
+  rule_v_234201_authenticate_snmp_messages_using_a_fips_validated:
+    # SNMPv3 user with SHA-256
+    - outcome: OK
+      configuration: |
+        config system snmp community
+        end
+        config system snmp user
+            edit "nms"
+                set status enable
+                set notify-hosts 10.0.0.60
+                set security-level auth-priv
+                set auth-proto sha256
+                set auth-pwd ENC ExAmPlE=
+                set priv-proto aes256
+                set priv-pwd ENC ExAmPlE=
+            next
+        end
+    # no authentication
+    - outcome: TESTS_FAILED
+      configuration: |
+        config system snmp community
+        end
+        config system snmp user
+            edit "nms"
+                set status enable
+                set notify-hosts 10.0.0.60
+                set security-level no-auth-no-priv
+                set auth-proto sha256
+                set auth-pwd ENC ExAmPlE=
+                set priv-proto aes256
+                set priv-pwd ENC ExAmPlE=
+            next
+        end
+    # MD5
+    - outcome: TESTS_FAILED
+      configuration: |
+        config system snmp community
+        end
+        config system snmp user
+            edit "nms"
+                set status enable
+                set notify-hosts 10.0.0.60
+                set security-level auth-priv
+                set auth-proto md5
+                set auth-pwd ENC ExAmPlE=
+                set priv-proto aes256
+                set priv-pwd ENC ExAmPlE=
+            next
+        end
+    # v2c community
+    - outcome: TESTS_FAILED
+      configuration: |
+        config system snmp community
+            edit 1
+                set name "public"
+            next
+        end
+        config system snmp user
+            edit "nms"
+                set status enable
+                set notify-hosts 10.0.0.60
+                set security-level auth-priv
+                set auth-proto sha256
+                set auth-pwd ENC ExAmPlE=
+                set priv-proto aes256
+                set priv-pwd ENC ExAmPlE=
+            next
+        end
+    # SNMP not used: skipped
+    - outcome: OK
+      configuration: |
+        config system snmp community
+        end
+        config system snmp user
+        end

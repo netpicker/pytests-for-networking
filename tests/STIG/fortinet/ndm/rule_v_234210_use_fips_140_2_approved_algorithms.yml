@@ -1,0 +1,35 @@
+defaults:
+  devices:
+    - platform: fortinet
+
+tests:
+  rule_v_234210_use_fips_140_2_approved_algorithms:
+    # FIPS-CC enabled
+    - outcome: OK
+      configuration: |
+        config system fips-cc
+            set status enable
+            set entropy-token enable
+        end
+    # FIPS-CC disabled
+    - outcome: TESTS_FAILED
+      configuration: |
+        config system fips-cc
+            set status disable
+            set entropy-token enable
+        end
+    # not configured
+    - outcome: TESTS_FAILED
+      configuration: |
+        config system global
+            set admin-concurrent disable
+            set admin-https-ssl-versions tlsv1-2 tlsv1-3
+            set admin-lockout-duration 900
+            set admin-lockout-threshold 3
+            set admin-login-max 100
+            set admintimeout 10
+            set cli-audit-log enable
+            set hostname "FGT-STIG"
+            set pre-login-banner enable
+            set timezone "US/Eastern"
+        end

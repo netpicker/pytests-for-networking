@@ -1,0 +1,20 @@
+defaults:
+  devices:
+    - platform: fortinet
+
+tests:
+  rule_v_234178_generate_audit_records_containing_information:
+    # user-anonymize disabled
+    - outcome: OK
+      configuration: |
+        config log setting
+            set resolve-ip disable
+            set user-anonymize disable
+        end
+    # user-anonymize enabled
+    - outcome: TESTS_FAILED
+      configuration: |
+        config log setting
+            set resolve-ip disable
+            set user-anonymize enable
+        end

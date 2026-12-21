@@ -1,0 +1,25 @@
+.rule_v_234210_use_fips_140_2_approved_algorithms:
+
+    STIG:         Fortinet FortiGate Firewall NDM STIG V1R6 (30 Sep 2026)
+                  V-234210 / FGFW-ND-000255 / CAT I
+                  The FortiGate device must use FIPS 140-2 approved algorithms for authentication to a cryptographic module.
+
+    Check:        Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Open a CLI console, via SSH or available from the GUI.
+                  2. Run the following command:
+                       # get system status | grep -i fips
+                  The output should be:
+                               FIPS-CC mode: enable
+
+                  If FIPS-CC mode parameter is not set to enable, this is a finding.
+
+    Remediation:  Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Open a CLI console, via SSH or available from the GUI.
+                  2. Run the following command:
+                       # config system fips-cc
+                            # set status enable
+                       # end
+
+.

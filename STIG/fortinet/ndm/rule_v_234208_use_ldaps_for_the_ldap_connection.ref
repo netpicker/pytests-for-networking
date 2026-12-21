@@ -1,0 +1,34 @@
+.rule_v_234208_use_ldaps_for_the_ldap_connection:
+
+    STIG:         Fortinet FortiGate Firewall NDM STIG V1R6 (30 Sep 2026)
+                  V-234208 / FGFW-ND-000245 / CAT I
+                  The FortiGate device must use LDAPS for the LDAP connection.
+
+    Check:        Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Open a CLI console, via SSH or available from the GUI.
+                  2. Run the following command:
+                       # show full-configuration user ldap | grep -i ldaps
+                  The output should be:
+                            set secure ldaps
+
+                  If set secure is not set to ldaps, this is a finding.
+
+    Remediation:  Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Open a CLI console, via SSH or available from the GUI.
+                  2. Run the following command:
+                       # config user ldap
+                             # edit {ldap_server_name}
+                             # set server {server_ip}
+                             # set cnid {cn}
+                             # set dn {dc=XYZ,dc=fortinet,dc=COM}
+                             # set type regular
+                             # set username {cn=Administrator,dc=XYA, dc=COM}
+                             # set password {bind password}
+                             # set secure ldaps
+                             #    set ca-cert {CA certificate name}
+                        # next
+                    # end
+
+.

@@ -1,0 +1,27 @@
+.rule_v_234215_generate_unique_session_identifiers_using_a_fips:
+
+    STIG:         Fortinet FortiGate Firewall NDM STIG V1R6 (30 Sep 2026)
+                  V-234215 / FGFW-ND-000280 / CAT II
+                  The FortiGate device must generate unique session identifiers using a FIPS 140-2-approved random number generator.
+
+    Check:        Session IDs are generated using the FIPS random generator if the device is in FIPS mode.
+
+                  To verify login to the FortiGate GUI with Super-Admin privilege:
+
+                  1. Open a CLI console, via SSH or available from the GUI.
+                  2. Run the following command:
+                       # get system status | grep -i fips
+                  The output should be:
+                               FIPS-CC mode: enable
+
+                  If FIPS-CC mode parameter is not set to enable, this is a finding.
+
+    Remediation:  Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  1. Open a CLI console, via SSH or available from the GUI.
+                  2. Run the following command:
+                        # config system fips-cc
+                              # set status enable
+                       # end
+
+.

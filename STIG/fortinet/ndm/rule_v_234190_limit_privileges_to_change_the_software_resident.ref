@@ -1,0 +1,26 @@
+.rule_v_234190_limit_privileges_to_change_the_software_resident:
+
+    STIG:         Fortinet FortiGate Firewall NDM STIG V1R6 (30 Sep 2026)
+                  V-234190 / FGFW-ND-000155 / CAT II
+                  The FortiGate device must limit privileges to change the software resident within software libraries.
+
+    Check:        Log in to the FortiGate GUI with an Administrator that does not have System setting privileges.
+
+                  1. Click System.
+                  2. Attempt to click Firmware; this option will not be available.
+
+                  If the FortiGate device does not limit privileges to change the software resident within software libraries, this is a finding.
+
+    Remediation:  Log in to the FortiGate GUI with Super-Admin privilege.
+
+                  To remove System access permission from an existing low-privileged administrator:
+
+                  1. Click System.
+                  2. Click Administrators.
+                  3. Identify the administrator role that is unauthorized to update software.
+                  4. Select the administrator role and hover over the profile assigned to the role.
+                  5. Click Edit.
+                  6. For System access, click None.
+                  7. Click OK to save.
+
+.

@@ -1,0 +1,23 @@
+.rule_v_234171_log_all_user_activity:
+
+    STIG:         Fortinet FortiGate Firewall NDM STIG V1R6 (30 Sep 2026)
+                  V-234171 / FGFW-ND-000060 / CAT II
+                  The FortiGate device must log all user activity.
+
+    Check:        Log in to the FortiGate GUI with Super-Admin privilege:
+                  To verify that logging is enabled:
+                  1. Click Log and Report.
+                  2. Click Log Settings.
+                  3. Scroll down to Log Settings and ensure that Event Logging is set to "All" or "Customize" with System activity events checked.
+
+                  If Event Logging is not set to ALL or Customize with System activity event checked, this is a finding.
+
+    Remediation:  Log in to the FortiGate GUI with Super-Admin privilege.
+                  1. Click Log and Report.
+                  2. Click Log Settings.
+                  3. Scroll to Log Settings.
+                  4. For Event Logging, select ALL or Customize.
+                  5. If Customize is selected, ensure to configure, at least, System activity event.
+                  6. Click Apply.
+
+.

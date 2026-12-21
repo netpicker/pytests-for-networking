@@ -1,0 +1,52 @@
+defaults:
+  devices:
+    - platform: fortinet
+
+tests:
+  rule_v_234200_implement_replay_resistant_authentication:
+    # TLS 1.2 and 1.3
+    - outcome: OK
+      configuration: |
+        config system global
+            set admin-concurrent disable
+            set admin-https-ssl-versions tlsv1-2 tlsv1-3
+            set admin-lockout-duration 900
+            set admin-lockout-threshold 3
+            set admin-login-max 100
+            set admintimeout 10
+            set cli-audit-log enable
+            set hostname "FGT-STIG"
+            set pre-login-banner enable
+            set timezone "US/Eastern"
+        end
+    # TLS 1.1 allowed
+    - outcome: TESTS_FAILED
+      configuration: |
+        config system global
+            set admin-concurrent disable
+            set admin-https-ssl-versions tlsv1-1 tlsv1-2 tlsv1-3
+            set admin-lockout-duration 900
+            set admin-lockout-threshold 3
+            set admin-login-max 100
+            set admintimeout 10
+            set cli-audit-log enable
+            set hostname "FGT-STIG"
+            set pre-login-banner enable
+            set timezone "US/Eastern"
+        end
+    # SSH v1
+    - outcome: TESTS_FAILED
+      configuration: |
+        config system global
+            set admin-concurrent disable
+            set admin-https-ssl-versions tlsv1-2 tlsv1-3
+            set admin-lockout-duration 900
+            set admin-lockout-threshold 3
+            set admin-login-max 100
+            set admintimeout 10
+            set admin-ssh-v1 enable
+            set cli-audit-log enable
+            set hostname "FGT-STIG"
+            set pre-login-banner enable
+            set timezone "US/Eastern"
+        end

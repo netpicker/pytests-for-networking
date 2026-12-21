@@ -1,0 +1,82 @@
+defaults:
+  devices:
+    - platform: fortinet
+
+tests:
+  rule_v_234208_use_ldaps_for_the_ldap_connection:
+    # LDAPS
+    - outcome: OK
+      configuration: |
+        config user ldap
+            edit "DC1"
+                set server "10.0.0.10"
+                set cnid "sAMAccountName"
+                set dn "dc=example,dc=mil"
+                set type regular
+                set secure ldaps
+                set port 636
+            next
+        end
+        config user group
+            edit "LDAP-Admins"
+                set member "DC1"
+                config match
+                    edit 1
+                        set server-name "DC1"
+                        set group-name "CN=FGT-Admins,OU=Groups,DC=example,DC=mil"
+                    next
+                end
+            next
+        end
+    # STARTTLS
+    - outcome: TESTS_FAILED
+      configuration: |
+        config user ldap
+            edit "DC1"
+                set server "10.0.0.10"
+                set cnid "sAMAccountName"
+                set dn "dc=example,dc=mil"
+                set type regular
+                set secure starttls
+                set port 636
+            next
+        end
+        config user group
+            edit "LDAP-Admins"
+                set member "DC1"
+                config match
+                    edit 1
+                        set server-name "DC1"
+                        set group-name "CN=FGT-Admins,OU=Groups,DC=example,DC=mil"
+                    next
+                end
+            next
+        end
+    # plain LDAP
+    - outcome: TESTS_FAILED
+      configuration: |
+        config user ldap
+            edit "DC1"
+                set server "10.0.0.10"
+                set cnid "sAMAccountName"
+                set dn "dc=example,dc=mil"
+                set type regular
+                set port 636
+            next
+        end
+        config user group
+            edit "LDAP-Admins"
+                set member "DC1"
+                config match
+                    edit 1
+                        set server-name "DC1"
+                        set group-name "CN=FGT-Admins,OU=Groups,DC=example,DC=mil"
+                    next
+                end
+            next
+        end
+    # no LDAP: skipped
+    - outcome: OK
+      configuration: |
+        config user ldap
+        end

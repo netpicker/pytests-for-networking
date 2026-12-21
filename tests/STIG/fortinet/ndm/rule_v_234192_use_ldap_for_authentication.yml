@@ -1,0 +1,191 @@
+defaults:
+  devices:
+    - platform: fortinet
+
+tests:
+  rule_v_234192_use_ldap_for_authentication:
+    # jdoe in an LDAP group
+    - outcome: OK
+      configuration: |
+        config system accprofile
+            edit "prof_admin"
+                set sysgrp read
+                set loggrp read
+            next
+            edit "netops"
+                set sysgrp read-write
+                set loggrp read-write
+            next
+            edit "auditor"
+                set sysgrp none
+                set loggrp none
+                set fwgrp read
+            next
+        end
+        config system admin
+            edit "admin"
+                set accprofile "super_admin"
+                set vdom "root"
+                set password ENC SH2ExAmPlE=
+            next
+            edit "jdoe"
+                set remote-auth enable
+                set accprofile "auditor"
+                set vdom "root"
+                set remote-group "LDAP-Admins"
+            next
+        end
+        config user ldap
+            edit "DC1"
+                set server "10.0.0.10"
+                set cnid "sAMAccountName"
+                set dn "dc=example,dc=mil"
+                set type regular
+                set secure ldaps
+                set port 636
+            next
+        end
+        config user group
+            edit "LDAP-Admins"
+                set member "DC1"
+                config match
+                    edit 1
+                        set server-name "DC1"
+                        set group-name "CN=FGT-Admins,OU=Groups,DC=example,DC=mil"
+                    next
+                end
+            next
+        end
+    # jdoe is local
+    - outcome: TESTS_FAILED
+      configuration: |
+        config system accprofile
+            edit "prof_admin"
+                set sysgrp read
+                set loggrp read
+            next
+            edit "netops"
+                set sysgrp read-write
+                set loggrp read-write
+            next
+            edit "auditor"
+                set sysgrp none
+                set loggrp none
+                set fwgrp read
+            next
+        end
+        config system admin
+            edit "admin"
+                set accprofile "super_admin"
+                set vdom "root"
+                set password ENC SH2ExAmPlE=
+            next
+            edit "jdoe"
+                set accprofile "auditor"
+                set vdom "root"
+                set remote-group "LDAP-Admins"
+            next
+        end
+        config user ldap
+            edit "DC1"
+                set server "10.0.0.10"
+                set cnid "sAMAccountName"
+                set dn "dc=example,dc=mil"
+                set type regular
+                set secure ldaps
+                set port 636
+            next
+        end
+        config user group
+            edit "LDAP-Admins"
+                set member "DC1"
+                config match
+                    edit 1
+                        set server-name "DC1"
+                        set group-name "CN=FGT-Admins,OU=Groups,DC=example,DC=mil"
+                    next
+                end
+            next
+        end
+    # group without an LDAP server
+    - outcome: TESTS_FAILED
+      configuration: |
+        config system accprofile
+            edit "prof_admin"
+                set sysgrp read
+                set loggrp read
+            next
+            edit "netops"
+                set sysgrp read-write
+                set loggrp read-write
+            next
+            edit "auditor"
+                set sysgrp none
+                set loggrp none
+                set fwgrp read
+            next
+        end
+        config system admin
+            edit "admin"
+                set accprofile "super_admin"
+                set vdom "root"
+                set password ENC SH2ExAmPlE=
+            next
+            edit "jdoe"
+                set remote-auth enable
+                set accprofile "auditor"
+                set vdom "root"
+                set remote-group "LDAP-Admins"
+            next
+        end
+        config user ldap
+            edit "DC1"
+                set server "10.0.0.10"
+                set cnid "sAMAccountName"
+                set dn "dc=example,dc=mil"
+                set type regular
+                set secure ldaps
+                set port 636
+            next
+        end
+        config user group
+            edit "LDAP-Admins"
+                config match
+                    edit 1
+                        set server-name "RADIUS1"
+                        set group-name "CN=FGT-Admins,OU=Groups,DC=example,DC=mil"
+                    next
+                end
+            next
+        end
+    # no LDAP server
+    - outcome: TESTS_FAILED
+      configuration: |
+        config system accprofile
+            edit "prof_admin"
+                set sysgrp read
+                set loggrp read
+            next
+            edit "netops"
+                set sysgrp read-write
+                set loggrp read-write
+            next
+            edit "auditor"
+                set sysgrp none
+                set loggrp none
+                set fwgrp read
+            next
+        end
+        config system admin
+            edit "admin"
+                set accprofile "super_admin"
+                set vdom "root"
+                set password ENC SH2ExAmPlE=
+            next
+            edit "jdoe"
+                set remote-auth enable
+                set accprofile "auditor"
+                set vdom "root"
+                set remote-group "LDAP-Admins"
+            next
+        end
