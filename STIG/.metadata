@@ -1,0 +1,5 @@
+author: netpicker
+description: "DISA STIG (Security Technical Implementation Guide) hardening rules, one rule per V-ID, checked against the configuration backup. Manual STIG checks are rules that skip."
+enabled: false
+name: DISA STIG
+type: null
