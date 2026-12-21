@@ -1,0 +1,24 @@
+.rule_v_228661_generate_an_immediate_alert_when_allocated_audit:
+
+    STIG:         Palo Alto Networks NDM STIG V3R4 (01 Jul 2026)
+                  V-228661 / PANW-NM-000096 / CAT III
+                  The Palo Alto Networks security platform must generate an immediate alert when allocated audit record storage volume reaches 75% of repository maximum audit record storage capacity.
+
+    Check:        Go to Device >> Log Settings >> Alarms
+                  If the Traffic Log DB, Threat Log DB, Configuration Log DB, System Log DB, Alarm DB, and HIP Match Log DB fields are not "75", this is a finding.
+
+    Remediation:  Go to Device >> Log Settings >> Alarms
+                  Select the "Edit" icon (the gear symbol in the upper-right corner of the pane).
+
+                  In the "Alarm Settings" window:
+                  Select the "Enable Alarms" box.
+                  In the "Traffic Log DB" field, enter "75".
+                  In the "Threat Log DB" field, enter "75".
+                  In the "Configuration Log DB" field, enter "75".
+                  In the "System Log DB" field, enter "75".
+                  In the "Alarm DB" field, enter "75".
+                  In the "HIP Match Log DB" field, enter "75".
+                  Select "OK".
+                  Commit changes by selecting "Commit" in the upper-right corner of the screen.  Select "OK" when the confirmation dialog appears.
+
+.

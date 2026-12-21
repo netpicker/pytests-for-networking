@@ -1,0 +1,313 @@
+defaults:
+  devices:
+    - platform: paloalto_panos
+
+tests:
+  rule_v_228673_employ_centrally_managed_authentication_server_s:
+    # admins use RADIUS, emergency is local
+    - outcome: OK
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <mgt-config>
+            <users>
+              <entry name="emergency">
+                <phash>$5$EXAMPLE$Emergency</phash>
+                <authentication-profile>LOCAL-LOCKOUT</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="jdoe">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="auditor1">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superreader>yes</superreader>
+                  </role-based>
+                </permissions>
+              </entry>
+            </users>
+          </mgt-config>
+          <shared>
+            <authentication-profile>
+              <entry name="LOCAL-LOCKOUT">
+                <lockout>
+                  <failed-attempts>3</failed-attempts>
+                  <lockout-time>15</lockout-time>
+                </lockout>
+                <method>
+                  <local-database/>
+                </method>
+              </entry>
+              <entry name="RADIUS-ADMINS">
+                <lockout>
+                  <failed-attempts>3</failed-attempts>
+                  <lockout-time>0</lockout-time>
+                </lockout>
+                <method>
+                  <radius>
+                    <server-profile>RADIUS-SERVERS</server-profile>
+                  </radius>
+                </method>
+              </entry>
+            </authentication-profile>
+            <server-profile>
+              <radius>
+                <entry name="RADIUS-SERVERS">
+                  <server>
+                    <entry name="radius1">
+                      <ip-address>10.0.0.11</ip-address>
+                      <secret>-AQ==EXAMPLE=</secret>
+                      <port>1812</port>
+                    </entry>
+                  </server>
+                </entry>
+              </radius>
+            </server-profile>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # no server profile
+    - outcome: TESTS_FAILED
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <mgt-config>
+            <users>
+              <entry name="emergency">
+                <phash>$5$EXAMPLE$Emergency</phash>
+                <authentication-profile>LOCAL-LOCKOUT</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="jdoe">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="auditor1">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superreader>yes</superreader>
+                  </role-based>
+                </permissions>
+              </entry>
+            </users>
+          </mgt-config>
+          <shared>
+            <authentication-profile>
+              <entry name="LOCAL-LOCKOUT">
+                <lockout>
+                  <failed-attempts>3</failed-attempts>
+                  <lockout-time>15</lockout-time>
+                </lockout>
+                <method>
+                  <local-database/>
+                </method>
+              </entry>
+              <entry name="RADIUS-ADMINS">
+                <lockout>
+                  <failed-attempts>3</failed-attempts>
+                  <lockout-time>0</lockout-time>
+                </lockout>
+                <method>
+                  <radius>
+                    <server-profile>RADIUS-SERVERS</server-profile>
+                  </radius>
+                </method>
+              </entry>
+            </authentication-profile>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # jdoe local too
+    - outcome: TESTS_FAILED
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <mgt-config>
+            <users>
+              <entry name="emergency">
+                <phash>$5$EXAMPLE$Emergency</phash>
+                <authentication-profile>LOCAL-LOCKOUT</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="jdoe">
+                <authentication-profile>LOCAL-LOCKOUT</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="auditor1">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superreader>yes</superreader>
+                  </role-based>
+                </permissions>
+              </entry>
+            </users>
+          </mgt-config>
+          <shared>
+            <authentication-profile>
+              <entry name="LOCAL-LOCKOUT">
+                <lockout>
+                  <failed-attempts>3</failed-attempts>
+                  <lockout-time>15</lockout-time>
+                </lockout>
+                <method>
+                  <local-database/>
+                </method>
+              </entry>
+              <entry name="RADIUS-ADMINS">
+                <lockout>
+                  <failed-attempts>3</failed-attempts>
+                  <lockout-time>0</lockout-time>
+                </lockout>
+                <method>
+                  <radius>
+                    <server-profile>RADIUS-SERVERS</server-profile>
+                  </radius>
+                </method>
+              </entry>
+            </authentication-profile>
+            <server-profile>
+              <radius>
+                <entry name="RADIUS-SERVERS">
+                  <server>
+                    <entry name="radius1">
+                      <ip-address>10.0.0.11</ip-address>
+                      <secret>-AQ==EXAMPLE=</secret>
+                      <port>1812</port>
+                    </entry>
+                  </server>
+                </entry>
+              </radius>
+            </server-profile>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # profile without a method
+    - outcome: TESTS_FAILED
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <mgt-config>
+            <users>
+              <entry name="emergency">
+                <phash>$5$EXAMPLE$Emergency</phash>
+                <authentication-profile>LOCAL-LOCKOUT</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="jdoe">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="auditor1">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superreader>yes</superreader>
+                  </role-based>
+                </permissions>
+              </entry>
+            </users>
+          </mgt-config>
+          <shared>
+            <authentication-profile>
+              <entry name="LOCAL-LOCKOUT">
+                <lockout>
+                  <failed-attempts>3</failed-attempts>
+                  <lockout-time>15</lockout-time>
+                </lockout>
+                <method>
+                  <local-database/>
+                </method>
+              </entry>
+              <entry name="RADIUS-ADMINS">
+                <lockout>
+                  <failed-attempts>3</failed-attempts>
+                  <lockout-time>0</lockout-time>
+                </lockout>
+              </entry>
+            </authentication-profile>
+            <server-profile>
+              <radius>
+                <entry name="RADIUS-SERVERS">
+                  <server>
+                    <entry name="radius1">
+                      <ip-address>10.0.0.11</ip-address>
+                      <secret>-AQ==EXAMPLE=</secret>
+                      <port>1812</port>
+                    </entry>
+                  </server>
+                </entry>
+              </radius>
+            </server-profile>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # no XML configuration
+    - outcome: OK
+      configuration: |
+        admin@PA-STIG-01# show
+        Invalid syntax.

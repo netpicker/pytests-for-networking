@@ -1,0 +1,395 @@
+defaults:
+  devices:
+    - platform: paloalto_panos
+
+tests:
+  rule_v_228669_only_allow_the_use_of_secure_protocols:
+    # only HTTPS and SSH
+    - outcome: OK
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <devices>
+            <entry name="localhost.localdomain">
+              <deviceconfig>
+                  <system>
+                    <hostname>PA-STIG-01</hostname>
+                    <domain>example.mil</domain>
+                    <timezone>UTC</timezone>
+                    <login-banner>You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:</login-banner>
+                    <ntp-servers>
+                      <primary-ntp-server>
+                        <ntp-server-address>10.0.0.41</ntp-server-address>
+                        <authentication-type>
+                          <symmetric-key>
+                            <algorithm>
+                              <sha1>
+                                <authentication-key>-AQ==EXAMPLE=</authentication-key>
+                              </sha1>
+                            </algorithm>
+                            <key-id>1</key-id>
+                          </symmetric-key>
+                        </authentication-type>
+                      </primary-ntp-server>
+                      <secondary-ntp-server>
+                        <ntp-server-address>10.1.0.41</ntp-server-address>
+                        <authentication-type>
+                          <autokey/>
+                        </authentication-type>
+                      </secondary-ntp-server>
+                    </ntp-servers>
+                    <service>
+                      <disable-telnet>yes</disable-telnet>
+                      <disable-http>yes</disable-http>
+                      <disable-https>no</disable-https>
+                      <disable-ssh>no</disable-ssh>
+                      <disable-snmp>no</disable-snmp>
+                    </service>
+                    <snmp-setting>
+                      <access-setting>
+                        <version>
+                          <v3>
+                            <users>
+                              <entry name="NMS">
+                                <view>ALL</view>
+                                <authpwd>-AQ==EXAMPLE=</authpwd>
+                                <privpwd>-AQ==EXAMPLE=</privpwd>
+                              </entry>
+                            </users>
+                          </v3>
+                        </version>
+                      </access-setting>
+                    </snmp-setting>
+                  </system>
+              </deviceconfig>
+              <network>
+                <profiles>
+                  <interface-management-profile>
+                    <entry name="MGMT-SSH-HTTPS">
+                      <https>yes</https>
+                      <ssh>yes</ssh>
+                      <ping>yes</ping>
+                    </entry>
+                  </interface-management-profile>
+                </profiles>
+              </network>
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # telnet enabled
+    - outcome: TESTS_FAILED
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <devices>
+            <entry name="localhost.localdomain">
+              <deviceconfig>
+                  <system>
+                    <hostname>PA-STIG-01</hostname>
+                    <domain>example.mil</domain>
+                    <timezone>UTC</timezone>
+                    <login-banner>You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:</login-banner>
+                    <ntp-servers>
+                      <primary-ntp-server>
+                        <ntp-server-address>10.0.0.41</ntp-server-address>
+                        <authentication-type>
+                          <symmetric-key>
+                            <algorithm>
+                              <sha1>
+                                <authentication-key>-AQ==EXAMPLE=</authentication-key>
+                              </sha1>
+                            </algorithm>
+                            <key-id>1</key-id>
+                          </symmetric-key>
+                        </authentication-type>
+                      </primary-ntp-server>
+                      <secondary-ntp-server>
+                        <ntp-server-address>10.1.0.41</ntp-server-address>
+                        <authentication-type>
+                          <autokey/>
+                        </authentication-type>
+                      </secondary-ntp-server>
+                    </ntp-servers>
+                    <service>
+                      <disable-telnet>no</disable-telnet>
+                      <disable-http>yes</disable-http>
+                      <disable-https>no</disable-https>
+                      <disable-ssh>no</disable-ssh>
+                      <disable-snmp>no</disable-snmp>
+                    </service>
+                    <snmp-setting>
+                      <access-setting>
+                        <version>
+                          <v3>
+                            <users>
+                              <entry name="NMS">
+                                <view>ALL</view>
+                                <authpwd>-AQ==EXAMPLE=</authpwd>
+                                <privpwd>-AQ==EXAMPLE=</privpwd>
+                              </entry>
+                            </users>
+                          </v3>
+                        </version>
+                      </access-setting>
+                    </snmp-setting>
+                  </system>
+              </deviceconfig>
+              <network>
+                <profiles>
+                  <interface-management-profile>
+                    <entry name="MGMT-SSH-HTTPS">
+                      <https>yes</https>
+                      <ssh>yes</ssh>
+                      <ping>yes</ping>
+                    </entry>
+                  </interface-management-profile>
+                </profiles>
+              </network>
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # HTTP enabled
+    - outcome: TESTS_FAILED
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <devices>
+            <entry name="localhost.localdomain">
+              <deviceconfig>
+                  <system>
+                    <hostname>PA-STIG-01</hostname>
+                    <domain>example.mil</domain>
+                    <timezone>UTC</timezone>
+                    <login-banner>You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:</login-banner>
+                    <ntp-servers>
+                      <primary-ntp-server>
+                        <ntp-server-address>10.0.0.41</ntp-server-address>
+                        <authentication-type>
+                          <symmetric-key>
+                            <algorithm>
+                              <sha1>
+                                <authentication-key>-AQ==EXAMPLE=</authentication-key>
+                              </sha1>
+                            </algorithm>
+                            <key-id>1</key-id>
+                          </symmetric-key>
+                        </authentication-type>
+                      </primary-ntp-server>
+                      <secondary-ntp-server>
+                        <ntp-server-address>10.1.0.41</ntp-server-address>
+                        <authentication-type>
+                          <autokey/>
+                        </authentication-type>
+                      </secondary-ntp-server>
+                    </ntp-servers>
+                    <service>
+                      <disable-telnet>yes</disable-telnet>
+                      <disable-http>no</disable-http>
+                      <disable-https>no</disable-https>
+                      <disable-ssh>no</disable-ssh>
+                      <disable-snmp>no</disable-snmp>
+                    </service>
+                    <snmp-setting>
+                      <access-setting>
+                        <version>
+                          <v3>
+                            <users>
+                              <entry name="NMS">
+                                <view>ALL</view>
+                                <authpwd>-AQ==EXAMPLE=</authpwd>
+                                <privpwd>-AQ==EXAMPLE=</privpwd>
+                              </entry>
+                            </users>
+                          </v3>
+                        </version>
+                      </access-setting>
+                    </snmp-setting>
+                  </system>
+              </deviceconfig>
+              <network>
+                <profiles>
+                  <interface-management-profile>
+                    <entry name="MGMT-SSH-HTTPS">
+                      <https>yes</https>
+                      <ssh>yes</ssh>
+                      <ping>yes</ping>
+                    </entry>
+                  </interface-management-profile>
+                </profiles>
+              </network>
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # interface management profile allows HTTP
+    - outcome: TESTS_FAILED
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <devices>
+            <entry name="localhost.localdomain">
+              <deviceconfig>
+                  <system>
+                    <hostname>PA-STIG-01</hostname>
+                    <domain>example.mil</domain>
+                    <timezone>UTC</timezone>
+                    <login-banner>You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:</login-banner>
+                    <ntp-servers>
+                      <primary-ntp-server>
+                        <ntp-server-address>10.0.0.41</ntp-server-address>
+                        <authentication-type>
+                          <symmetric-key>
+                            <algorithm>
+                              <sha1>
+                                <authentication-key>-AQ==EXAMPLE=</authentication-key>
+                              </sha1>
+                            </algorithm>
+                            <key-id>1</key-id>
+                          </symmetric-key>
+                        </authentication-type>
+                      </primary-ntp-server>
+                      <secondary-ntp-server>
+                        <ntp-server-address>10.1.0.41</ntp-server-address>
+                        <authentication-type>
+                          <autokey/>
+                        </authentication-type>
+                      </secondary-ntp-server>
+                    </ntp-servers>
+                    <service>
+                      <disable-telnet>yes</disable-telnet>
+                      <disable-http>yes</disable-http>
+                      <disable-https>no</disable-https>
+                      <disable-ssh>no</disable-ssh>
+                      <disable-snmp>no</disable-snmp>
+                    </service>
+                    <snmp-setting>
+                      <access-setting>
+                        <version>
+                          <v3>
+                            <users>
+                              <entry name="NMS">
+                                <view>ALL</view>
+                                <authpwd>-AQ==EXAMPLE=</authpwd>
+                                <privpwd>-AQ==EXAMPLE=</privpwd>
+                              </entry>
+                            </users>
+                          </v3>
+                        </version>
+                      </access-setting>
+                    </snmp-setting>
+                  </system>
+              </deviceconfig>
+              <network>
+                <profiles>
+                  <interface-management-profile>
+                    <entry name="MGMT-SSH-HTTPS">
+                      <https>yes</https>
+                      <http>yes</http>
+                      <ssh>yes</ssh>
+                      <ping>yes</ping>
+                    </entry>
+                  </interface-management-profile>
+                </profiles>
+              </network>
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # no service settings (defaults: disabled)
+    - outcome: OK
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <devices>
+            <entry name="localhost.localdomain">
+              <deviceconfig>
+                  <system>
+                    <hostname>PA-STIG-01</hostname>
+                    <domain>example.mil</domain>
+                    <timezone>UTC</timezone>
+                    <login-banner>You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:</login-banner>
+                    <ntp-servers>
+                      <primary-ntp-server>
+                        <ntp-server-address>10.0.0.41</ntp-server-address>
+                        <authentication-type>
+                          <symmetric-key>
+                            <algorithm>
+                              <sha1>
+                                <authentication-key>-AQ==EXAMPLE=</authentication-key>
+                              </sha1>
+                            </algorithm>
+                            <key-id>1</key-id>
+                          </symmetric-key>
+                        </authentication-type>
+                      </primary-ntp-server>
+                      <secondary-ntp-server>
+                        <ntp-server-address>10.1.0.41</ntp-server-address>
+                        <authentication-type>
+                          <autokey/>
+                        </authentication-type>
+                      </secondary-ntp-server>
+                    </ntp-servers>
+                    <service>
+                      <disable-https>no</disable-https>
+                      <disable-ssh>no</disable-ssh>
+                      <disable-snmp>no</disable-snmp>
+                    </service>
+                    <snmp-setting>
+                      <access-setting>
+                        <version>
+                          <v3>
+                            <users>
+                              <entry name="NMS">
+                                <view>ALL</view>
+                                <authpwd>-AQ==EXAMPLE=</authpwd>
+                                <privpwd>-AQ==EXAMPLE=</privpwd>
+                              </entry>
+                            </users>
+                          </v3>
+                        </version>
+                      </access-setting>
+                    </snmp-setting>
+                  </system>
+              </deviceconfig>
+              <network>
+                <profiles>
+                  <interface-management-profile>
+                    <entry name="MGMT-SSH-HTTPS">
+                      <https>yes</https>
+                      <ssh>yes</ssh>
+                      <ping>yes</ping>
+                    </entry>
+                  </interface-management-profile>
+                </profiles>
+              </network>
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # no XML configuration
+    - outcome: OK
+      configuration: |
+        admin@PA-STIG-01# show
+        Invalid syntax.

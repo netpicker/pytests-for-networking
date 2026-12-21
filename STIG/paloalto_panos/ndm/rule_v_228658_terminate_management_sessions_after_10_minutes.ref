@@ -1,0 +1,18 @@
+.rule_v_228658_terminate_management_sessions_after_10_minutes:
+
+    STIG:         Palo Alto Networks NDM STIG V3R4 (01 Jul 2026)
+                  V-228658 / PANW-NM-000069 / CAT I
+                  The Palo Alto Networks security platform must terminate management sessions after 10 minutes of inactivity except to fulfill documented and validated mission requirements.
+
+    Check:        Go to Device >> Setup >> Management.
+                  View the "Authentication Settings" pane.
+                  If the "Idle Timeout (min)" field is not "10" or less, ask the Administrator to produce documentation signed by the Authorizing Official that the configured value exists to support mission requirements.
+                  If this documentation is not made available, this is a finding.
+
+    Remediation:  Go to Device >> Setup >> Management.
+                  In the "Authentication Settings" pane, select the "Edit" icon (the gear symbol in the upper-right corner of the pane).
+                  In the "Idle Timeout (min)" field, enter "10", then select "OK".
+                  Commit changes by selecting "Commit" in the upper-right corner of the screen.
+                  Select "OK" when the confirmation dialog appears.
+
+.

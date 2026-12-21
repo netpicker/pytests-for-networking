@@ -1,0 +1,498 @@
+defaults:
+  devices:
+    - platform: paloalto_panos
+
+tests:
+  rule_v_228639_enforce_the_limit_of_three_consecutive_invalid:
+    # every profile locks out after 3 attempts
+    - outcome: OK
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <mgt-config>
+            <users>
+              <entry name="emergency">
+                <phash>$5$EXAMPLE$Emergency</phash>
+                <authentication-profile>LOCAL-LOCKOUT</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="jdoe">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="auditor1">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superreader>yes</superreader>
+                  </role-based>
+                </permissions>
+              </entry>
+            </users>
+          </mgt-config>
+          <shared>
+            <authentication-profile>
+              <entry name="LOCAL-LOCKOUT">
+                <lockout>
+                  <failed-attempts>3</failed-attempts>
+                  <lockout-time>15</lockout-time>
+                </lockout>
+                <method>
+                  <local-database/>
+                </method>
+              </entry>
+              <entry name="RADIUS-ADMINS">
+                <lockout>
+                  <failed-attempts>3</failed-attempts>
+                  <lockout-time>0</lockout-time>
+                </lockout>
+                <method>
+                  <radius>
+                    <server-profile>RADIUS-SERVERS</server-profile>
+                  </radius>
+                </method>
+              </entry>
+            </authentication-profile>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <deviceconfig>
+                  <setting>
+                    <management>
+                      <hostname-type-in-syslog>hostname</hostname-type-in-syslog>
+                      <enable-log-high-dp-load>yes</enable-log-high-dp-load>
+                      <idle-timeout>10</idle-timeout>
+                      <admin-lockout>
+                        <failed-attempts>3</failed-attempts>
+                        <lockout-time>15</lockout-time>
+                      </admin-lockout>
+                      <common-criteria-alarm-generation>
+                        <enable-alarm-generation>yes</enable-alarm-generation>
+                        <log-databases-alarm-threshold>
+                          <traffic>75</traffic>
+                          <threat>75</threat>
+                          <config>75</config>
+                          <system>75</system>
+                          <alarm>75</alarm>
+                          <hipmatch>75</hipmatch>
+                        </log-databases-alarm-threshold>
+                      </common-criteria-alarm-generation>
+                    </management>
+                  </setting>
+              </deviceconfig>
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # RADIUS profile allows 5 attempts
+    - outcome: TESTS_FAILED
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <mgt-config>
+            <users>
+              <entry name="emergency">
+                <phash>$5$EXAMPLE$Emergency</phash>
+                <authentication-profile>LOCAL-LOCKOUT</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="jdoe">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="auditor1">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superreader>yes</superreader>
+                  </role-based>
+                </permissions>
+              </entry>
+            </users>
+          </mgt-config>
+          <shared>
+            <authentication-profile>
+              <entry name="LOCAL-LOCKOUT">
+                <lockout>
+                  <failed-attempts>3</failed-attempts>
+                  <lockout-time>15</lockout-time>
+                </lockout>
+                <method>
+                  <local-database/>
+                </method>
+              </entry>
+              <entry name="RADIUS-ADMINS">
+                <lockout>
+                  <failed-attempts>5</failed-attempts>
+                  <lockout-time>0</lockout-time>
+                </lockout>
+                <method>
+                  <radius>
+                    <server-profile>RADIUS-SERVERS</server-profile>
+                  </radius>
+                </method>
+              </entry>
+            </authentication-profile>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <deviceconfig>
+                  <setting>
+                    <management>
+                      <hostname-type-in-syslog>hostname</hostname-type-in-syslog>
+                      <enable-log-high-dp-load>yes</enable-log-high-dp-load>
+                      <idle-timeout>10</idle-timeout>
+                      <admin-lockout>
+                        <failed-attempts>3</failed-attempts>
+                        <lockout-time>15</lockout-time>
+                      </admin-lockout>
+                      <common-criteria-alarm-generation>
+                        <enable-alarm-generation>yes</enable-alarm-generation>
+                        <log-databases-alarm-threshold>
+                          <traffic>75</traffic>
+                          <threat>75</threat>
+                          <config>75</config>
+                          <system>75</system>
+                          <alarm>75</alarm>
+                          <hipmatch>75</hipmatch>
+                        </log-databases-alarm-threshold>
+                      </common-criteria-alarm-generation>
+                    </management>
+                  </setting>
+              </deviceconfig>
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # RADIUS profile without lockout
+    - outcome: TESTS_FAILED
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <mgt-config>
+            <users>
+              <entry name="emergency">
+                <phash>$5$EXAMPLE$Emergency</phash>
+                <authentication-profile>LOCAL-LOCKOUT</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="jdoe">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="auditor1">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superreader>yes</superreader>
+                  </role-based>
+                </permissions>
+              </entry>
+            </users>
+          </mgt-config>
+          <shared>
+            <authentication-profile>
+              <entry name="LOCAL-LOCKOUT">
+                <lockout>
+                  <failed-attempts>3</failed-attempts>
+                  <lockout-time>15</lockout-time>
+                </lockout>
+                <method>
+                  <local-database/>
+                </method>
+              </entry>
+              <entry name="RADIUS-ADMINS">
+                <method>
+                  <radius>
+                    <server-profile>RADIUS-SERVERS</server-profile>
+                  </radius>
+                </method>
+              </entry>
+            </authentication-profile>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <deviceconfig>
+                  <setting>
+                    <management>
+                      <hostname-type-in-syslog>hostname</hostname-type-in-syslog>
+                      <enable-log-high-dp-load>yes</enable-log-high-dp-load>
+                      <idle-timeout>10</idle-timeout>
+                      <admin-lockout>
+                        <failed-attempts>3</failed-attempts>
+                        <lockout-time>15</lockout-time>
+                      </admin-lockout>
+                      <common-criteria-alarm-generation>
+                        <enable-alarm-generation>yes</enable-alarm-generation>
+                        <log-databases-alarm-threshold>
+                          <traffic>75</traffic>
+                          <threat>75</threat>
+                          <config>75</config>
+                          <system>75</system>
+                          <alarm>75</alarm>
+                          <hipmatch>75</hipmatch>
+                        </log-databases-alarm-threshold>
+                      </common-criteria-alarm-generation>
+                    </management>
+                  </setting>
+              </deviceconfig>
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # account without profile, admin-lockout 3
+    - outcome: OK
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <mgt-config>
+            <users>
+              <entry name="emergency">
+                <phash>$5$EXAMPLE$Emergency</phash>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="jdoe">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="auditor1">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superreader>yes</superreader>
+                  </role-based>
+                </permissions>
+              </entry>
+            </users>
+          </mgt-config>
+          <shared>
+            <authentication-profile>
+              <entry name="LOCAL-LOCKOUT">
+                <lockout>
+                  <failed-attempts>3</failed-attempts>
+                  <lockout-time>15</lockout-time>
+                </lockout>
+                <method>
+                  <local-database/>
+                </method>
+              </entry>
+              <entry name="RADIUS-ADMINS">
+                <lockout>
+                  <failed-attempts>3</failed-attempts>
+                  <lockout-time>0</lockout-time>
+                </lockout>
+                <method>
+                  <radius>
+                    <server-profile>RADIUS-SERVERS</server-profile>
+                  </radius>
+                </method>
+              </entry>
+            </authentication-profile>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <deviceconfig>
+                  <setting>
+                    <management>
+                      <hostname-type-in-syslog>hostname</hostname-type-in-syslog>
+                      <enable-log-high-dp-load>yes</enable-log-high-dp-load>
+                      <idle-timeout>10</idle-timeout>
+                      <admin-lockout>
+                        <failed-attempts>3</failed-attempts>
+                        <lockout-time>15</lockout-time>
+                      </admin-lockout>
+                      <common-criteria-alarm-generation>
+                        <enable-alarm-generation>yes</enable-alarm-generation>
+                        <log-databases-alarm-threshold>
+                          <traffic>75</traffic>
+                          <threat>75</threat>
+                          <config>75</config>
+                          <system>75</system>
+                          <alarm>75</alarm>
+                          <hipmatch>75</hipmatch>
+                        </log-databases-alarm-threshold>
+                      </common-criteria-alarm-generation>
+                    </management>
+                  </setting>
+              </deviceconfig>
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # account without profile, admin-lockout 5
+    - outcome: TESTS_FAILED
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <mgt-config>
+            <users>
+              <entry name="emergency">
+                <phash>$5$EXAMPLE$Emergency</phash>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="jdoe">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="auditor1">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superreader>yes</superreader>
+                  </role-based>
+                </permissions>
+              </entry>
+            </users>
+          </mgt-config>
+          <shared>
+            <authentication-profile>
+              <entry name="LOCAL-LOCKOUT">
+                <lockout>
+                  <failed-attempts>3</failed-attempts>
+                  <lockout-time>15</lockout-time>
+                </lockout>
+                <method>
+                  <local-database/>
+                </method>
+              </entry>
+              <entry name="RADIUS-ADMINS">
+                <lockout>
+                  <failed-attempts>3</failed-attempts>
+                  <lockout-time>0</lockout-time>
+                </lockout>
+                <method>
+                  <radius>
+                    <server-profile>RADIUS-SERVERS</server-profile>
+                  </radius>
+                </method>
+              </entry>
+            </authentication-profile>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <deviceconfig>
+                  <setting>
+                    <management>
+                      <hostname-type-in-syslog>hostname</hostname-type-in-syslog>
+                      <enable-log-high-dp-load>yes</enable-log-high-dp-load>
+                      <idle-timeout>10</idle-timeout>
+                      <admin-lockout>
+                        <failed-attempts>5</failed-attempts>
+                        <lockout-time>15</lockout-time>
+                      </admin-lockout>
+                      <common-criteria-alarm-generation>
+                        <enable-alarm-generation>yes</enable-alarm-generation>
+                        <log-databases-alarm-threshold>
+                          <traffic>75</traffic>
+                          <threat>75</threat>
+                          <config>75</config>
+                          <system>75</system>
+                          <alarm>75</alarm>
+                          <hipmatch>75</hipmatch>
+                        </log-databases-alarm-threshold>
+                      </common-criteria-alarm-generation>
+                    </management>
+                  </setting>
+              </deviceconfig>
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # no administrator accounts
+    - outcome: OK
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <devices>
+            <entry name="localhost.localdomain">
+              <deviceconfig>
+                  <setting>
+                    <management>
+                      <hostname-type-in-syslog>hostname</hostname-type-in-syslog>
+                      <enable-log-high-dp-load>yes</enable-log-high-dp-load>
+                      <idle-timeout>10</idle-timeout>
+                      <admin-lockout>
+                        <failed-attempts>3</failed-attempts>
+                        <lockout-time>15</lockout-time>
+                      </admin-lockout>
+                      <common-criteria-alarm-generation>
+                        <enable-alarm-generation>yes</enable-alarm-generation>
+                        <log-databases-alarm-threshold>
+                          <traffic>75</traffic>
+                          <threat>75</threat>
+                          <config>75</config>
+                          <system>75</system>
+                          <alarm>75</alarm>
+                          <hipmatch>75</hipmatch>
+                        </log-databases-alarm-threshold>
+                      </common-criteria-alarm-generation>
+                    </management>
+                  </setting>
+              </deviceconfig>
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # no XML configuration
+    - outcome: OK
+      configuration: |
+        admin@PA-STIG-01# show
+        Invalid syntax.

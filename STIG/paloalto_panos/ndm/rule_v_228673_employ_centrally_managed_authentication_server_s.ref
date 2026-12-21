@@ -1,0 +1,54 @@
+.rule_v_228673_employ_centrally_managed_authentication_server_s:
+
+    STIG:         Palo Alto Networks NDM STIG V3R4 (01 Jul 2026)
+                  V-228673 / PANW-NM-000136 / CAT II
+                  The Palo Alto Networks security platform must employ centrally managed authentication server(s).
+
+    Check:        Ask the administrator which form of centralized authentication server is being used. This requirement is not applicable to the local account of last resort.
+
+                  Navigate to the appropriate window to view the configured server(s).
+                  For RADIUS, go to Device >> Server Profiles >> RADIUS.
+                  For LDAP, go to Device >> Server Profiles >> LDAP.
+                  For Kerberos, go to Device >> Server Profiles >> Kerberos.
+
+                  If there are no servers configured in the window that match the specified form of centralized authentication, this is a finding.
+
+    Remediation:  The device allows three different authentication protocols: RADIUS, LDAP, and Kerberos. In this explanation, LDAP is used.
+
+                  To configure the Palo Alto Networks security platform to use an LDAP server, follow these steps:
+                  1. Go to Device >> Server-Profiles >> LDAP.
+                  2. Select "Add" (lower left of window).
+                  3. Populate the required fields.
+                  a. Enter the name of the profile in the "Name" field.
+                  b. In the server box enter the name of the server in the "Name" field.
+                  c. Enter the IP Address of the server.
+                  d. Enter the Port number the firewall should use to connect to the LDAP server (default=389 for LDAP; 636 for LDAP over SSL).
+                  e. Enter the LDAP Domain name to prepend to all objects learned from the server. The value entered here depends on the specific deployment. If using Active Directory, enter the NetBIOS domain name; not an FQDN (for example, enter acme, not acme.com). Note that if collecting data from multiple domains, it is necessary to create separate server profiles. If using a global catalog server, leave this field blank.
+                  4. Select the Type of LDAP server that will be connected. The correct LDAP attributes in the group mapping settings will automatically be populated based on the selection.
+                  5. In the Base field, select the DN that corresponds to the point in the LDAP tree where the firewall is to begin its search for user and group information.
+                  6. Select the SSL checkbox.
+                  7. Select "OK".
+
+                  To create an Authentication Profile using the newly created LDAP server, follow these steps:
+                  1. Go to Device >> Authentication Profile.
+                  2. Select "Add" (lower left of window).
+                  3. Populate the required fields as needed.
+                  a. In the Authentication field, select "LDAP".
+                  b. In the Server Profile field, select the configured LDAP server profile.
+                  c. In the Login Attribute field, enter “sAMAccountName”.
+                  4. Select "OK".
+
+                  Apply the authentication profile to the Administrator accounts.
+                  1. Go to Device >> Administrators.
+                  2. Select each configured account or select "Add" (in the bottom-left corner of the pane) to create a new one.
+                  3. In the "Authentication Profile" field, enter the configured LDAP authentication profile.
+                  4. Select "OK".
+
+                  Note: The name of the administrator must match the name of the user in the LDAP server.
+                  Note: The authentication profile must not be applied to the emergency administration account since it has special requirements.
+                  Commit changes by selecting "Commit" in the upper-right corner of the screen.
+                  Select "OK" when the confirmation dialog appears.
+
+                  Note that the emergency administration account is the only account that is configured locally on the device itself.
+
+.

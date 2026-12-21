@@ -1,0 +1,404 @@
+defaults:
+  devices:
+    - platform: paloalto_panos
+
+tests:
+  rule_v_228643_produce_audit_log_records_containing_information:
+    # hostname in syslog
+    - outcome: OK
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <devices>
+            <entry name="localhost.localdomain">
+              <deviceconfig>
+                  <system>
+                    <hostname>PA-STIG-01</hostname>
+                    <domain>example.mil</domain>
+                    <timezone>UTC</timezone>
+                    <login-banner>You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:</login-banner>
+                    <ntp-servers>
+                      <primary-ntp-server>
+                        <ntp-server-address>10.0.0.41</ntp-server-address>
+                        <authentication-type>
+                          <symmetric-key>
+                            <algorithm>
+                              <sha1>
+                                <authentication-key>-AQ==EXAMPLE=</authentication-key>
+                              </sha1>
+                            </algorithm>
+                            <key-id>1</key-id>
+                          </symmetric-key>
+                        </authentication-type>
+                      </primary-ntp-server>
+                      <secondary-ntp-server>
+                        <ntp-server-address>10.1.0.41</ntp-server-address>
+                        <authentication-type>
+                          <autokey/>
+                        </authentication-type>
+                      </secondary-ntp-server>
+                    </ntp-servers>
+                    <service>
+                      <disable-telnet>yes</disable-telnet>
+                      <disable-http>yes</disable-http>
+                      <disable-https>no</disable-https>
+                      <disable-ssh>no</disable-ssh>
+                      <disable-snmp>no</disable-snmp>
+                    </service>
+                    <snmp-setting>
+                      <access-setting>
+                        <version>
+                          <v3>
+                            <users>
+                              <entry name="NMS">
+                                <view>ALL</view>
+                                <authpwd>-AQ==EXAMPLE=</authpwd>
+                                <privpwd>-AQ==EXAMPLE=</privpwd>
+                              </entry>
+                            </users>
+                          </v3>
+                        </version>
+                      </access-setting>
+                    </snmp-setting>
+                  </system>
+                  <setting>
+                    <management>
+                      <hostname-type-in-syslog>hostname</hostname-type-in-syslog>
+                      <enable-log-high-dp-load>yes</enable-log-high-dp-load>
+                      <idle-timeout>10</idle-timeout>
+                      <admin-lockout>
+                        <failed-attempts>3</failed-attempts>
+                        <lockout-time>15</lockout-time>
+                      </admin-lockout>
+                      <common-criteria-alarm-generation>
+                        <enable-alarm-generation>yes</enable-alarm-generation>
+                        <log-databases-alarm-threshold>
+                          <traffic>75</traffic>
+                          <threat>75</threat>
+                          <config>75</config>
+                          <system>75</system>
+                          <alarm>75</alarm>
+                          <hipmatch>75</hipmatch>
+                        </log-databases-alarm-threshold>
+                      </common-criteria-alarm-generation>
+                    </management>
+                  </setting>
+              </deviceconfig>
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # default (FQDN)
+    - outcome: OK
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <devices>
+            <entry name="localhost.localdomain">
+              <deviceconfig>
+                  <system>
+                    <hostname>PA-STIG-01</hostname>
+                    <domain>example.mil</domain>
+                    <timezone>UTC</timezone>
+                    <login-banner>You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:</login-banner>
+                    <ntp-servers>
+                      <primary-ntp-server>
+                        <ntp-server-address>10.0.0.41</ntp-server-address>
+                        <authentication-type>
+                          <symmetric-key>
+                            <algorithm>
+                              <sha1>
+                                <authentication-key>-AQ==EXAMPLE=</authentication-key>
+                              </sha1>
+                            </algorithm>
+                            <key-id>1</key-id>
+                          </symmetric-key>
+                        </authentication-type>
+                      </primary-ntp-server>
+                      <secondary-ntp-server>
+                        <ntp-server-address>10.1.0.41</ntp-server-address>
+                        <authentication-type>
+                          <autokey/>
+                        </authentication-type>
+                      </secondary-ntp-server>
+                    </ntp-servers>
+                    <service>
+                      <disable-telnet>yes</disable-telnet>
+                      <disable-http>yes</disable-http>
+                      <disable-https>no</disable-https>
+                      <disable-ssh>no</disable-ssh>
+                      <disable-snmp>no</disable-snmp>
+                    </service>
+                    <snmp-setting>
+                      <access-setting>
+                        <version>
+                          <v3>
+                            <users>
+                              <entry name="NMS">
+                                <view>ALL</view>
+                                <authpwd>-AQ==EXAMPLE=</authpwd>
+                                <privpwd>-AQ==EXAMPLE=</privpwd>
+                              </entry>
+                            </users>
+                          </v3>
+                        </version>
+                      </access-setting>
+                    </snmp-setting>
+                  </system>
+                  <setting>
+                    <management>
+                      <enable-log-high-dp-load>yes</enable-log-high-dp-load>
+                      <idle-timeout>10</idle-timeout>
+                      <admin-lockout>
+                        <failed-attempts>3</failed-attempts>
+                        <lockout-time>15</lockout-time>
+                      </admin-lockout>
+                      <common-criteria-alarm-generation>
+                        <enable-alarm-generation>yes</enable-alarm-generation>
+                        <log-databases-alarm-threshold>
+                          <traffic>75</traffic>
+                          <threat>75</threat>
+                          <config>75</config>
+                          <system>75</system>
+                          <alarm>75</alarm>
+                          <hipmatch>75</hipmatch>
+                        </log-databases-alarm-threshold>
+                      </common-criteria-alarm-generation>
+                    </management>
+                  </setting>
+              </deviceconfig>
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # none
+    - outcome: TESTS_FAILED
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <devices>
+            <entry name="localhost.localdomain">
+              <deviceconfig>
+                  <system>
+                    <hostname>PA-STIG-01</hostname>
+                    <domain>example.mil</domain>
+                    <timezone>UTC</timezone>
+                    <login-banner>You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:</login-banner>
+                    <ntp-servers>
+                      <primary-ntp-server>
+                        <ntp-server-address>10.0.0.41</ntp-server-address>
+                        <authentication-type>
+                          <symmetric-key>
+                            <algorithm>
+                              <sha1>
+                                <authentication-key>-AQ==EXAMPLE=</authentication-key>
+                              </sha1>
+                            </algorithm>
+                            <key-id>1</key-id>
+                          </symmetric-key>
+                        </authentication-type>
+                      </primary-ntp-server>
+                      <secondary-ntp-server>
+                        <ntp-server-address>10.1.0.41</ntp-server-address>
+                        <authentication-type>
+                          <autokey/>
+                        </authentication-type>
+                      </secondary-ntp-server>
+                    </ntp-servers>
+                    <service>
+                      <disable-telnet>yes</disable-telnet>
+                      <disable-http>yes</disable-http>
+                      <disable-https>no</disable-https>
+                      <disable-ssh>no</disable-ssh>
+                      <disable-snmp>no</disable-snmp>
+                    </service>
+                    <snmp-setting>
+                      <access-setting>
+                        <version>
+                          <v3>
+                            <users>
+                              <entry name="NMS">
+                                <view>ALL</view>
+                                <authpwd>-AQ==EXAMPLE=</authpwd>
+                                <privpwd>-AQ==EXAMPLE=</privpwd>
+                              </entry>
+                            </users>
+                          </v3>
+                        </version>
+                      </access-setting>
+                    </snmp-setting>
+                  </system>
+                  <setting>
+                    <management>
+                      <hostname-type-in-syslog>none</hostname-type-in-syslog>
+                      <enable-log-high-dp-load>yes</enable-log-high-dp-load>
+                      <idle-timeout>10</idle-timeout>
+                      <admin-lockout>
+                        <failed-attempts>3</failed-attempts>
+                        <lockout-time>15</lockout-time>
+                      </admin-lockout>
+                      <common-criteria-alarm-generation>
+                        <enable-alarm-generation>yes</enable-alarm-generation>
+                        <log-databases-alarm-threshold>
+                          <traffic>75</traffic>
+                          <threat>75</threat>
+                          <config>75</config>
+                          <system>75</system>
+                          <alarm>75</alarm>
+                          <hipmatch>75</hipmatch>
+                        </log-databases-alarm-threshold>
+                      </common-criteria-alarm-generation>
+                    </management>
+                  </setting>
+              </deviceconfig>
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # no hostname
+    - outcome: TESTS_FAILED
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <devices>
+            <entry name="localhost.localdomain">
+              <deviceconfig>
+                  <system>
+                    <domain>example.mil</domain>
+                    <timezone>UTC</timezone>
+                    <login-banner>You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:</login-banner>
+                    <ntp-servers>
+                      <primary-ntp-server>
+                        <ntp-server-address>10.0.0.41</ntp-server-address>
+                        <authentication-type>
+                          <symmetric-key>
+                            <algorithm>
+                              <sha1>
+                                <authentication-key>-AQ==EXAMPLE=</authentication-key>
+                              </sha1>
+                            </algorithm>
+                            <key-id>1</key-id>
+                          </symmetric-key>
+                        </authentication-type>
+                      </primary-ntp-server>
+                      <secondary-ntp-server>
+                        <ntp-server-address>10.1.0.41</ntp-server-address>
+                        <authentication-type>
+                          <autokey/>
+                        </authentication-type>
+                      </secondary-ntp-server>
+                    </ntp-servers>
+                    <service>
+                      <disable-telnet>yes</disable-telnet>
+                      <disable-http>yes</disable-http>
+                      <disable-https>no</disable-https>
+                      <disable-ssh>no</disable-ssh>
+                      <disable-snmp>no</disable-snmp>
+                    </service>
+                    <snmp-setting>
+                      <access-setting>
+                        <version>
+                          <v3>
+                            <users>
+                              <entry name="NMS">
+                                <view>ALL</view>
+                                <authpwd>-AQ==EXAMPLE=</authpwd>
+                                <privpwd>-AQ==EXAMPLE=</privpwd>
+                              </entry>
+                            </users>
+                          </v3>
+                        </version>
+                      </access-setting>
+                    </snmp-setting>
+                  </system>
+                  <setting>
+                    <management>
+                      <hostname-type-in-syslog>hostname</hostname-type-in-syslog>
+                      <enable-log-high-dp-load>yes</enable-log-high-dp-load>
+                      <idle-timeout>10</idle-timeout>
+                      <admin-lockout>
+                        <failed-attempts>3</failed-attempts>
+                        <lockout-time>15</lockout-time>
+                      </admin-lockout>
+                      <common-criteria-alarm-generation>
+                        <enable-alarm-generation>yes</enable-alarm-generation>
+                        <log-databases-alarm-threshold>
+                          <traffic>75</traffic>
+                          <threat>75</threat>
+                          <config>75</config>
+                          <system>75</system>
+                          <alarm>75</alarm>
+                          <hipmatch>75</hipmatch>
+                        </log-databases-alarm-threshold>
+                      </common-criteria-alarm-generation>
+                    </management>
+                  </setting>
+              </deviceconfig>
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # no deviceconfig system
+    - outcome: OK
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <mgt-config>
+            <users>
+              <entry name="emergency">
+                <phash>$5$EXAMPLE$Emergency</phash>
+                <authentication-profile>LOCAL-LOCKOUT</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="jdoe">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="auditor1">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superreader>yes</superreader>
+                  </role-based>
+                </permissions>
+              </entry>
+            </users>
+          </mgt-config>
+          <devices>
+            <entry name="localhost.localdomain">
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # no XML configuration
+    - outcome: OK
+      configuration: |
+        admin@PA-STIG-01# show
+        Invalid syntax.

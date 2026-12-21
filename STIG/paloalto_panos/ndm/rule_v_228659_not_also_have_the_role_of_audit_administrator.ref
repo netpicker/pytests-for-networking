@@ -1,0 +1,15 @@
+.rule_v_228659_not_also_have_the_role_of_audit_administrator:
+
+    STIG:         Palo Alto Networks NDM STIG V3R4 (01 Jul 2026)
+                  V-228659 / PANW-NM-000075 / CAT II
+                  Administrators in the role of Security Administrator,  Cryptographic Administrator, or Audit Administrator must not also have the role of Audit Administrator.
+
+    Check:        For the roles of Security Administrator, Cryptographic Administrator, or Audit Administators, verify the same individual does not have more than one of these roles.
+
+                  If the Palo Alto Networks security platform has any accounts where the same person is in the role of Security Administrator, Cryptographic Administrator, or Audit Administrator, this is a finding.
+
+    Remediation:  Do not assign or configure more than one account to the same Administrator. Also, neither the Security Administrator nor the Cryptographic Administrator can be have the role of Audit Administrator.
+
+                  Note that the system allows each account to have only one role assigned. However, individuals, either accidentally or intentionally, may have more than one account.
+
+.

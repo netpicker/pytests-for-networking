@@ -1,0 +1,256 @@
+defaults:
+  devices:
+    - platform: paloalto_panos
+
+tests:
+  rule_v_285311_be_a_supported_version:
+    # manual check: skipped
+    - outcome: OK
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <mgt-config>
+            <users>
+              <entry name="emergency">
+                <phash>$5$EXAMPLE$Emergency</phash>
+                <authentication-profile>LOCAL-LOCKOUT</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="jdoe">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="auditor1">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superreader>yes</superreader>
+                  </role-based>
+                </permissions>
+              </entry>
+            </users>
+            <password-complexity>
+              <enabled>yes</enabled>
+              <minimum-length>15</minimum-length>
+              <minimum-uppercase-letters>1</minimum-uppercase-letters>
+              <minimum-lowercase-letters>1</minimum-lowercase-letters>
+              <minimum-numeric-letters>1</minimum-numeric-letters>
+              <minimum-special-characters>1</minimum-special-characters>
+              <new-password-differs-by-characters>8</new-password-differs-by-characters>
+              <password-history-count>5</password-history-count>
+            </password-complexity>
+          </mgt-config>
+          <shared>
+            <authentication-profile>
+              <entry name="LOCAL-LOCKOUT">
+                <lockout>
+                  <failed-attempts>3</failed-attempts>
+                  <lockout-time>15</lockout-time>
+                </lockout>
+                <method>
+                  <local-database/>
+                </method>
+              </entry>
+              <entry name="RADIUS-ADMINS">
+                <lockout>
+                  <failed-attempts>3</failed-attempts>
+                  <lockout-time>0</lockout-time>
+                </lockout>
+                <method>
+                  <radius>
+                    <server-profile>RADIUS-SERVERS</server-profile>
+                  </radius>
+                </method>
+              </entry>
+            </authentication-profile>
+            <server-profile>
+              <radius>
+                <entry name="RADIUS-SERVERS">
+                  <server>
+                    <entry name="radius1">
+                      <ip-address>10.0.0.11</ip-address>
+                      <secret>-AQ==EXAMPLE=</secret>
+                      <port>1812</port>
+                    </entry>
+                  </server>
+                </entry>
+              </radius>
+            </server-profile>
+            <log-settings>
+              <syslog>
+                <entry name="SYSLOG">
+                  <server>
+                    <entry name="syslog1">
+                      <transport>SSL</transport>
+                      <port>6514</port>
+                      <format>IETF</format>
+                      <server>10.0.0.21</server>
+                      <facility>LOG_USER</facility>
+                    </entry>
+                  </server>
+                </entry>
+              </syslog>
+              <snmptrap>
+                <entry name="TRAPS">
+                  <version>
+                    <v3>
+                      <server>
+                        <entry name="nms1">
+                          <manager>10.0.0.51</manager>
+                          <user>NMS</user>
+                          <engineid>0x80001F8880EXAMPLE</engineid>
+                          <authpwd>-AQ==EXAMPLE=</authpwd>
+                          <privpwd>-AQ==EXAMPLE=</privpwd>
+                        </entry>
+                      </server>
+                    </v3>
+                  </version>
+                </entry>
+              </snmptrap>
+              <system>
+                <match-list>
+                  <entry name="System_Log_Forwarding">
+                    <filter>All Logs</filter>
+                    <send-syslog>
+                      <member>SYSLOG</member>
+                    </send-syslog>
+                  </entry>
+                </match-list>
+              </system>
+              <config>
+                <match-list>
+                  <entry name="Configuration_Log_Forwarding">
+                    <filter>All Logs</filter>
+                    <send-syslog>
+                      <member>SYSLOG</member>
+                    </send-syslog>
+                  </entry>
+                </match-list>
+              </config>
+              <profiles>
+                <entry name="default">
+                  <match-list>
+                    <entry name="Traffic_Log_Forwarding">
+                      <log-type>traffic</log-type>
+                      <filter>All Logs</filter>
+                      <send-syslog>
+                        <member>SYSLOG</member>
+                      </send-syslog>
+                    </entry>
+                    <entry name="Threat_Log_Forwarding">
+                      <log-type>threat</log-type>
+                      <filter>All Logs</filter>
+                      <send-syslog>
+                        <member>SYSLOG</member>
+                      </send-syslog>
+                      <send-snmptrap>
+                        <member>TRAPS</member>
+                      </send-snmptrap>
+                    </entry>
+                  </match-list>
+                </entry>
+              </profiles>
+            </log-settings>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <deviceconfig>
+                  <system>
+                    <hostname>PA-STIG-01</hostname>
+                    <domain>example.mil</domain>
+                    <timezone>UTC</timezone>
+                    <login-banner>You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:</login-banner>
+                    <ntp-servers>
+                      <primary-ntp-server>
+                        <ntp-server-address>10.0.0.41</ntp-server-address>
+                        <authentication-type>
+                          <symmetric-key>
+                            <algorithm>
+                              <sha1>
+                                <authentication-key>-AQ==EXAMPLE=</authentication-key>
+                              </sha1>
+                            </algorithm>
+                            <key-id>1</key-id>
+                          </symmetric-key>
+                        </authentication-type>
+                      </primary-ntp-server>
+                      <secondary-ntp-server>
+                        <ntp-server-address>10.1.0.41</ntp-server-address>
+                        <authentication-type>
+                          <autokey/>
+                        </authentication-type>
+                      </secondary-ntp-server>
+                    </ntp-servers>
+                    <service>
+                      <disable-telnet>yes</disable-telnet>
+                      <disable-http>yes</disable-http>
+                      <disable-https>no</disable-https>
+                      <disable-ssh>no</disable-ssh>
+                      <disable-snmp>no</disable-snmp>
+                    </service>
+                    <snmp-setting>
+                      <access-setting>
+                        <version>
+                          <v3>
+                            <users>
+                              <entry name="NMS">
+                                <view>ALL</view>
+                                <authpwd>-AQ==EXAMPLE=</authpwd>
+                                <privpwd>-AQ==EXAMPLE=</privpwd>
+                              </entry>
+                            </users>
+                          </v3>
+                        </version>
+                      </access-setting>
+                    </snmp-setting>
+                  </system>
+                  <setting>
+                    <management>
+                      <hostname-type-in-syslog>hostname</hostname-type-in-syslog>
+                      <enable-log-high-dp-load>yes</enable-log-high-dp-load>
+                      <idle-timeout>10</idle-timeout>
+                      <admin-lockout>
+                        <failed-attempts>3</failed-attempts>
+                        <lockout-time>15</lockout-time>
+                      </admin-lockout>
+                      <common-criteria-alarm-generation>
+                        <enable-alarm-generation>yes</enable-alarm-generation>
+                        <log-databases-alarm-threshold>
+                          <traffic>75</traffic>
+                          <threat>75</threat>
+                          <config>75</config>
+                          <system>75</system>
+                          <alarm>75</alarm>
+                          <hipmatch>75</hipmatch>
+                        </log-databases-alarm-threshold>
+                      </common-criteria-alarm-generation>
+                    </management>
+                  </setting>
+              </deviceconfig>
+              <network>
+                <profiles>
+                  <interface-management-profile>
+                    <entry name="MGMT-SSH-HTTPS">
+                      <https>yes</https>
+                      <ssh>yes</ssh>
+                      <ping>yes</ping>
+                    </entry>
+                  </interface-management-profile>
+                </profiles>
+              </network>
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>

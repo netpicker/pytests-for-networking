@@ -1,0 +1,17 @@
+.rule_v_228662_have_alarms_enabled:
+
+    STIG:         Palo Alto Networks NDM STIG V3R4 (01 Jul 2026)
+                  V-228662 / PANW-NM-000097 / CAT III
+                  The Palo Alto Networks security platform must have alarms enabled.
+
+    Check:        Go to Device >> Log Settings >> Alarms.
+                  If the "Enable Alarms" box is not checked, this is a finding.
+
+    Remediation:  Go to Device >> Log Settings >> Alarms.
+                  Select the "Edit" icon (the gear symbol in the upper-right corner of the pane).
+                  In the "Alarm Settings" window; select the "Enable Alarms" box.
+                  Select "OK".
+                  Commit changes by selecting "Commit" in the upper-right corner of the screen.
+                  Select "OK" when the confirmation dialog appears.
+
+.

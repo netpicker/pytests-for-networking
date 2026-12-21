@@ -91,6 +91,7 @@ def slug(title: str, limit: int = 50) -> str:
     A leading 'be configured to/with' is dropped: 'The Juniper router must be configured to enforce ...' ->
     'enforce_...'.
     """
+    title = re.sub(r'^If [^,]*, ', '', title)  # 'If MFA is not available and passwords must be used, the ...'
     text = title.split(' must ', 1)[-1].lower()
     text = re.sub(r'^be configured (to|with) ', '', text)  # Juniper: 'must be configured to enforce ...'
     words = re.findall(r'[a-z0-9]+', text)

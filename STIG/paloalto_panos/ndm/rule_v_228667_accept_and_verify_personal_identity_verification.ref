@@ -1,0 +1,41 @@
+.rule_v_228667_accept_and_verify_personal_identity_verification:
+
+    STIG:         Palo Alto Networks NDM STIG V3R4 (01 Jul 2026)
+                  V-228667 / PANW-NM-000110 / CAT II
+                  The Palo Alto Networks security platform must accept and verify Personal Identity Verification (PIV) credentials.
+
+    Check:        Go to Device >> Certificate Management >> Certificates.
+                  If no DOD Certification Authority (CA) certificates and subordinate certificates are imported, this is a finding.
+
+                  Go to Device >> Setup >> Management.
+                  In the Authentication Settings pane, if the Certificate Profile field is blank, this is a finding.
+
+                  View the Certificate Profile, if it does not list the DOD CA certificates and subordinate certificates, this is a finding.
+
+                  If the Use OCSP checkbox is not selected, this is a finding.
+
+    Remediation:  Import the DOD CA certificates and subordinate certificates for all of the certificate authorities.
+                  Go to Device >> Certificate Management >> Certificates.
+                  Select the Import icon at the bottom of the pane.
+                  In the Import Certificate window, complete the required information.
+                  Select "OK".
+
+                  Create a certificate profile.
+                  Go to Device >> Setup >> Management.
+                  In the Authentication Settings pane, select the select the "Edit" icon (the gear symbol in the upper-right corner).
+                  In the Authentication Settings window, complete the required information.
+                  In the Authentication Profile field, select "None".
+                  In the Certificate Profile field, select "New Certificate Profile". This will change the Authentication Settings window to the Certificate Profile window.
+                  Leave the username field blank.
+                  Leave the domain field blank.
+
+                  In the Certificate Profile window, complete the required fields.
+                  In the CA Certificates section, select "Add" to import the DOD certificate authorities.
+                  Select the Use OCSP checkbox.
+                  When importing the top level DOD CA Certificate, for the Default OCSP URL field, add the DOD/DISA OCSP URL.
+                  Select "OK".
+                  Select "OK" again.
+                  Commit changes by selecting "Commit" in the upper-right corner of the screen.
+                  Select "OK" when the confirmation dialog appears.
+
+.

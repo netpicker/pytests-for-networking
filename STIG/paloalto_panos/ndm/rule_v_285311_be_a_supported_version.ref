@@ -1,0 +1,13 @@
+.rule_v_285311_be_a_supported_version:
+
+    STIG:         Palo Alto Networks NDM STIG V3R4 (01 Jul 2026)
+                  V-285311 / PANW-NM-999999 / CAT I
+                  The version of the Palo Alto Networks security platform must be a supported version.
+
+    Check:        This STIG is now sunset and is no longer maintained by DISA. Verify the network device is a version supported by the vendor.
+
+                  If the network device is not a version supported by the vendor, this is a finding.
+
+    Remediation:  Install or upgrade the network device to a version supported by the vendor.
+
+.

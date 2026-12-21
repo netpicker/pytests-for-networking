@@ -1,0 +1,28 @@
+.rule_v_228642_generate_audit_records_when_successful:
+
+    STIG:         Palo Alto Networks NDM STIG V3R4 (01 Jul 2026)
+                  V-228642 / PANW-NM-000024 / CAT II
+                  The Palo Alto Networks security platform must generate audit records when successful/unsuccessful attempts to access privileges occur.
+
+    Check:        Go to Device >> Log Settings >> System
+                  If any severity level does not have a Syslog Profile, this is a finding.
+
+    Remediation:  Create a syslog server profile.
+                  Go to Device >> Server Profiles >> Syslog
+                  Select "Add"
+                  In the "Syslog Server Profile", enter the name of the profile; select "Add".
+                  In the "Servers" tab, enter the required information.
+                  Name: Name of the syslog server
+                  Server: Server IP address where the logs will be forwarded to
+                  Port: Default port 514
+                  Facility: Select from the drop down list
+                  Select "OK".
+
+                  Go to Device >> Log Settings >> System
+                  For each severity level, select which destinations should receive the log messages.
+                  Note: The "Syslog Profile" field must be completed.
+
+                  Commit changes by selecting "Commit" in the upper-right corner of the screen.
+                  Select "OK" when the confirmation dialog appears.
+
+.

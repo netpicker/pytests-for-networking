@@ -1,0 +1,20 @@
+.rule_v_228678_authenticate_network_time_protocol_sources:
+
+    STIG:         Palo Alto Networks NDM STIG V3R4 (01 Jul 2026)
+                  V-228678 / PANW-NM-000145 / CAT II
+                  The Palo Alto Networks security platform must authenticate Network Time Protocol sources.
+
+    Check:        Go to Device >> Setup >> Services
+                  In the "Services" window, the Primary NTP Server Authentication Type and Secondary NTP Server Authentication Type must be either Symmetric Key or Autokey. If the "Primary NTP Server Authentication Type" and "Secondary NTP Server Authentication Type" fields are "none", this is a finding.
+
+    Remediation:  Go to Device >> Setup >> Services
+                  Select the "Edit" icon (the gear symbol in the upper-right corner of the pane).
+                  In the "Services" window, in the NTP tab, in the "Primary NTP Server Address" field and the "Secondary NTP Server Address" field, enter the IP address or hostname of the NTP servers.
+
+                  In the "Authentication Type" field, select one of the following:
+                  Symmetric Key; this option uses symmetric key exchange, which are shared secrets. Enter the key ID, algorithm, authentication key, and confirm the authentication key; for the algorithm, select "SHA1".
+                  Autokey; this option uses auto key, or public key cryptography.
+                  Commit changes by selecting "Commit" in the upper-right corner of the screen.
+                  Select "OK" when the confirmation dialog appears.
+
+.

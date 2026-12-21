@@ -1,0 +1,23 @@
+.rule_v_228665_synchronize_internal_information_system_clocks:
+
+    STIG:         Palo Alto Networks NDM STIG V3R4 (01 Jul 2026)
+                  V-228665 / PANW-NM-000100 / CAT II
+                  The Palo Alto Networks security platform must be configured to synchronize internal information system clocks with the primary and secondary time sources located in different geographic regions using redundant authoritative time sources.
+
+    Check:        Go to Device >> Setup >> Services.
+                  If there is only one NTP Server configured, this is a finding.
+
+                  Ask the firewall administrator where the Primary NTP Server and Secondary NTP Server are located; if they are not in different geographic regions, this is a finding.
+
+    Remediation:  Go to Device >> Setup >> Services.
+                  Select the "Edit" icon (the gear symbol in the upper-right corner of the pane).
+                  In the "Services" window, in the "Primary NTP Server Address" field and the "Secondary NTP Server Address" field, enter the IP address or hostname of the NTP servers.
+
+                  In the "Authentication Type" field, select one of the following:
+                  None (default); this option disables NTP authentication.
+                  Symmetric Key; this option uses symmetric key exchange, which are shared secrets. Enter the key ID, algorithm, authentication key, and confirm the authentication key.
+                  Autokey; this option uses auto key, or public key cryptography.
+                  Commit changes by selecting "Commit" in the upper-right corner of the screen.
+                  Select "OK" when the confirmation dialog appears.
+
+.

@@ -1,0 +1,20 @@
+.rule_v_268323_only_one_local_account_to_be_used_as_the_account:
+
+    STIG:         Palo Alto Networks NDM STIG V3R4 (01 Jul 2026)
+                  V-268323 / PANW-NM-000048 / CAT II
+                  The Palo Alto device must be configured with only one local account to be used as the account of last resort in the event the authentication server is unavailable.
+
+    Check:        Navigate to Device >> Administrators.
+                  Review the user list.
+
+                  If there is an authentication profile/user account configured (and enabled) for any account other than the emergency administration account, this is a finding.
+
+    Remediation:  Remove local users other than the designated account of last resort.
+
+                  Using the Console UI:
+                  Navigate to Device >> Administrators.
+                  Select and delete local users other than the account of last resort.
+
+                  Note: To protect against brute-force attacks, delete the default admin account by creating a new superuser administrator account, logging out, and logging back in using the new account.
+
+.

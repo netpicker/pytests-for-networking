@@ -1,0 +1,602 @@
+defaults:
+  devices:
+    - platform: paloalto_panos
+
+tests:
+  rule_v_228670_not_use_snmp_versions_1_or_2:
+    # SNMPv3 and v3 traps
+    - outcome: OK
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <shared>
+            <log-settings>
+              <syslog>
+                <entry name="SYSLOG">
+                  <server>
+                    <entry name="syslog1">
+                      <transport>SSL</transport>
+                      <port>6514</port>
+                      <format>IETF</format>
+                      <server>10.0.0.21</server>
+                      <facility>LOG_USER</facility>
+                    </entry>
+                  </server>
+                </entry>
+              </syslog>
+              <snmptrap>
+                <entry name="TRAPS">
+                  <version>
+                    <v3>
+                      <server>
+                        <entry name="nms1">
+                          <manager>10.0.0.51</manager>
+                          <user>NMS</user>
+                          <engineid>0x80001F8880EXAMPLE</engineid>
+                          <authpwd>-AQ==EXAMPLE=</authpwd>
+                          <privpwd>-AQ==EXAMPLE=</privpwd>
+                        </entry>
+                      </server>
+                    </v3>
+                  </version>
+                </entry>
+              </snmptrap>
+              <system>
+                <match-list>
+                  <entry name="System_Log_Forwarding">
+                    <filter>All Logs</filter>
+                    <send-syslog>
+                      <member>SYSLOG</member>
+                    </send-syslog>
+                  </entry>
+                </match-list>
+              </system>
+              <config>
+                <match-list>
+                  <entry name="Configuration_Log_Forwarding">
+                    <filter>All Logs</filter>
+                    <send-syslog>
+                      <member>SYSLOG</member>
+                    </send-syslog>
+                  </entry>
+                </match-list>
+              </config>
+              <profiles>
+                <entry name="default">
+                  <match-list>
+                    <entry name="Traffic_Log_Forwarding">
+                      <log-type>traffic</log-type>
+                      <filter>All Logs</filter>
+                      <send-syslog>
+                        <member>SYSLOG</member>
+                      </send-syslog>
+                    </entry>
+                    <entry name="Threat_Log_Forwarding">
+                      <log-type>threat</log-type>
+                      <filter>All Logs</filter>
+                      <send-syslog>
+                        <member>SYSLOG</member>
+                      </send-syslog>
+                      <send-snmptrap>
+                        <member>TRAPS</member>
+                      </send-snmptrap>
+                    </entry>
+                  </match-list>
+                </entry>
+              </profiles>
+            </log-settings>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <deviceconfig>
+                  <system>
+                    <hostname>PA-STIG-01</hostname>
+                    <domain>example.mil</domain>
+                    <timezone>UTC</timezone>
+                    <login-banner>You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:</login-banner>
+                    <ntp-servers>
+                      <primary-ntp-server>
+                        <ntp-server-address>10.0.0.41</ntp-server-address>
+                        <authentication-type>
+                          <symmetric-key>
+                            <algorithm>
+                              <sha1>
+                                <authentication-key>-AQ==EXAMPLE=</authentication-key>
+                              </sha1>
+                            </algorithm>
+                            <key-id>1</key-id>
+                          </symmetric-key>
+                        </authentication-type>
+                      </primary-ntp-server>
+                      <secondary-ntp-server>
+                        <ntp-server-address>10.1.0.41</ntp-server-address>
+                        <authentication-type>
+                          <autokey/>
+                        </authentication-type>
+                      </secondary-ntp-server>
+                    </ntp-servers>
+                    <service>
+                      <disable-telnet>yes</disable-telnet>
+                      <disable-http>yes</disable-http>
+                      <disable-https>no</disable-https>
+                      <disable-ssh>no</disable-ssh>
+                      <disable-snmp>no</disable-snmp>
+                    </service>
+                    <snmp-setting>
+                      <access-setting>
+                        <version>
+                          <v3>
+                            <users>
+                              <entry name="NMS">
+                                <view>ALL</view>
+                                <authpwd>-AQ==EXAMPLE=</authpwd>
+                                <privpwd>-AQ==EXAMPLE=</privpwd>
+                              </entry>
+                            </users>
+                          </v3>
+                        </version>
+                      </access-setting>
+                    </snmp-setting>
+                  </system>
+              </deviceconfig>
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # SNMPv2c
+    - outcome: TESTS_FAILED
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <shared>
+            <log-settings>
+              <syslog>
+                <entry name="SYSLOG">
+                  <server>
+                    <entry name="syslog1">
+                      <transport>SSL</transport>
+                      <port>6514</port>
+                      <format>IETF</format>
+                      <server>10.0.0.21</server>
+                      <facility>LOG_USER</facility>
+                    </entry>
+                  </server>
+                </entry>
+              </syslog>
+              <snmptrap>
+                <entry name="TRAPS">
+                  <version>
+                    <v3>
+                      <server>
+                        <entry name="nms1">
+                          <manager>10.0.0.51</manager>
+                          <user>NMS</user>
+                          <engineid>0x80001F8880EXAMPLE</engineid>
+                          <authpwd>-AQ==EXAMPLE=</authpwd>
+                          <privpwd>-AQ==EXAMPLE=</privpwd>
+                        </entry>
+                      </server>
+                    </v3>
+                  </version>
+                </entry>
+              </snmptrap>
+              <system>
+                <match-list>
+                  <entry name="System_Log_Forwarding">
+                    <filter>All Logs</filter>
+                    <send-syslog>
+                      <member>SYSLOG</member>
+                    </send-syslog>
+                  </entry>
+                </match-list>
+              </system>
+              <config>
+                <match-list>
+                  <entry name="Configuration_Log_Forwarding">
+                    <filter>All Logs</filter>
+                    <send-syslog>
+                      <member>SYSLOG</member>
+                    </send-syslog>
+                  </entry>
+                </match-list>
+              </config>
+              <profiles>
+                <entry name="default">
+                  <match-list>
+                    <entry name="Traffic_Log_Forwarding">
+                      <log-type>traffic</log-type>
+                      <filter>All Logs</filter>
+                      <send-syslog>
+                        <member>SYSLOG</member>
+                      </send-syslog>
+                    </entry>
+                    <entry name="Threat_Log_Forwarding">
+                      <log-type>threat</log-type>
+                      <filter>All Logs</filter>
+                      <send-syslog>
+                        <member>SYSLOG</member>
+                      </send-syslog>
+                      <send-snmptrap>
+                        <member>TRAPS</member>
+                      </send-snmptrap>
+                    </entry>
+                  </match-list>
+                </entry>
+              </profiles>
+            </log-settings>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <deviceconfig>
+                  <system>
+                    <hostname>PA-STIG-01</hostname>
+                    <domain>example.mil</domain>
+                    <timezone>UTC</timezone>
+                    <login-banner>You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:</login-banner>
+                    <ntp-servers>
+                      <primary-ntp-server>
+                        <ntp-server-address>10.0.0.41</ntp-server-address>
+                        <authentication-type>
+                          <symmetric-key>
+                            <algorithm>
+                              <sha1>
+                                <authentication-key>-AQ==EXAMPLE=</authentication-key>
+                              </sha1>
+                            </algorithm>
+                            <key-id>1</key-id>
+                          </symmetric-key>
+                        </authentication-type>
+                      </primary-ntp-server>
+                      <secondary-ntp-server>
+                        <ntp-server-address>10.1.0.41</ntp-server-address>
+                        <authentication-type>
+                          <autokey/>
+                        </authentication-type>
+                      </secondary-ntp-server>
+                    </ntp-servers>
+                    <service>
+                      <disable-telnet>yes</disable-telnet>
+                      <disable-http>yes</disable-http>
+                      <disable-https>no</disable-https>
+                      <disable-ssh>no</disable-ssh>
+                      <disable-snmp>no</disable-snmp>
+                    </service>
+                    <snmp-setting>
+                      <access-setting>
+                        <version>
+                          <v2c>
+                            <snmp-community-string>public</snmp-community-string>
+                          </v2c>
+                        </version>
+                      </access-setting>
+                    </snmp-setting>
+                  </system>
+              </deviceconfig>
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # v2c trap profile
+    - outcome: TESTS_FAILED
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <shared>
+            <log-settings>
+              <syslog>
+                <entry name="SYSLOG">
+                  <server>
+                    <entry name="syslog1">
+                      <transport>SSL</transport>
+                      <port>6514</port>
+                      <format>IETF</format>
+                      <server>10.0.0.21</server>
+                      <facility>LOG_USER</facility>
+                    </entry>
+                  </server>
+                </entry>
+              </syslog>
+              <snmptrap>
+                <entry name="TRAPS">
+                  <version>
+                    <v2c>
+                      <server>
+                        <entry name="nms1">
+                          <manager>10.0.0.51</manager>
+                          <community>public</community>
+                        </entry>
+                      </server>
+                    </v2c>
+                  </version>
+                </entry>
+              </snmptrap>
+              <system>
+                <match-list>
+                  <entry name="System_Log_Forwarding">
+                    <filter>All Logs</filter>
+                    <send-syslog>
+                      <member>SYSLOG</member>
+                    </send-syslog>
+                  </entry>
+                </match-list>
+              </system>
+              <config>
+                <match-list>
+                  <entry name="Configuration_Log_Forwarding">
+                    <filter>All Logs</filter>
+                    <send-syslog>
+                      <member>SYSLOG</member>
+                    </send-syslog>
+                  </entry>
+                </match-list>
+              </config>
+              <profiles>
+                <entry name="default">
+                  <match-list>
+                    <entry name="Traffic_Log_Forwarding">
+                      <log-type>traffic</log-type>
+                      <filter>All Logs</filter>
+                      <send-syslog>
+                        <member>SYSLOG</member>
+                      </send-syslog>
+                    </entry>
+                    <entry name="Threat_Log_Forwarding">
+                      <log-type>threat</log-type>
+                      <filter>All Logs</filter>
+                      <send-syslog>
+                        <member>SYSLOG</member>
+                      </send-syslog>
+                      <send-snmptrap>
+                        <member>TRAPS</member>
+                      </send-snmptrap>
+                    </entry>
+                  </match-list>
+                </entry>
+              </profiles>
+            </log-settings>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <deviceconfig>
+                  <system>
+                    <hostname>PA-STIG-01</hostname>
+                    <domain>example.mil</domain>
+                    <timezone>UTC</timezone>
+                    <login-banner>You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:</login-banner>
+                    <ntp-servers>
+                      <primary-ntp-server>
+                        <ntp-server-address>10.0.0.41</ntp-server-address>
+                        <authentication-type>
+                          <symmetric-key>
+                            <algorithm>
+                              <sha1>
+                                <authentication-key>-AQ==EXAMPLE=</authentication-key>
+                              </sha1>
+                            </algorithm>
+                            <key-id>1</key-id>
+                          </symmetric-key>
+                        </authentication-type>
+                      </primary-ntp-server>
+                      <secondary-ntp-server>
+                        <ntp-server-address>10.1.0.41</ntp-server-address>
+                        <authentication-type>
+                          <autokey/>
+                        </authentication-type>
+                      </secondary-ntp-server>
+                    </ntp-servers>
+                    <service>
+                      <disable-telnet>yes</disable-telnet>
+                      <disable-http>yes</disable-http>
+                      <disable-https>no</disable-https>
+                      <disable-ssh>no</disable-ssh>
+                      <disable-snmp>no</disable-snmp>
+                    </service>
+                    <snmp-setting>
+                      <access-setting>
+                        <version>
+                          <v3>
+                            <users>
+                              <entry name="NMS">
+                                <view>ALL</view>
+                                <authpwd>-AQ==EXAMPLE=</authpwd>
+                                <privpwd>-AQ==EXAMPLE=</privpwd>
+                              </entry>
+                            </users>
+                          </v3>
+                        </version>
+                      </access-setting>
+                    </snmp-setting>
+                  </system>
+              </deviceconfig>
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # no SNMP settings, SNMP not disabled
+    - outcome: TESTS_FAILED
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <shared>
+            <log-settings>
+              <syslog>
+                <entry name="SYSLOG">
+                  <server>
+                    <entry name="syslog1">
+                      <transport>SSL</transport>
+                      <port>6514</port>
+                      <format>IETF</format>
+                      <server>10.0.0.21</server>
+                      <facility>LOG_USER</facility>
+                    </entry>
+                  </server>
+                </entry>
+              </syslog>
+              <snmptrap>
+                <entry name="TRAPS">
+                  <version>
+                    <v3>
+                      <server>
+                        <entry name="nms1">
+                          <manager>10.0.0.51</manager>
+                          <user>NMS</user>
+                          <engineid>0x80001F8880EXAMPLE</engineid>
+                          <authpwd>-AQ==EXAMPLE=</authpwd>
+                          <privpwd>-AQ==EXAMPLE=</privpwd>
+                        </entry>
+                      </server>
+                    </v3>
+                  </version>
+                </entry>
+              </snmptrap>
+              <system>
+                <match-list>
+                  <entry name="System_Log_Forwarding">
+                    <filter>All Logs</filter>
+                    <send-syslog>
+                      <member>SYSLOG</member>
+                    </send-syslog>
+                  </entry>
+                </match-list>
+              </system>
+              <config>
+                <match-list>
+                  <entry name="Configuration_Log_Forwarding">
+                    <filter>All Logs</filter>
+                    <send-syslog>
+                      <member>SYSLOG</member>
+                    </send-syslog>
+                  </entry>
+                </match-list>
+              </config>
+              <profiles>
+                <entry name="default">
+                  <match-list>
+                    <entry name="Traffic_Log_Forwarding">
+                      <log-type>traffic</log-type>
+                      <filter>All Logs</filter>
+                      <send-syslog>
+                        <member>SYSLOG</member>
+                      </send-syslog>
+                    </entry>
+                    <entry name="Threat_Log_Forwarding">
+                      <log-type>threat</log-type>
+                      <filter>All Logs</filter>
+                      <send-syslog>
+                        <member>SYSLOG</member>
+                      </send-syslog>
+                      <send-snmptrap>
+                        <member>TRAPS</member>
+                      </send-snmptrap>
+                    </entry>
+                  </match-list>
+                </entry>
+              </profiles>
+            </log-settings>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <deviceconfig>
+                  <system>
+                    <hostname>PA-STIG-01</hostname>
+                    <domain>example.mil</domain>
+                    <timezone>UTC</timezone>
+                    <login-banner>You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only.
+        By using this IS (which includes any device attached to this IS), you consent to the following conditions:</login-banner>
+                    <ntp-servers>
+                      <primary-ntp-server>
+                        <ntp-server-address>10.0.0.41</ntp-server-address>
+                        <authentication-type>
+                          <symmetric-key>
+                            <algorithm>
+                              <sha1>
+                                <authentication-key>-AQ==EXAMPLE=</authentication-key>
+                              </sha1>
+                            </algorithm>
+                            <key-id>1</key-id>
+                          </symmetric-key>
+                        </authentication-type>
+                      </primary-ntp-server>
+                      <secondary-ntp-server>
+                        <ntp-server-address>10.1.0.41</ntp-server-address>
+                        <authentication-type>
+                          <autokey/>
+                        </authentication-type>
+                      </secondary-ntp-server>
+                    </ntp-servers>
+                    <service>
+                      <disable-telnet>yes</disable-telnet>
+                      <disable-http>yes</disable-http>
+                      <disable-https>no</disable-https>
+                      <disable-ssh>no</disable-ssh>
+                      <disable-snmp>no</disable-snmp>
+                    </service>
+                  </system>
+              </deviceconfig>
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # no deviceconfig system
+    - outcome: OK
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <mgt-config>
+            <users>
+              <entry name="emergency">
+                <phash>$5$EXAMPLE$Emergency</phash>
+                <authentication-profile>LOCAL-LOCKOUT</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="jdoe">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superuser>yes</superuser>
+                  </role-based>
+                </permissions>
+              </entry>
+              <entry name="auditor1">
+                <authentication-profile>RADIUS-ADMINS</authentication-profile>
+                <permissions>
+                  <role-based>
+                    <superreader>yes</superreader>
+                  </role-based>
+                </permissions>
+              </entry>
+            </users>
+          </mgt-config>
+          <devices>
+            <entry name="localhost.localdomain">
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # no XML configuration
+    - outcome: OK
+      configuration: |
+        admin@PA-STIG-01# show
+        Invalid syntax.

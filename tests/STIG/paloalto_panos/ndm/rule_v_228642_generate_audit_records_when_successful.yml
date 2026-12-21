@@ -1,0 +1,365 @@
+defaults:
+  devices:
+    - platform: paloalto_panos
+
+tests:
+  rule_v_228642_generate_audit_records_when_successful:
+    # All Logs to syslog
+    - outcome: OK
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <shared>
+            <log-settings>
+              <syslog>
+                <entry name="SYSLOG">
+                  <server>
+                    <entry name="syslog1">
+                      <transport>SSL</transport>
+                      <port>6514</port>
+                      <format>IETF</format>
+                      <server>10.0.0.21</server>
+                      <facility>LOG_USER</facility>
+                    </entry>
+                  </server>
+                </entry>
+              </syslog>
+              <snmptrap>
+                <entry name="TRAPS">
+                  <version>
+                    <v3>
+                      <server>
+                        <entry name="nms1">
+                          <manager>10.0.0.51</manager>
+                          <user>NMS</user>
+                          <engineid>0x80001F8880EXAMPLE</engineid>
+                          <authpwd>-AQ==EXAMPLE=</authpwd>
+                          <privpwd>-AQ==EXAMPLE=</privpwd>
+                        </entry>
+                      </server>
+                    </v3>
+                  </version>
+                </entry>
+              </snmptrap>
+              <system>
+                <match-list>
+                  <entry name="System_Log_Forwarding">
+                    <filter>All Logs</filter>
+                    <send-syslog>
+                      <member>SYSLOG</member>
+                    </send-syslog>
+                  </entry>
+                </match-list>
+              </system>
+              <config>
+                <match-list>
+                  <entry name="Configuration_Log_Forwarding">
+                    <filter>All Logs</filter>
+                    <send-syslog>
+                      <member>SYSLOG</member>
+                    </send-syslog>
+                  </entry>
+                </match-list>
+              </config>
+              <profiles>
+                <entry name="default">
+                  <match-list>
+                    <entry name="Traffic_Log_Forwarding">
+                      <log-type>traffic</log-type>
+                      <filter>All Logs</filter>
+                      <send-syslog>
+                        <member>SYSLOG</member>
+                      </send-syslog>
+                    </entry>
+                    <entry name="Threat_Log_Forwarding">
+                      <log-type>threat</log-type>
+                      <filter>All Logs</filter>
+                      <send-syslog>
+                        <member>SYSLOG</member>
+                      </send-syslog>
+                      <send-snmptrap>
+                        <member>TRAPS</member>
+                      </send-snmptrap>
+                    </entry>
+                  </match-list>
+                </entry>
+              </profiles>
+            </log-settings>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # each severity to syslog
+    - outcome: OK
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <shared>
+            <log-settings>
+              <syslog>
+                <entry name="SYSLOG">
+                  <server>
+                    <entry name="syslog1">
+                      <transport>SSL</transport>
+                      <port>6514</port>
+                      <format>IETF</format>
+                      <server>10.0.0.21</server>
+                      <facility>LOG_USER</facility>
+                    </entry>
+                  </server>
+                </entry>
+              </syslog>
+              <snmptrap>
+                <entry name="TRAPS">
+                  <version>
+                    <v3>
+                      <server>
+                        <entry name="nms1">
+                          <manager>10.0.0.51</manager>
+                          <user>NMS</user>
+                          <engineid>0x80001F8880EXAMPLE</engineid>
+                          <authpwd>-AQ==EXAMPLE=</authpwd>
+                          <privpwd>-AQ==EXAMPLE=</privpwd>
+                        </entry>
+                      </server>
+                    </v3>
+                  </version>
+                </entry>
+              </snmptrap>
+              <system>
+                <match-list>
+                  <entry name="System_Log_Forwarding">
+                    <filter>(severity eq critical) or (severity eq high) or (severity eq medium) or (severity eq low) or (severity eq informational)</filter>
+                    <send-syslog>
+                      <member>SYSLOG</member>
+                    </send-syslog>
+                  </entry>
+                </match-list>
+              </system>
+              <config>
+                <match-list>
+                  <entry name="Configuration_Log_Forwarding">
+                    <filter>All Logs</filter>
+                    <send-syslog>
+                      <member>SYSLOG</member>
+                    </send-syslog>
+                  </entry>
+                </match-list>
+              </config>
+              <profiles>
+                <entry name="default">
+                  <match-list>
+                    <entry name="Traffic_Log_Forwarding">
+                      <log-type>traffic</log-type>
+                      <filter>All Logs</filter>
+                      <send-syslog>
+                        <member>SYSLOG</member>
+                      </send-syslog>
+                    </entry>
+                    <entry name="Threat_Log_Forwarding">
+                      <log-type>threat</log-type>
+                      <filter>All Logs</filter>
+                      <send-syslog>
+                        <member>SYSLOG</member>
+                      </send-syslog>
+                      <send-snmptrap>
+                        <member>TRAPS</member>
+                      </send-snmptrap>
+                    </entry>
+                  </match-list>
+                </entry>
+              </profiles>
+            </log-settings>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # only critical to syslog
+    - outcome: TESTS_FAILED
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <shared>
+            <log-settings>
+              <syslog>
+                <entry name="SYSLOG">
+                  <server>
+                    <entry name="syslog1">
+                      <transport>SSL</transport>
+                      <port>6514</port>
+                      <format>IETF</format>
+                      <server>10.0.0.21</server>
+                      <facility>LOG_USER</facility>
+                    </entry>
+                  </server>
+                </entry>
+              </syslog>
+              <snmptrap>
+                <entry name="TRAPS">
+                  <version>
+                    <v3>
+                      <server>
+                        <entry name="nms1">
+                          <manager>10.0.0.51</manager>
+                          <user>NMS</user>
+                          <engineid>0x80001F8880EXAMPLE</engineid>
+                          <authpwd>-AQ==EXAMPLE=</authpwd>
+                          <privpwd>-AQ==EXAMPLE=</privpwd>
+                        </entry>
+                      </server>
+                    </v3>
+                  </version>
+                </entry>
+              </snmptrap>
+              <system>
+                <match-list>
+                  <entry name="System_Log_Forwarding">
+                    <filter>(severity eq critical)</filter>
+                    <send-syslog>
+                      <member>SYSLOG</member>
+                    </send-syslog>
+                  </entry>
+                </match-list>
+              </system>
+              <config>
+                <match-list>
+                  <entry name="Configuration_Log_Forwarding">
+                    <filter>All Logs</filter>
+                    <send-syslog>
+                      <member>SYSLOG</member>
+                    </send-syslog>
+                  </entry>
+                </match-list>
+              </config>
+              <profiles>
+                <entry name="default">
+                  <match-list>
+                    <entry name="Traffic_Log_Forwarding">
+                      <log-type>traffic</log-type>
+                      <filter>All Logs</filter>
+                      <send-syslog>
+                        <member>SYSLOG</member>
+                      </send-syslog>
+                    </entry>
+                    <entry name="Threat_Log_Forwarding">
+                      <log-type>threat</log-type>
+                      <filter>All Logs</filter>
+                      <send-syslog>
+                        <member>SYSLOG</member>
+                      </send-syslog>
+                      <send-snmptrap>
+                        <member>TRAPS</member>
+                      </send-snmptrap>
+                    </entry>
+                  </match-list>
+                </entry>
+              </profiles>
+            </log-settings>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # system logs not forwarded
+    - outcome: TESTS_FAILED
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <shared>
+            <log-settings>
+              <syslog>
+                <entry name="SYSLOG">
+                  <server>
+                    <entry name="syslog1">
+                      <transport>SSL</transport>
+                      <port>6514</port>
+                      <format>IETF</format>
+                      <server>10.0.0.21</server>
+                      <facility>LOG_USER</facility>
+                    </entry>
+                  </server>
+                </entry>
+              </syslog>
+              <snmptrap>
+                <entry name="TRAPS">
+                  <version>
+                    <v3>
+                      <server>
+                        <entry name="nms1">
+                          <manager>10.0.0.51</manager>
+                          <user>NMS</user>
+                          <engineid>0x80001F8880EXAMPLE</engineid>
+                          <authpwd>-AQ==EXAMPLE=</authpwd>
+                          <privpwd>-AQ==EXAMPLE=</privpwd>
+                        </entry>
+                      </server>
+                    </v3>
+                  </version>
+                </entry>
+              </snmptrap>
+              <config>
+                <match-list>
+                  <entry name="Configuration_Log_Forwarding">
+                    <filter>All Logs</filter>
+                    <send-syslog>
+                      <member>SYSLOG</member>
+                    </send-syslog>
+                  </entry>
+                </match-list>
+              </config>
+              <profiles>
+                <entry name="default">
+                  <match-list>
+                    <entry name="Traffic_Log_Forwarding">
+                      <log-type>traffic</log-type>
+                      <filter>All Logs</filter>
+                      <send-syslog>
+                        <member>SYSLOG</member>
+                      </send-syslog>
+                    </entry>
+                    <entry name="Threat_Log_Forwarding">
+                      <log-type>threat</log-type>
+                      <filter>All Logs</filter>
+                      <send-syslog>
+                        <member>SYSLOG</member>
+                      </send-syslog>
+                      <send-snmptrap>
+                        <member>TRAPS</member>
+                      </send-snmptrap>
+                    </entry>
+                  </match-list>
+                </entry>
+              </profiles>
+            </log-settings>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # no XML configuration
+    - outcome: OK
+      configuration: |
+        admin@PA-STIG-01# show
+        Invalid syntax.

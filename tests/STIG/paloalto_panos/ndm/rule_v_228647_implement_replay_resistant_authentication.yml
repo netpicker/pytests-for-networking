@@ -1,0 +1,137 @@
+defaults:
+  devices:
+    - platform: paloalto_panos
+
+tests:
+  rule_v_228647_implement_replay_resistant_authentication:
+    # LDAP over SSL
+    - outcome: OK
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <shared>
+            <server-profile>
+              <ldap>
+                <entry name="LDAP-SERVERS">
+                  <server>
+                    <entry name="dc1">
+                      <address>10.0.0.61</address>
+                      <port>636</port>
+                    </entry>
+                  </server>
+                  <ssl>yes</ssl>
+                  <ldap-type>active-directory</ldap-type>
+                </entry>
+              </ldap>
+            </server-profile>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # LDAP without SSL
+    - outcome: TESTS_FAILED
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <shared>
+            <server-profile>
+              <ldap>
+                <entry name="LDAP-SERVERS">
+                  <server>
+                    <entry name="dc1">
+                      <address>10.0.0.61</address>
+                      <port>389</port>
+                    </entry>
+                  </server>
+                  <ssl>no</ssl>
+                </entry>
+              </ldap>
+            </server-profile>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # RADIUS: manual FIPS-CC check
+    - outcome: OK
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <shared>
+            <server-profile>
+              <radius>
+                <entry name="RADIUS-SERVERS">
+                  <server>
+                    <entry name="radius1">
+                      <ip-address>10.0.0.11</ip-address>
+                      <secret>-AQ==EXAMPLE=</secret>
+                      <port>1812</port>
+                    </entry>
+                  </server>
+                </entry>
+              </radius>
+            </server-profile>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # no server profiles
+    - outcome: OK
+      configuration: |
+        <config version="11.0.0" urldb="paloaltonetworks">
+          <shared>
+            <authentication-profile>
+              <entry name="LOCAL-LOCKOUT">
+                <lockout>
+                  <failed-attempts>3</failed-attempts>
+                  <lockout-time>15</lockout-time>
+                </lockout>
+                <method>
+                  <local-database/>
+                </method>
+              </entry>
+              <entry name="RADIUS-ADMINS">
+                <lockout>
+                  <failed-attempts>3</failed-attempts>
+                  <lockout-time>0</lockout-time>
+                </lockout>
+                <method>
+                  <radius>
+                    <server-profile>RADIUS-SERVERS</server-profile>
+                  </radius>
+                </method>
+              </entry>
+            </authentication-profile>
+          </shared>
+          <devices>
+            <entry name="localhost.localdomain">
+              <vsys>
+                <entry name="vsys1">
+                  <zone/>
+                </entry>
+              </vsys>
+            </entry>
+          </devices>
+        </config>
+    # no XML configuration
+    - outcome: OK
+      configuration: |
+        admin@PA-STIG-01# show
+        Invalid syntax.

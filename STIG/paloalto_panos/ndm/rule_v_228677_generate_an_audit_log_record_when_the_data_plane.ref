@@ -1,0 +1,18 @@
+.rule_v_228677_generate_an_audit_log_record_when_the_data_plane:
+
+    STIG:         Palo Alto Networks NDM STIG V3R4 (01 Jul 2026)
+                  V-228677 / PANW-NM-000144 / CAT II
+                  The Palo Alto Networks security platform must generate an audit log record when the Data Plane CPU utilization is 100%.
+
+    Check:        Go to Device >> Setup >> Management
+                  In the "Logging and Reporting Settings" pane.
+                  If the "Enable Log on High DP Load" check box is not selected, this is a finding.
+
+    Remediation:  Go to Device >> Setup >> Management
+                  In the "Logging and Reporting Settings" pane, select the "Edit" icon (the gear symbol in the upper-right corner of the pane).
+                  In the "Log Export and Reporting" tab, select the "Enable Log on High DP Load" check box.
+                  Select "OK".
+                  Commit changes by selecting "Commit" in the upper-right corner of the screen.
+                  Select "OK" when the confirmation dialog appears.
+
+.

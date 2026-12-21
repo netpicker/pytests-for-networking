@@ -1,0 +1,16 @@
+.rule_v_228666_record_time_stamps_for_audit_records_that_can:
+
+    STIG:         Palo Alto Networks NDM STIG V3R4 (01 Jul 2026)
+                  V-228666 / PANW-NM-000101 / CAT II
+                  The Palo Alto Networks security platform must record time stamps for audit records that can be mapped to Coordinated Universal Time (UTC) or Greenwich Mean Time (GMT).
+
+    Check:        Go to Device >> Setup >> Management
+                  In the "General Settings" window, if the time zone is not set to "GMT" or "UTC", this is a finding.
+
+    Remediation:  Go to Device >> Setup >> Management
+                  In the "General Settings" window, select the "Edit" icon (the gear symbol in the upper-right corner of the pane).
+                  In the "General Settings" window, in the "Time Zone" field, select "GMT" or "UTC" from the list of time zones.
+                  Select "OK".
+                  Commit changes by selecting "Commit" in the upper-right corner of the screen.  Select "OK" when the confirmation dialog appears.
+
+.
